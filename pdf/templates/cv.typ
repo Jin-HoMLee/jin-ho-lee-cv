@@ -12,11 +12,9 @@
   supporting-section: 18pt,
   supporting-group: 8pt,
   profile-to-metrics: 8pt,
-  // Interim source values only: final E (4/18/24) vs S (5/22/28) cadence
-  // was not individually selected by the design-system proceed answer.
-  bullet: 1.8pt,
-  entry: 7.5pt,
-  main-section: 4pt,
+  bullet: 5pt,
+  entry: 22pt,
+  main-section: 28pt,
 )
 
 #let ink = rgb("#25384a")
