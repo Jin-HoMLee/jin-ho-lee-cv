@@ -3,8 +3,21 @@
 #let has-photo = sys.inputs.at("has-photo", default: "0") == "1"
 #let tailored = sys.inputs.at("tailored", default: "0") == "1"
 #let layout = data.pdf_layout
-#let heading-rule-gap = if layout.target == "comp-bio" { 1.5pt } else { 2.5pt }
-#let heading-after-rule = if layout.target == "comp-bio" { 4pt } else { 5pt }
+// Active CV anatomy; pdf/styles.typ is not used by this renderer.
+#let rhythm = (
+  attachment: 2pt,
+  title-to-rule: 2pt,
+  rule-width: 0.7pt,
+  rule-to-content: 6pt,
+  supporting-section: 18pt,
+  supporting-group: 8pt,
+  profile-to-metrics: 8pt,
+  // Interim source values only: final E (4/18/24) vs S (5/22/28) cadence
+  // was not individually selected by the design-system proceed answer.
+  bullet: 1.8pt,
+  entry: 7.5pt,
+  main-section: 4pt,
+)
 
 #let ink = rgb("#25384a")
 #let blue = rgb("#55718c")
@@ -40,14 +53,26 @@
 #set heading(numbering: none)
 #show heading.where(level: 1): item => item.body
 
-#let section-title(title, destination) = [
-  #heading(level: 1, outlined: true, bookmarked: true)[
-    #text(size: 9.2pt, weight: 700, fill: ink)[#upper(title)]
-  ]#label(destination)
-  #v(heading-rule-gap)
-  #line(length: 100%, stroke: 0.7pt + gold)
-  #v(heading-after-rule)
-]
+// Only the body components normalize automatic paragraph/block margins;
+// masthead, focus panel and footer retain their existing frame and typography.
+#let component(body) = {
+  set par(spacing: 0pt)
+  set block(above: 0pt, below: 0pt)
+  body
+}
+
+// Parent owns BETWEEN siblings exactly once; never append a terminal spacer.
+#let siblings(items, gap) = stack(dir: ttb, spacing: gap, ..items)
+
+#let cv-section(title, destination, body) = component(siblings((
+  block(sticky: true, siblings((
+    [#heading(level: 1, outlined: true, bookmarked: true)[
+      #text(size: 9.2pt, weight: 700, fill: ink)[#upper(title)]
+    ]#label(destination)],
+    line(length: 100%, stroke: rhythm.rule-width + gold),
+  ), rhythm.title-to-rule)),
+  body,
+), rhythm.rule-to-content))
 
 #let contact-line(label, value, url: none) = {
   let value = text(fill: muted)[#value]
@@ -141,9 +166,15 @@
   if start == finish { start } else { start + "–" + finish }
 }
 
+#let evidence-bullet(bullet) = grid(
+  columns: (5pt, 1fr),
+  column-gutter: 2.5pt,
+  text(fill: gold)[•],
+  text(size: 8.5pt, fill: ink)[#bullet],
+)
+
 #let experience-entry(entry) = block(
   breakable: false,
-  below: 7.5pt,
   grid(
     columns: (14mm, 1fr),
     column-gutter: 3.5mm,
@@ -152,27 +183,20 @@
     block(
       stroke: (left: 0.8pt + blue),
       inset: (left: 4mm),
-      [
-        #text(size: 9.5pt, weight: 650, fill: ink)[#entry.role]
-        #linebreak()
-        #text(size: 7.8pt, weight: 600, fill: gold)[#entry.org]
-        #v(2.2pt)
-        #for bullet in entry.bullets {
-          grid(
-            columns: (5pt, 1fr),
-            column-gutter: 2.5pt,
-            text(fill: gold)[•],
-            text(size: 8.5pt, fill: ink)[#bullet],
-          )
-          v(1.8pt)
-        }
-      ],
+      siblings((
+        [
+          #text(size: 9.5pt, weight: 650, fill: ink)[#entry.role]
+          #linebreak()
+          #text(size: 7.8pt, weight: 600, fill: gold)[#entry.org]
+        ],
+        siblings(entry.bullets.map(evidence-bullet), rhythm.bullet),
+      ), rhythm.attachment),
     ),
   ),
 )
 
-#let proof-card-content(proof) = [
-  #grid(
+#let proof-card-content(proof) = component({
+  let title = grid(
     columns: (1fr, auto),
     column-gutter: 2mm,
     link(proof.url)[#text(size: 8.7pt, weight: 650, fill: ink)[#proof.title]],
@@ -185,11 +209,12 @@
       ]
     },
   )
-  #if not (tailored and layout.target == "comp-bio") {
-    v(2pt)
-    text(size: 7.8pt, fill: muted)[#proof.text]
+  if tailored and layout.target == "comp-bio" {
+    title
+  } else {
+    siblings((title, text(size: 7.8pt, fill: muted)[#proof.text]), rhythm.attachment)
   }
-]
+})
 
 #let proof-card(proof, height) = block(
   height: height,
@@ -210,11 +235,20 @@
   ],
 )
 
-#let compact-section(title, destination, body) = {
-  section-title(title, destination)
-  body
-  v(1pt)
-}
+#let skill-group(skill) = block(breakable: false, siblings((
+  text(size: 7.9pt, weight: 650, fill: ink)[#skill.label],
+  text(size: 7.4pt, fill: muted)[#skill.items.join(" · ")],
+), rhythm.attachment))
+
+#let education-group(item) = block(breakable: false, siblings((
+  text(size: 7.9pt, weight: 650)[#item.degree],
+  text(size: 7.3pt, fill: muted)[#item.institution · #item.year],
+), rhythm.attachment))
+
+#let credential-group(award) = block(breakable: false, siblings((
+  text(size: 7.6pt, weight: 650)[#award.title],
+  text(size: 7pt, fill: muted)[#award.issuer · #award.year],
+), rhythm.attachment))
 
 #std.layout(size => {
   // Measure each card at its actual column width, then equalize only to the
@@ -230,97 +264,75 @@
     columns: (1.62fr, 1fr),
     column-gutter: 8mm,
     align: (left, top),
-  [
-    #section-title(data.labels.sections.experience, "section-experience")
-    #for entry in layout.experience { experience-entry(entry) }
-    #v(4pt)
-    #section-title(data.labels.sections.selected_projects, "section-projects")
-    #grid(
-      columns: (1fr, 1fr),
-      column-gutter: 3.5mm,
-      ..layout.proofs.map(proof => proof-card(proof, proof-height)),
-    )
-    #v(if layout.target == "comp-bio" { 2pt } else { 5pt })
-    #block(
-      fill: sand,
-      radius: 1mm,
-      inset: (x: 3mm, y: if layout.target == "comp-bio" { 1.5mm } else { 2.5mm }),
-      text(size: if layout.target == "comp-bio" { 6.4pt } else { 6.9pt }, fill: muted)[#layout.proof_line],
-    )
-  ],
-  [
-    #compact-section(
-      data.labels.sections.profile,
-      "section-profile",
-      text(size: 8.2pt, fill: ink)[#layout.profile],
-    )
-    #grid(
-      columns: (1fr, 1fr),
-      column-gutter: 2.5mm,
-      row-gutter: 2.5mm,
-      ..layout.metrics.map(metric),
-    )
-    #v(5pt)
-    #compact-section(
-      data.labels.sections.skills,
-      "section-skills",
-      [
-        #for skill in layout.skills {
-          text(size: 7.9pt, weight: 650, fill: ink)[#skill.label]
-          linebreak()
-          text(size: 7.4pt, fill: muted)[#skill.items.join(" · ")]
-          v(3.2pt)
-        }
-      ],
-    )
-    #compact-section(
-      data.labels.sections.education,
-      "section-education",
-      [
-        #for item in layout.education {
-          text(size: 7.9pt, weight: 650)[#item.degree]
-          linebreak()
-          text(size: 7.3pt, fill: muted)[#item.institution · #item.year]
-          v(2.8pt)
-        }
-      ],
-    )
-    #compact-section(
-      data.labels.sections.publications,
-      "section-publications",
-      [
-        #text(size: 7.3pt, fill: muted)[#if layout.publication_boundary != none { layout.publication_boundary } else { data.publications_summary }]
-        #v(2pt)
-        #text(size: 7.1pt)[
-          #for (index, item) in data.publication_links.enumerate() {
-            if index > 0 { text(fill: muted)[ · ] }
-            link(item.url)[#item.label]
+    component(siblings((
+      cv-section(
+        data.labels.sections.experience,
+        "section-experience",
+        siblings(layout.experience.map(experience-entry), rhythm.entry),
+      ),
+      cv-section(
+        data.labels.sections.selected_projects,
+        "section-projects",
+        grid(
+          columns: (1fr, 1fr),
+          column-gutter: 3.5mm,
+          ..layout.proofs.map(proof => proof-card(proof, proof-height)),
+        ),
+      ),
+    ), rhythm.main-section)),
+    component(siblings((
+      cv-section(
+        data.labels.sections.profile,
+        "section-profile",
+        siblings((
+          text(size: 8.2pt, fill: ink)[#layout.profile],
+          grid(
+            columns: (1fr, 1fr),
+            column-gutter: 2.5mm,
+            row-gutter: 2.5mm,
+            ..layout.metrics.map(metric),
+          ),
+        ), rhythm.profile-to-metrics),
+      ),
+      cv-section(
+        data.labels.sections.skills,
+        "section-skills",
+        siblings(layout.skills.map(skill-group), rhythm.supporting-group),
+      ),
+      cv-section(
+        data.labels.sections.education,
+        "section-education",
+        siblings(layout.education.map(education-group), rhythm.supporting-group),
+      ),
+      cv-section(
+        data.labels.sections.publications,
+        "section-publications",
+        siblings((
+          text(size: 7.3pt, fill: muted)[#if layout.publication_boundary != none { layout.publication_boundary } else { data.publications_summary }],
+          text(size: 7.1pt)[
+            #for (index, item) in data.publication_links.enumerate() {
+              if index > 0 { text(fill: muted)[ · ] }
+              link(item.url)[#item.label]
+            }
+          ],
+        ), rhythm.attachment),
+      ),
+      cv-section(
+        data.labels.sections.awards,
+        "section-awards",
+        siblings(layout.credentials.map(credential-group), rhythm.supporting-group),
+      ),
+      cv-section(
+        data.labels.sections.languages,
+        "section-languages",
+        text(size: 7.3pt, fill: muted)[
+          #for (index, item) in layout.languages.enumerate() {
+            if index > 0 { [ · ] }
+            strong(item.name)
+            [ (#item.proficiency)]
           }
-        ]
-      ],
-    )
-    #compact-section(
-      data.labels.sections.awards,
-      "section-awards",
-      [
-        #for award in layout.credentials {
-          text(size: 7.6pt, weight: 650)[#award.title]
-          linebreak()
-          text(size: 7pt, fill: muted)[#award.issuer · #award.year]
-        }
-      ],
-    )
-    #compact-section(
-      data.labels.sections.languages,
-      "section-languages",
-      text(size: 7.3pt, fill: muted)[
-        #for (index, item) in layout.languages.enumerate() {
-          if index > 0 { [ · ] }
-          strong(item.name)
-          [ (#item.proficiency)]
-        }
-      ],
-    )
-  ],
+        ],
+      ),
+    ), rhythm.supporting-section)),
   )
 })

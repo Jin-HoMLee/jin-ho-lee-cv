@@ -387,7 +387,9 @@ def build_one_page_layout(data: dict[str, Any], *, target: str, lang: str) -> di
         ]
 
     metric_labels = {
-        "processes": _localized(lang, "Cintellic delivery → GCP", "Cintellic-Delivery → GCP"),
+        "processes": _localized(
+            lang, "bank analytical processes → GCP", "Analytische Bankprozesse → GCP"
+        ),
         "publications": _localized(lang, "research publications", "Forschungspublikationen"),
         "research": _localized(lang, "research portfolio", "Forschungsportfolio"),
         "certified": _localized(lang, "certified engineer", "zertifizierter Engineer"),
@@ -462,12 +464,6 @@ def build_one_page_layout(data: dict[str, Any], *, target: str, lang: str) -> di
             "12 peer-reviewte Publikationen stammen aus dem separaten Portfolio der experimentellen Biophysik — nicht aus Genomik-Publikationen.",
         )
 
-    proof_line = _localized(
-        lang,
-        "Proof · 1,000+ Cintellic processes → GCP · 12 peer-reviewed publications · experimental biophysics.",
-        "Nachweis · 1.000+ Cintellic-Prozesse → GCP · 12 peer-reviewte Publikationen · experimentelle Biophysik.",
-    )
-
     return {
         "target": target,
         "focus": focus,
@@ -475,7 +471,6 @@ def build_one_page_layout(data: dict[str, Any], *, target: str, lang: str) -> di
         "metrics": [{"value": value, "label": metric_labels[label]} for value, label in metrics],
         "experience": experience,
         "proofs": proofs,
-        "proof_line": proof_line,
         "skills": skills,
         "education": copy.deepcopy(
             data["education"][:1] if target == "comp-bio" else data["education"]

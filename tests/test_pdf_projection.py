@@ -352,8 +352,7 @@ def test_one_page_layout_uses_distinct_role_first_focus_panels(content_dir):
             assert "art" not in layout["focus"]
             assert "monogram" not in layout
             assert len(layout["proofs"]) == 2
-            proof_marker = "Nachweis" if lang == "de" else "Proof"
-            assert proof_marker in layout["proof_line"]
+            assert "proof_line" not in layout
 
         assert len(set(titles.values())) == 3
 
