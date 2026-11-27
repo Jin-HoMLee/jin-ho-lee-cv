@@ -144,8 +144,32 @@ def _pick(items: list[str], *wanted: str) -> list[str]:
     return selected
 
 
-def build_one_page_layout(data: dict[str, Any], *, target: str, lang: str) -> dict[str, Any]:
-    """Build the approved one-page display model from resolved canonical facts."""
+def build_one_page_layout(
+    data: dict[str, Any],
+    *,
+    target: str,
+    lang: str,
+    exclusive_case: bool = False,
+    exclusive_subtitle: str | None = None,
+    exclusive_cintellic_bullets: dict[tuple[str, ...], str] | None = None,
+) -> dict[str, Any]:
+    """Build the one-page display model; explicit case wording stays external."""
+    if exclusive_case and (
+        target != "ds-ml"
+        or lang != "de"
+        or not isinstance(exclusive_subtitle, str)
+        or not exclusive_subtitle.strip()
+        or not isinstance(exclusive_cintellic_bullets, dict)
+        or set(exclusive_cintellic_bullets) != {("C1",), ("C2",), ("C1", "C2")}
+        or not all(
+            isinstance(text, str) and text.strip() for text in exclusive_cintellic_bullets.values()
+        )
+    ):
+        raise ValueError("invalid explicit case projection")
+    if not exclusive_case and (
+        exclusive_subtitle is not None or exclusive_cintellic_bullets is not None
+    ):
+        raise ValueError("case overrides require explicit case selection")
     independent = _entry_by_id(data, "independent")
     cintellic = _entry_by_id(data, "cintellic")
     neuefische = _entry_by_id(data, "neuefische")
@@ -231,10 +255,14 @@ def build_one_page_layout(data: dict[str, Any], *, target: str, lang: str) -> di
                 org=independent["org"]["name"],
                 role=independent["role"],
                 period=independent["period"],
-                bullets=[
-                    _bullet_by_refs(independent, ["D4"], lang),
-                    _bullet_by_refs(independent, ["D2"], lang),
-                ]
+                bullets=(
+                    [_bullet_by_refs(independent, ["D2"], lang)]
+                    if exclusive_case
+                    else [
+                        _bullet_by_refs(independent, ["D4"], lang),
+                        _bullet_by_refs(independent, ["D2"], lang),
+                    ]
+                )
                 + extras["independent"],
             ),
             entry(
@@ -242,11 +270,18 @@ def build_one_page_layout(data: dict[str, Any], *, target: str, lang: str) -> di
                 org=cintellic["org"]["name"],
                 role=cintellic["role"],
                 period=cintellic["period"],
-                bullets=[
-                    _bullet_by_refs(cintellic, ["C1"], lang),
-                    _bullet_by_refs(cintellic, ["C2"], lang),
-                ]
-                + extras["cintellic"],
+                bullets=(
+                    [
+                        exclusive_cintellic_bullets[refs]
+                        for refs in (("C1",), ("C2",), ("C1", "C2"))
+                    ]
+                    if exclusive_case
+                    else [
+                        _bullet_by_refs(cintellic, ["C1"], lang),
+                        _bullet_by_refs(cintellic, ["C2"], lang),
+                    ]
+                    + extras["cintellic"]
+                ),
             ),
             entry(
                 ["neuefische"],
@@ -447,6 +482,8 @@ def build_one_page_layout(data: dict[str, Any], *, target: str, lang: str) -> di
             ),
         },
     }[target]
+    if exclusive_case:
+        focus["subtitle"] = exclusive_subtitle
 
     profile = data["profile"]["tagline"]
     for marker in (" Maintains a public", " Pflegt eine öffentliche"):
