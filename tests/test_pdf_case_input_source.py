@@ -24,7 +24,9 @@ def _selected(tree, names, namespace):
     ]
     if {node.name for node in nodes} != set(names):
         raise AssertionError("selected source functions are missing")
-    if any(isinstance(node, (ast.Import, ast.ImportFrom)) for item in nodes for node in ast.walk(item)):
+    if any(
+        isinstance(node, (ast.Import, ast.ImportFrom)) for item in nodes for node in ast.walk(item)
+    ):
         raise AssertionError("selected functions must not import modules")
     future = ast.ImportFrom(module="__future__", names=[ast.alias(name="annotations")], level=0)
     module = ast.fix_missing_locations(ast.Module(body=[future, *nodes], type_ignores=[]))
@@ -111,14 +113,19 @@ class CaseSourceTests(unittest.TestCase):
         self.build = _selected(
             self.trees["build"],
             {
-                "CaseInputError", "_load_exclusive_case_input", "_prepare_data_from_args",
-                "_parse_args", "_forward_native_stream", "_check_typst_version",
+                "CaseInputError",
+                "_load_exclusive_case_input",
+                "_prepare_data_from_args",
+                "_parse_args",
+                "_forward_native_stream",
+                "_check_typst_version",
             },
             {
                 "argparse": SimpleNamespace(
                     ArgumentParser=_FixedWidthArgumentParser, Namespace=argparse.Namespace
                 ),
-                "json": json, "Path": _MemoryPath,
+                "json": json,
+                "Path": _MemoryPath,
                 "TARGETS": ("bridge", "comp-bio", "ds-ml"),
                 "_CASE_CINTELLIC_REF_SETS": {("C1",), ("C2",), ("C1", "C2")},
                 "prepare_data": prepare_stub,
@@ -126,10 +133,17 @@ class CaseSourceTests(unittest.TestCase):
         )
 
     def _args(self, *extra):
-        return self.build["_parse_args"]([
-            "--lang", "de", "--target", "ds-ml", "--content-dir", "synthetic-content",
-            *extra,
-        ])
+        return self.build["_parse_args"](
+            [
+                "--lang",
+                "de",
+                "--target",
+                "ds-ml",
+                "--content-dir",
+                "synthetic-content",
+                *extra,
+            ]
+        )
 
     def _load(self, path=None, **overrides):
         options = {"target": "ds-ml", "lang": "de", "expected_case_id": "synthetic-case"}
@@ -155,9 +169,13 @@ class CaseSourceTests(unittest.TestCase):
         result = self.build["_prepare_data_from_args"](args, content_dir="synthetic-content")
         self.assertTrue(result["exclusive_case"])
         self.assertEqual(result["exclusive_subtitle"], self.payload["subtitle"])
-        self.assertEqual(result["exclusive_cintellic_bullets"], {
-            tuple(item["source_refs"]): item["text"] for item in self.payload["cintellic_bullets"]
-        })
+        self.assertEqual(
+            result["exclusive_cintellic_bullets"],
+            {
+                tuple(item["source_refs"]): item["text"]
+                for item in self.payload["cintellic_bullets"]
+            },
+        )
         self.assertEqual(len(self.prepared), 1)
         self.assertIsNone(result["private_path"])
 
@@ -168,11 +186,13 @@ class CaseSourceTests(unittest.TestCase):
         missing["cintellic_bullets"].pop()
         duplicate = copy.deepcopy(self.payload)
         duplicate["cintellic_bullets"].append(copy.deepcopy(duplicate["cintellic_bullets"][0]))
-        _MemoryPath.contents.update({
-            "memory-extra": json.dumps(extra),
-            "memory-missing": json.dumps(missing),
-            "memory-duplicate": json.dumps(duplicate),
-        })
+        _MemoryPath.contents.update(
+            {
+                "memory-extra": json.dumps(extra),
+                "memory-missing": json.dumps(missing),
+                "memory-duplicate": json.dumps(duplicate),
+            }
+        )
         # Eight invalid-input subcases plus four stream warning/error scenarios
         # below stay within the admitted twelve invalid/error scenarios.
         cases = [
@@ -207,8 +227,15 @@ class CaseSourceTests(unittest.TestCase):
         }
         projection = _selected(
             self.trees["projection"],
-            {"_localized", "_entry_by_id", "_bullet_by_refs", "_project", "_proof", "_pick",
-             "build_one_page_layout"},
+            {
+                "_localized",
+                "_entry_by_id",
+                "_bullet_by_refs",
+                "_project",
+                "_proof",
+                "_pick",
+                "build_one_page_layout",
+            },
             {"copy": copy, "_skill_sources": lambda _data, _lang: skills},
         )
         records = []
@@ -218,28 +245,36 @@ class CaseSourceTests(unittest.TestCase):
             ("neuefische", [["D1"], ["D3"]]),
             ("research", [["L1", "L2"], ["L3"], ["L4"]]),
         ):
-            records.append({
-                "id": key, "org": {"name": "Synthetic organization"},
-                "role": "Synthetic role (qualification retained)",
-                "period": {"start": "2001-01", "end": "2002-01"},
-                "bullets": [{"refs": ref, "de": "synthetic " + "/".join(ref)} for ref in refs],
-            })
+            records.append(
+                {
+                    "id": key,
+                    "org": {"name": "Synthetic organization"},
+                    "role": "Synthetic role (qualification retained)",
+                    "period": {"start": "2001-01", "end": "2002-01"},
+                    "bullets": [{"refs": ref, "de": "synthetic " + "/".join(ref)} for ref in refs],
+                }
+            )
         data = {
             "experience": records,
-            "projects": {key: {"title": "Synthetic " + key, "summary": "Synthetic summary"}
-                         for key in ("C1", "D1")},
+            "projects": {
+                key: {"title": "Synthetic " + key, "summary": "Synthetic summary"}
+                for key in ("C1", "D1")
+            },
             "project_links": {key: "https://example.invalid/" + key for key in ("C1", "D1")},
             "profile": {"tagline": "Synthetic profile"},
-            "awards": [], "education": [], "languages": [],
+            "awards": [],
+            "education": [],
+            "languages": [],
         }
         before = copy.deepcopy(data)
         layout = projection["build_one_page_layout"]
         stock = layout(data, target="ds-ml", lang="de")
         case = layout(data, target="ds-ml", lang="de", **self._load())
         self.assertEqual(len(stock["experience"][1]["bullets"]), 2)
-        self.assertEqual(case["experience"][1]["bullets"], [
-            item["text"] for item in self.payload["cintellic_bullets"]
-        ])
+        self.assertEqual(
+            case["experience"][1]["bullets"],
+            [item["text"] for item in self.payload["cintellic_bullets"]],
+        )
         self.assertEqual(stock["experience"][0]["bullets"], ["synthetic D4", "synthetic D2"])
         self.assertEqual(case["experience"][0]["bullets"], ["synthetic D2"])
         self.assertEqual(case["experience"][2]["bullets"], stock["experience"][2]["bullets"])
@@ -250,21 +285,27 @@ class CaseSourceTests(unittest.TestCase):
 
     def test_shared_preparation_structure(self):
         functions = {
-            node.name: node for node in self.trees["build"].body if isinstance(node, ast.FunctionDef)
+            node.name: node
+            for node in self.trees["build"].body
+            if isinstance(node, ast.FunctionDef)
         }
-        calls = lambda node: [
-            child for child in ast.walk(node) if isinstance(child, ast.Call)
-        ]
+
+        def calls(node):
+            return [child for child in ast.walk(node) if isinstance(child, ast.Call)]
+
         main_names = [ast.unparse(call.func) for call in calls(functions["main"])]
         self.assertIn("_prepare_data_from_args", main_names)
         self.assertNotIn("prepare_data", main_names)
         shared = calls(functions["_prepare_data_from_args"])
-        loader = next(call for call in shared if ast.unparse(call.func) == "_load_exclusive_case_input")
+        loader = next(
+            call for call in shared if ast.unparse(call.func) == "_load_exclusive_case_input"
+        )
         expectation = next(kw.value for kw in loader.keywords if kw.arg == "expected_case_id")
         self.assertEqual(ast.unparse(expectation), "args.expected_case_id")
         self.assertIn("prepare_data", [ast.unparse(call.func) for call in shared])
         projected = next(
-            call for call in calls(functions["prepare_data"])
+            call
+            for call in calls(functions["prepare_data"])
             if ast.unparse(call.func) == "build_one_page_layout"
         )
         forwarded = {kw.arg: ast.unparse(kw.value) for kw in projected.keywords}
@@ -276,7 +317,10 @@ class CaseSourceTests(unittest.TestCase):
         scenarios = [
             (SimpleNamespace(returncode=0, stdout=b"typst 0.14.2\n\xff", stderr=b"raw\x00"), ""),
             (SimpleNamespace(returncode=0, stdout=b"typst 0.15.1\n", stderr=b""), "mismatch"),
-            (SimpleNamespace(returncode=2, stdout=b"partial\x00", stderr=b"failure\xff"), "exited 2"),
+            (
+                SimpleNamespace(returncode=2, stdout=b"partial\x00", stderr=b"failure\xff"),
+                "exited 2",
+            ),
             (_Timeout(b"partial\xff", b"timeout\x00"), "timed out"),
             (OSError("synthetic startup failure"), "could not start"),
         ]
@@ -295,18 +339,29 @@ class CaseSourceTests(unittest.TestCase):
                 return outcome
 
             diagnostics = io.StringIO()
-            self.build.update({
-                "os": SimpleNamespace(write=write), "sys": SimpleNamespace(stderr=diagnostics),
-                "subprocess": SimpleNamespace(run=run, TimeoutExpired=_Timeout),
-            })
+            self.build.update(
+                {
+                    "os": SimpleNamespace(write=write),
+                    "sys": SimpleNamespace(stderr=diagnostics),
+                    "subprocess": SimpleNamespace(run=run, TimeoutExpired=_Timeout),
+                }
+            )
             self.build["_check_typst_version"](retain_child_streams=True, version_file=_Pin())
-            self.assertEqual(commands, [(["typst", "--version"], {
-                "capture_output": True, "check": False, "timeout": 15.0, "env": None,
-            })])
+            self.assertEqual(
+                commands,
+                [
+                    (
+                        ["typst", "--version"],
+                        {"capture_output": True, "check": False, "timeout": 15.0, "env": None},
+                    )
+                ],
+            )
             if hasattr(outcome, "stdout"):
                 for fd, name in ((1, "stdout"), (2, "stderr")):
-                    self.assertEqual(b"".join(chunk for sink, chunk in writes if sink == fd),
-                                     getattr(outcome, name))
+                    self.assertEqual(
+                        b"".join(chunk for sink, chunk in writes if sink == fd),
+                        getattr(outcome, name),
+                    )
             else:
                 self.assertEqual(writes, [])
             if diagnostic:
@@ -321,9 +376,10 @@ class CaseSourceTests(unittest.TestCase):
 
         self.build["subprocess"] = SimpleNamespace(run=stock_run, TimeoutExpired=_Timeout)
         self.build["_check_typst_version"](version_file=_Pin())
-        self.assertEqual(commands, [(["typst", "--version"], {
-            "capture_output": True, "text": True, "check": False,
-        })])
+        self.assertEqual(
+            commands,
+            [(["typst", "--version"], {"capture_output": True, "text": True, "check": False})],
+        )
 
 
 if __name__ == "__main__":
