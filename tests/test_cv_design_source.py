@@ -50,6 +50,9 @@ class DesignSourceTests(unittest.TestCase):
             "supporting-section": "18pt",
             "supporting-group": "8pt",
             "profile-to-metrics": "8pt",
+            "bullet": "5pt",
+            "entry": "22pt",
+            "main-section": "28pt",
         }.items():
             self.assertRegex(self.template, rf"{key}:\s*{re.escape(value)}")
         self.assertNotIn("heading-rule-gap", self.template)
@@ -67,8 +70,12 @@ class DesignSourceTests(unittest.TestCase):
             "layout.credentials.map(credential-group)",
             "rhythm.supporting-section",
             "rhythm.supporting-group",
+            "siblings(entry.bullets.map(evidence-bullet), rhythm.bullet)",
+            "siblings(layout.experience.map(experience-entry), rhythm.entry)",
+            "), rhythm.main-section))",
         ):
             self.assertIn(source, self.template)
+        self.assertEqual(self.template.count("rhythm.main-section"), 1)
         for old in ("below: 7.5pt", "v(1.8pt)", "v(3.2pt)", "v(2.8pt)", "compact-section"):
             self.assertNotIn(old, self.template)
         self.assertNotIn("layout.proof_line", self.template)

@@ -154,19 +154,124 @@ def _expected_headings(lang: str, target: str) -> list[str]:
     ]
 
 
-def _expected_poppler_headings(lang: str) -> list[str]:
+# CapHeight integer rounding contributes <=0.0046pt at 9.2pt; PDF coordinates
+# contribute <0.001pt. This is a representation allowance, not an optical gap.
+GEOMETRY_TOLERANCE_PT = 0.02
+
+
+def _body_columns(page_width: float):
+    """The approved frame: 13mm sides, 8mm gutter, and a 1.62:1 body grid."""
+    margin, gutter = 13 * 72 / 25.4, 8 * 72 / 25.4
+    left_end = margin + (page_width - 2 * margin - gutter) * 1.62 / 2.62
+    return (margin, left_end), (left_end + gutter, page_width - margin)
+
+
+def _section_geometry(lang: str, width: float, height: float, lines):
+    headings = _expected_headings(lang, "")
+    boxes = {}
+    for heading in headings:
+        matches = [box for words, box in lines if " ".join(word for word, _ in words) == heading]
+        assert len(matches) == 1, f"missing, split, or duplicated native heading {heading!r}"
+        boxes[heading] = matches[0]
+    for chain, bounds in zip((headings[:2], headings[2:]), _body_columns(width), strict=True):
+        for heading in chain:
+            x_min, y_min, x_max, y_max = boxes[heading]
+            assert abs(x_min - bounds[0]) <= GEOMETRY_TOLERANCE_PT, (heading, boxes[heading])
+            assert x_min < x_max <= bounds[1] + GEOMETRY_TOLERANCE_PT
+            assert 0 <= y_min < y_max <= height
+        assert all(boxes[a][3] < boxes[b][1] for a, b in zip(chain, chain[1:])), (
+            f"incoherent column section sequence: {chain}"
+        )
+    return boxes
+
+
+def _geometric_heading_order(lang: str, width: float, height: float, lines):
+    """Merge coherent semantic columns by independently extracted heading height."""
+    boxes = _section_geometry(lang, width, height, lines)
+    headings = _expected_headings(lang, "")
+    left, right = list(headings[:2]), list(headings[2:])
+    result = []
+    while left or right:
+        # Same-height headings retain the left-to-right page order.
+        if not right or (left and boxes[left[0]][1] <= boxes[right[0]][1] + GEOMETRY_TOLERANCE_PT):
+            result.append(left.pop(0))
+        else:
+            result.append(right.pop(0))
+    return result
+
+
+def _expected_poppler_headings(lang: str, pdf: Path) -> list[str]:
+    width, height, lines = _bbox_lines(pdf, native_lines=True)
+    return _geometric_heading_order(lang, width, height, lines)
+
+
+def _pdf_baseline(cm, tm, page_height: float):
+    """Transform a text baseline to the unrotated page's top-left coordinates."""
+    assert abs(cm[1]) < 0.0001 and abs(cm[2]) < 0.0001
+    assert abs(abs(cm[0]) - 1) < 0.0001 and abs(abs(cm[3]) - 1) < 0.0001
+    x = tm[4] * cm[0] + tm[5] * cm[2] + cm[4]
+    y = page_height - (tm[4] * cm[1] + tm[5] * cm[3] + cm[5])
+    return x, y
+
+
+def _normalized_component_gap(spans, experience: str, projects: str, left_bounds):
+    """Measure cap-frame top minus the complete preceding entry's baseline bottom.
+
+    The zero-margin components use cap-height top edges and baseline bottom edges.
+    Include the marker/date grid, not only evidence text: a one-line 9pt marker
+    can extend below its 8.5pt text. Source-order bounds also expose overlapping
+    trailing content instead of silently dropping it by a Y-coordinate filter.
+    """
+    indices = {}
+    for label in (experience, projects):
+        matches = [i for i, span in enumerate(spans) if span["text"] == label]
+        assert len(matches) == 1, f"missing, split, or duplicated source heading {label!r}"
+        indices[label] = matches[0]
+    start, end = indices[experience], indices[projects]
+    assert start < end, "Projects precedes Experience in the source stream"
+    heading = spans[end]
+    assert heading["cap_height"] is not None, "missing independent heading CapHeight"
+    assert 0 < heading["cap_height"] < 1000
+    preceding = spans[start + 1 : end]
+    assert preceding, "empty Experience section"
+    assert all(
+        left_bounds[0] - GEOMETRY_TOLERANCE_PT
+        <= span["x"]
+        <= left_bounds[1] + GEOMETRY_TOLERANCE_PT
+        for span in preceding
+    ), "another column interrupts the source Experience section"
+    top = heading["y"] - heading["cap_height"] / 1000 * heading["size"]
+    return top - max(span["y"] for span in preceding)
+
+
+def _experience_projects_component_gap(reader, lang: str):
+    page = reader.pages[0]
     labels = SECTION_LABELS[lang]
-    # Geometry-aware Poppler advances through the asymmetric columns by height.
-    return [
+    spans = []
+
+    def collect(text, cm, tm, font, font_size):
+        text = text.strip()
+        if not text:
+            return
+        cap_height = None
+        if text == labels["projects"]:
+            assert font is not None, "heading has no font metrics"
+            descendants = font.get("/DescendantFonts")
+            face = descendants[0].get_object() if descendants else font
+            descriptor = face["/FontDescriptor"].get_object()
+            cap_height = float(descriptor["/CapHeight"])
+        x, y = _pdf_baseline(cm, tm, float(page.mediabox.height))
+        spans.append(
+            {"text": text, "x": x, "y": y, "size": float(font_size), "cap_height": cap_height}
+        )
+
+    page.extract_text(visitor_text=collect)
+    return _normalized_component_gap(
+        spans,
         labels["experience"],
-        labels["profile"],
-        labels["skills"],
-        labels["education"],
         labels["projects"],
-        labels["publications"],
-        labels["awards"],
-        labels["languages"],
-    ]
+        _body_columns(float(page.mediabox.width))[0],
+    )
 
 
 def _assert_heading_order(text: str, headings: list[str], extractor: str) -> None:
@@ -213,21 +318,18 @@ def test_project_cards_are_equal_height_and_naturally_padded(built_pdf):
 
 
 def test_experience_and_projects_have_a_consistent_boundary_gap(built_pdf):
-    """The project heading gets a restrained, shared separation from Experience."""
-    lang, _, pdf, _, _, _ = built_pdf
-    heading_text = "AUSGEWÄHLTE PROJEKTE" if lang == "de" else "SELECTED PROJECTS"
-    _, _, lines = _bbox_lines(pdf)
-    heading = next(
-        box for words, box in lines if " ".join(word for word, _ in words) == heading_text
+    """S owns one 28pt component gap, not a fixed glyph-to-glyph distance."""
+    lang, _, pdf, reader, _, _ = built_pdf
+    width, height, lines = _bbox_lines(pdf, native_lines=True)
+    _section_geometry(lang, width, height, lines)
+    gap = _experience_projects_component_gap(reader, lang)
+    assert gap == pytest.approx(28, abs=GEOMETRY_TOLERANCE_PT), (
+        f"unexpected Experience/projects component gap: {gap:.5f}pt"
     )
-    prior = [box for _, box in lines if box[2] < 340 and box[3] < heading[1]]
-    assert prior
-    gap = heading[1] - max(box[3] for box in prior)
-    assert 10 <= gap <= 12, f"unexpected Experience/projects gap: {gap:.2f}pt"
 
 
 def test_all_variants_are_one_page_flat_text_in_one_order(built_pdf):
-    lang, target, _, reader, poppler, pypdf_text = built_pdf
+    lang, target, pdf, reader, poppler, pypdf_text = built_pdf
     headings = _expected_headings(lang, target)
 
     assert len(reader.pages) == 1, f"{lang}/{target} grew to {len(reader.pages)} pages"
@@ -237,7 +339,9 @@ def test_all_variants_are_one_page_flat_text_in_one_order(built_pdf):
         assert len(text) > 800, f"{extractor}: PDF appears image-only or incomplete"
         assert "Jin-Ho Lee" in text
         assert "jinho.michael.lee@gmail.com" in text
-        expected_order = _expected_poppler_headings(lang) if extractor == "poppler" else headings
+        expected_order = (
+            _expected_poppler_headings(lang, pdf) if extractor == "poppler" else headings
+        )
         _assert_heading_order(text, expected_order, extractor)
         for keyword in TARGET_KEYWORDS[target]:
             assert keyword in text, f"{extractor}: missing target keyword {keyword!r}"
@@ -301,31 +405,49 @@ def _page_text(pdf: Path, page: int) -> list[str]:
     return [line.strip() for line in text.splitlines() if line.strip()]
 
 
-def _bbox_lines(pdf: Path):
-    """Return page dimensions and visual rows reconstructed from Poppler words."""
+def _bbox_lines(pdf: Path, *, native_lines: bool = False):
     html = subprocess.run(
         ["pdftotext", "-f", "1", "-l", "1", "-bbox-layout", str(pdf), "-"],
         check=True,
         capture_output=True,
         text=True,
     ).stdout
+    return _bbox_rows(html, native_lines=native_lines)
+
+
+def _bbox_rows(html: str, *, native_lines: bool = False):
+    """Preserve native body lines; only masthead contacts need same-Y grid joining."""
     root = ET.fromstring(html)
     page = next(element for element in root.iter() if element.tag.endswith("page"))
+
+    def words_in(element):
+        return [
+            (
+                word.text or "",
+                tuple(float(word.attrib[key]) for key in ("xMin", "yMin", "xMax", "yMax")),
+            )
+            for word in element.iter()
+            if word.tag.endswith("word")
+        ]
+
     rows: list[list[tuple[str, tuple[float, ...]]]] = []
-    words = []
-    for word in (element for element in page.iter() if element.tag.endswith("word")):
-        box = tuple(float(word.attrib[key]) for key in ("xMin", "yMin", "xMax", "yMax"))
-        words.append((word.text or "", box))
-    for word, box in sorted(words, key=lambda item: (item[1][1], item[1][0])):
-        row = next(
-            (candidate for candidate in rows if abs(candidate[0][1][1] - box[1]) < 0.2), None
-        )
-        if row is None:
-            rows.append([(word, box)])
-        else:
-            row.append((word, box))
+    if native_lines:
+        rows = [words_in(line) for line in page.iter() if line.tag.endswith("line")]
+    else:
+        # Retain the established contact-grid reconstruction unchanged.
+        for word, box in sorted(words_in(page), key=lambda item: (item[1][1], item[1][0])):
+            row = next(
+                (candidate for candidate in rows if abs(candidate[0][1][1] - box[1]) < 0.2),
+                None,
+            )
+            if row is None:
+                rows.append([(word, box)])
+            else:
+                row.append((word, box))
     lines = []
     for row in rows:
+        if not row:
+            continue
         row.sort(key=lambda item: item[1][0])
         boxes = [box for _, box in row]
         lines.append(
