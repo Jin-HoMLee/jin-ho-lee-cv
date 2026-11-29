@@ -94,7 +94,8 @@ def _check_typst_version(
     if len(tokens) < 2:
         if retain_child_streams:
             print(
-                "warning: typst version response is unusable; continuing unverified.", file=sys.stderr
+                "warning: typst version response is unusable; continuing unverified.",
+                file=sys.stderr,
             )
         return
     installed = tokens[1]
@@ -234,7 +235,9 @@ def _load_exclusive_case_input(
             or not isinstance(text, str)
             or not text.strip()
         ):
-            raise CaseInputError("case bullet must have unique source references and non-empty text")
+            raise CaseInputError(
+                "case bullet must have unique source references and non-empty text"
+            )
         key = tuple(sorted(refs))
         if key not in _CASE_CINTELLIC_REF_SETS or key in bullets:
             raise CaseInputError("case bullet reference set is unknown or repeated")
@@ -253,7 +256,9 @@ def _prepare_data_from_args(
 ) -> dict[str, Any]:
     has_case = args.exclusive_case_input is not None
     if has_case != (args.expected_case_id is not None):
-        raise CaseInputError("case input and independent expected case identifier are required together")
+        raise CaseInputError(
+            "case input and independent expected case identifier are required together"
+        )
     case_input = (
         _load_exclusive_case_input(
             args.exclusive_case_input,
@@ -264,7 +269,9 @@ def _prepare_data_from_args(
         if has_case
         else {}
     )
-    content_dir = content_dir or (Path(args.content_dir) if args.content_dir else REPO_ROOT / "content")
+    content_dir = content_dir or (
+        Path(args.content_dir) if args.content_dir else REPO_ROOT / "content"
+    )
     if private_path is None and args.private:
         private_path = _private_yaml_path()
     return prepare_data(

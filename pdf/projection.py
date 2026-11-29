@@ -271,10 +271,7 @@ def build_one_page_layout(
                 role=cintellic["role"],
                 period=cintellic["period"],
                 bullets=(
-                    [
-                        exclusive_cintellic_bullets[refs]
-                        for refs in (("C1",), ("C2",), ("C1", "C2"))
-                    ]
+                    [exclusive_cintellic_bullets[refs] for refs in (("C1",), ("C2",), ("C1", "C2"))]
                     if exclusive_case
                     else [
                         _bullet_by_refs(cintellic, ["C1"], lang),
