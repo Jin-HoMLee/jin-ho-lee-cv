@@ -26,26 +26,79 @@ def _private_yaml_path() -> Path:
     return Path(override) if override else REPO_ROOT / "content.private" / "private.yaml"
 
 
-def _check_typst_version() -> None:
-    """Warn if installed Typst doesn't match the version pinned in .typstversion."""
-    pinned_file = REPO_ROOT / ".typstversion"
+def _forward_native_stream(fd: int, data: bytes | None) -> None:
+    """Forward original child bytes to the enclosing producer's retained sink."""
+    remaining = memoryview(data or b"")
+    while remaining:
+        written = os.write(fd, remaining)
+        if written <= 0:
+            raise OSError("native stream forwarding stopped")
+        remaining = remaining[written:]
+
+
+def _check_typst_version(
+    *,
+    retain_child_streams: bool = False,
+    version_file: Path | None = None,
+    env: dict[str, str] | None = None,
+    timeout: float = 15.0,
+) -> None:
+    """Warn on mismatch; explicit case builds also retain binary diagnostics.
+
+    Warnings do not prevent compilation. A failed or mismatched check must not
+    be treated by the caller as verified native-tool acceptance.
+    """
+    pinned_file = version_file if version_file is not None else REPO_ROOT / ".typstversion"
     if not pinned_file.exists():
         return
     pinned = pinned_file.read_text().strip()
 
-    try:
-        result = subprocess.run(["typst", "--version"], capture_output=True, text=True, check=False)
-    except FileNotFoundError:
-        return  # typst not installed; the compile call will surface that error
-    if result.returncode != 0:
-        return
+    if retain_child_streams:
+        try:
+            result = subprocess.run(
+                ["typst", "--version"], capture_output=True, check=False, timeout=timeout, env=env
+            )
+        except subprocess.TimeoutExpired as exc:
+            _forward_native_stream(1, exc.stdout)
+            _forward_native_stream(2, exc.stderr)
+            print("warning: typst version check timed out; continuing unverified.", file=sys.stderr)
+            return
+        except OSError as exc:
+            print(
+                f"warning: typst version check could not start ({type(exc).__name__}); "
+                "continuing unverified.",
+                file=sys.stderr,
+            )
+            return
+        _forward_native_stream(1, result.stdout)
+        _forward_native_stream(2, result.stderr)
+        if result.returncode != 0:
+            print(
+                f"warning: typst version check exited {result.returncode}; continuing unverified.",
+                file=sys.stderr,
+            )
+            return
+        tokens = (result.stdout or b"").decode("utf-8", errors="replace").split()
+    else:
+        # Keep the ordinary stock check's invocation and warning/continue policy.
+        try:
+            result = subprocess.run(
+                ["typst", "--version"], capture_output=True, text=True, check=False
+            )
+        except FileNotFoundError:
+            return  # the compile call will surface a missing Typst executable
+        if result.returncode != 0:
+            return
+        tokens = result.stdout.split()
 
-    # Output looks like "typst 0.14.2 (abc123)" — take the second token
-    tokens = result.stdout.split()
     if len(tokens) < 2:
+        if retain_child_streams:
+            print(
+                "warning: typst version response is unusable; continuing unverified.",
+                file=sys.stderr,
+            )
         return
     installed = tokens[1]
-
     if installed != pinned:
         print(
             f"warning: typst version mismatch (pinned: {pinned}, installed: {installed}). "
@@ -78,6 +131,9 @@ def prepare_data(
     private_path: Path | None,
     lang: str,
     target: str = "bridge",
+    exclusive_case: bool = False,
+    exclusive_subtitle: str | None = None,
+    exclusive_cintellic_bullets: dict[tuple[str, ...], str] | None = None,
 ) -> dict[str, Any]:
     """Load content and return the concise, target-aware application-PDF view.
 
@@ -127,8 +183,100 @@ def prepare_data(
         {"label": link_labels["google_scholar"], "url": links["googlescholar"]},
         {"label": link_labels["web_cv"], "url": website + web_path},
     ]
-    resolved["pdf_layout"] = build_one_page_layout(resolved, target=target, lang=lang)
+    resolved["pdf_layout"] = build_one_page_layout(
+        resolved,
+        target=target,
+        lang=lang,
+        exclusive_case=exclusive_case,
+        exclusive_subtitle=exclusive_subtitle,
+        exclusive_cintellic_bullets=exclusive_cintellic_bullets,
+    )
     return _to_serializable(resolved)
+
+
+class CaseInputError(ValueError):
+    """An explicitly selected external case input is invalid; never use stock fallback."""
+
+
+_CASE_CINTELLIC_REF_SETS = {("C1",), ("C2",), ("C1", "C2")}
+
+
+def _load_exclusive_case_input(
+    path: str, *, target: str, lang: str, expected_case_id: str
+) -> dict[str, Any]:
+    if target != "ds-ml" or lang != "de":
+        raise CaseInputError("case input is supported only for German ds-ml")
+    if not isinstance(expected_case_id, str) or not expected_case_id.strip():
+        raise CaseInputError("an independent non-empty expected case identifier is required")
+    try:
+        payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        raise CaseInputError("case input must be readable UTF-8 JSON") from None
+    if not isinstance(payload, dict) or set(payload) != {"case", "subtitle", "cintellic_bullets"}:
+        raise CaseInputError("case input has invalid root fields")
+    if payload["case"] != expected_case_id:
+        raise CaseInputError("case input does not match the independent expected identifier")
+    subtitle = payload["subtitle"]
+    if not isinstance(subtitle, str) or not subtitle.strip():
+        raise CaseInputError("case subtitle must be non-empty text")
+    items = payload["cintellic_bullets"]
+    if not isinstance(items, list):
+        raise CaseInputError("case bullets must be a list")
+    bullets: dict[tuple[str, ...], str] = {}
+    for item in items:
+        if not isinstance(item, dict) or set(item) != {"source_refs", "text"}:
+            raise CaseInputError("case bullet has invalid fields")
+        refs, text = item["source_refs"], item["text"]
+        if (
+            not isinstance(refs, list)
+            or not refs
+            or not all(isinstance(ref, str) for ref in refs)
+            or len(refs) != len(set(refs))
+            or not isinstance(text, str)
+            or not text.strip()
+        ):
+            raise CaseInputError(
+                "case bullet must have unique source references and non-empty text"
+            )
+        key = tuple(sorted(refs))
+        if key not in _CASE_CINTELLIC_REF_SETS or key in bullets:
+            raise CaseInputError("case bullet reference set is unknown or repeated")
+        bullets[key] = text
+    if set(bullets) != _CASE_CINTELLIC_REF_SETS:
+        raise CaseInputError("case input must supply each of the three reference sets exactly once")
+    return {
+        "exclusive_case": True,
+        "exclusive_subtitle": subtitle,
+        "exclusive_cintellic_bullets": bullets,
+    }
+
+
+def _prepare_data_from_args(
+    args: argparse.Namespace, *, content_dir: Path | None = None, private_path: Path | None = None
+) -> dict[str, Any]:
+    has_case = args.exclusive_case_input is not None
+    if has_case != (args.expected_case_id is not None):
+        raise CaseInputError(
+            "case input and independent expected case identifier are required together"
+        )
+    case_input = (
+        _load_exclusive_case_input(
+            args.exclusive_case_input,
+            target=args.target,
+            lang=args.lang,
+            expected_case_id=args.expected_case_id,
+        )
+        if has_case
+        else {}
+    )
+    content_dir = content_dir or (
+        Path(args.content_dir) if args.content_dir else REPO_ROOT / "content"
+    )
+    if private_path is None and args.private:
+        private_path = _private_yaml_path()
+    return prepare_data(
+        content_dir, private_path=private_path, lang=args.lang, target=args.target, **case_input
+    )
 
 
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -162,6 +310,16 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         ),
     )
     p.add_argument(
+        "--exclusive-case-input",
+        default=None,
+        help="External case JSON for a German ds-ml projection; requires --expected-case-id.",
+    )
+    p.add_argument(
+        "--expected-case-id",
+        default=None,
+        help="Independent accepted case identifier; required iff --exclusive-case-input is supplied.",
+    )
+    p.add_argument(
         "--private",
         action="store_true",
         help="Merge content.private/private.yaml; PDF lands in dist-private/",
@@ -177,7 +335,7 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv)
 
-    _check_typst_version()
+    _check_typst_version(retain_child_streams=args.exclusive_case_input is not None)
 
     content_dir = Path(args.content_dir) if args.content_dir else REPO_ROOT / "content"
     private_path = _private_yaml_path() if args.private else None
@@ -190,7 +348,11 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 2
 
-    data = prepare_data(content_dir, private_path=private_path, lang=args.lang, target=args.target)
+    try:
+        data = _prepare_data_from_args(args, content_dir=content_dir, private_path=private_path)
+    except CaseInputError as exc:
+        print(f"invalid case input: {exc}", file=sys.stderr)
+        return 2
 
     cache_dir = REPO_ROOT / "pdf" / ".cache"
     cache_dir.mkdir(parents=True, exist_ok=True)

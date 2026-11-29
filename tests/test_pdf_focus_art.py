@@ -132,4 +132,5 @@ def test_pdf_focus_is_plain_role_first_without_decorative_art():
     assert "build(lang, variant, content_dir, tailored=bool(applied))" in exporter
     projection = (REPO_ROOT / "pdf/projection.py").read_text(encoding="utf-8")
     assert '"comp-bio": {' in projection
-    assert '"proof_line"' in projection
+    assert '"proof_line"' not in projection
+    assert '"bank analytical processes → GCP"' in projection

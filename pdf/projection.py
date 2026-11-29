@@ -144,8 +144,32 @@ def _pick(items: list[str], *wanted: str) -> list[str]:
     return selected
 
 
-def build_one_page_layout(data: dict[str, Any], *, target: str, lang: str) -> dict[str, Any]:
-    """Build the approved one-page display model from resolved canonical facts."""
+def build_one_page_layout(
+    data: dict[str, Any],
+    *,
+    target: str,
+    lang: str,
+    exclusive_case: bool = False,
+    exclusive_subtitle: str | None = None,
+    exclusive_cintellic_bullets: dict[tuple[str, ...], str] | None = None,
+) -> dict[str, Any]:
+    """Build the one-page display model; explicit case wording stays external."""
+    if exclusive_case and (
+        target != "ds-ml"
+        or lang != "de"
+        or not isinstance(exclusive_subtitle, str)
+        or not exclusive_subtitle.strip()
+        or not isinstance(exclusive_cintellic_bullets, dict)
+        or set(exclusive_cintellic_bullets) != {("C1",), ("C2",), ("C1", "C2")}
+        or not all(
+            isinstance(text, str) and text.strip() for text in exclusive_cintellic_bullets.values()
+        )
+    ):
+        raise ValueError("invalid explicit case projection")
+    if not exclusive_case and (
+        exclusive_subtitle is not None or exclusive_cintellic_bullets is not None
+    ):
+        raise ValueError("case overrides require explicit case selection")
     independent = _entry_by_id(data, "independent")
     cintellic = _entry_by_id(data, "cintellic")
     neuefische = _entry_by_id(data, "neuefische")
@@ -231,10 +255,14 @@ def build_one_page_layout(data: dict[str, Any], *, target: str, lang: str) -> di
                 org=independent["org"]["name"],
                 role=independent["role"],
                 period=independent["period"],
-                bullets=[
-                    _bullet_by_refs(independent, ["D4"], lang),
-                    _bullet_by_refs(independent, ["D2"], lang),
-                ]
+                bullets=(
+                    [_bullet_by_refs(independent, ["D2"], lang)]
+                    if exclusive_case
+                    else [
+                        _bullet_by_refs(independent, ["D4"], lang),
+                        _bullet_by_refs(independent, ["D2"], lang),
+                    ]
+                )
                 + extras["independent"],
             ),
             entry(
@@ -242,11 +270,15 @@ def build_one_page_layout(data: dict[str, Any], *, target: str, lang: str) -> di
                 org=cintellic["org"]["name"],
                 role=cintellic["role"],
                 period=cintellic["period"],
-                bullets=[
-                    _bullet_by_refs(cintellic, ["C1"], lang),
-                    _bullet_by_refs(cintellic, ["C2"], lang),
-                ]
-                + extras["cintellic"],
+                bullets=(
+                    [exclusive_cintellic_bullets[refs] for refs in (("C1",), ("C2",), ("C1", "C2"))]
+                    if exclusive_case
+                    else [
+                        _bullet_by_refs(cintellic, ["C1"], lang),
+                        _bullet_by_refs(cintellic, ["C2"], lang),
+                    ]
+                    + extras["cintellic"]
+                ),
             ),
             entry(
                 ["neuefische"],
@@ -387,7 +419,9 @@ def build_one_page_layout(data: dict[str, Any], *, target: str, lang: str) -> di
         ]
 
     metric_labels = {
-        "processes": _localized(lang, "Cintellic delivery → GCP", "Cintellic-Delivery → GCP"),
+        "processes": _localized(
+            lang, "bank analytical processes → GCP", "Analytische Bankprozesse → GCP"
+        ),
         "publications": _localized(lang, "research publications", "Forschungspublikationen"),
         "research": _localized(lang, "research portfolio", "Forschungsportfolio"),
         "certified": _localized(lang, "certified engineer", "zertifizierter Engineer"),
@@ -445,6 +479,8 @@ def build_one_page_layout(data: dict[str, Any], *, target: str, lang: str) -> di
             ),
         },
     }[target]
+    if exclusive_case:
+        focus["subtitle"] = exclusive_subtitle
 
     profile = data["profile"]["tagline"]
     for marker in (" Maintains a public", " Pflegt eine öffentliche"):
@@ -462,12 +498,6 @@ def build_one_page_layout(data: dict[str, Any], *, target: str, lang: str) -> di
             "12 peer-reviewte Publikationen stammen aus dem separaten Portfolio der experimentellen Biophysik — nicht aus Genomik-Publikationen.",
         )
 
-    proof_line = _localized(
-        lang,
-        "Proof · 1,000+ Cintellic processes → GCP · 12 peer-reviewed publications · experimental biophysics.",
-        "Nachweis · 1.000+ Cintellic-Prozesse → GCP · 12 peer-reviewte Publikationen · experimentelle Biophysik.",
-    )
-
     return {
         "target": target,
         "focus": focus,
@@ -475,7 +505,6 @@ def build_one_page_layout(data: dict[str, Any], *, target: str, lang: str) -> di
         "metrics": [{"value": value, "label": metric_labels[label]} for value, label in metrics],
         "experience": experience,
         "proofs": proofs,
-        "proof_line": proof_line,
         "skills": skills,
         "education": copy.deepcopy(
             data["education"][:1] if target == "comp-bio" else data["education"]
