@@ -43,11 +43,11 @@ class DesignSourceTests(unittest.TestCase):
 
     def test_common_tokens_are_target_independent(self):
         for key, value in {
-            "attachment": "2pt",
-            "title-to-rule": "2pt",
+            "attachment": "5pt",
+            "title-to-rule": "4pt",
             "rule-width": "0.7pt",
-            "rule-to-content": "6pt",
-            "supporting-section": "18pt",
+            "rule-to-content": "9pt",
+            "supporting-section": "22pt",
             "supporting-group": "8pt",
             "profile-to-metrics": "8pt",
             "bullet": "5pt",
@@ -61,6 +61,8 @@ class DesignSourceTests(unittest.TestCase):
     def test_parent_stacks_own_sibling_spacing(self):
         self.assertIn("stack(dir: ttb, spacing: gap, ..items)", self.template)
         self.assertIn("set par(spacing: 0pt)", self.template)
+        self.assertIn("set par(leading: 0.72em)", self.template)
+        self.assertIn("#set par(leading: 0.52em, justify: false)", self.template)
         self.assertIn("set block(above: 0pt, below: 0pt)", self.template)
         for source in (
             "layout.experience.map(experience-entry)",

@@ -5,11 +5,11 @@
 #let layout = data.pdf_layout
 // Active CV anatomy; pdf/styles.typ is not used by this renderer.
 #let rhythm = (
-  attachment: 2pt,
-  title-to-rule: 2pt,
+  attachment: 5pt,
+  title-to-rule: 4pt,
   rule-width: 0.7pt,
-  rule-to-content: 6pt,
-  supporting-section: 18pt,
+  rule-to-content: 9pt,
+  supporting-section: 22pt,
   supporting-group: 8pt,
   profile-to-metrics: 8pt,
   bullet: 5pt,
@@ -54,6 +54,9 @@
 // Only the body components normalize automatic paragraph/block margins;
 // masthead, focus panel and footer retain their existing frame and typography.
 #let component(body) = {
+  // Typst leading is added to the cap-height frame, not a CSS line-height.
+  // At 8.5pt this yields a 12.053pt baseline advance (about 1.42em).
+  set par(leading: 0.72em)
   set par(spacing: 0pt)
   set block(above: 0pt, below: 0pt)
   body
