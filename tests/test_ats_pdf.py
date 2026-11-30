@@ -552,6 +552,86 @@ def test_main_evidence_uses_readable_type(built_pdf):
     assert min(sizes) >= 8.5, f"main evidence fell below the 8.5pt readability floor: {sizes}"
 
 
+def _text_ink_geometry(reader):
+    """Actual font boxes and baselines, not nominal stack-gap declarations."""
+    page = reader.pages[0]
+    spans = []
+
+    def collect(text, cm, tm, font, font_size):
+        text = text.strip()
+        if not text:
+            return
+        assert font is not None, "text has no independent font metrics"
+        descendants = font.get("/DescendantFonts")
+        face = descendants[0].get_object() if descendants else font
+        descriptor = face["/FontDescriptor"].get_object()
+        x, baseline = _pdf_baseline(cm, tm, float(page.mediabox.height))
+        size = float(font_size)
+        spans.append(
+            {
+                "text": text,
+                "size": size,
+                "baseline": baseline,
+                "box": (
+                    x,
+                    baseline - float(descriptor["/Ascent"]) / 1000 * size,
+                    baseline - float(descriptor["/Descent"]) / 1000 * size,
+                ),
+            }
+        )
+
+    page.extract_text(visitor_text=collect)
+    return spans
+
+
+def test_body_attachments_and_line_advance_are_readable(built_pdf):
+    """A frame gap must leave visible air; Typst leading is not CSS line-height."""
+    lang, _, _, reader, _, _ = built_pdf
+    spans = _text_ink_geometry(reader)
+    experience = next(
+        i for i, span in enumerate(spans) if span["text"] == SECTION_LABELS[lang]["experience"]
+    )
+    projects = next(
+        i for i, span in enumerate(spans) if span["text"] == SECTION_LABELS[lang]["projects"]
+    )
+    section = spans[experience + 1 : projects]
+    role = next(span for span in section if span["size"] == 9.5)
+    org_index = next(i for i, span in enumerate(section) if span["size"] == 7.8)
+    org = section[org_index]
+    marker = next(i for i in range(org_index + 1, len(section)) if section[i]["text"] == "•")
+    next_marker = next(i for i in range(marker + 1, len(section)) if section[i]["text"] == "•")
+    evidence = [span for span in section[marker + 1 : next_marker] if span["size"] == 8.5]
+    assert evidence
+    attachment = evidence[0]["box"][1] - org["box"][2]
+    assert attachment >= 2, f"organization and first evidence are stacked: {attachment:.3f}pt"
+    heading_clearance = role["box"][1] - spans[experience]["box"][2]
+    assert heading_clearance >= 9, (
+        f"heading and section body are cramped: {heading_clearance:.3f}pt"
+    )
+    baselines = sorted({round(span["baseline"], 4) for span in evidence})
+    assert len(baselines) >= 2, (
+        "expected the stock evidence paragraph to exercise multiline leading"
+    )
+    advances = [b - a for a, b in zip(baselines, baselines[1:])]
+    assert min(advances) >= 8.5 * 1.35, f"evidence lines are too tightly led: {advances}"
+
+
+def test_body_does_not_leave_a_quarter_page_before_footer(built_pdf):
+    """Reject the reported quarter-page void, without stretching content to fill."""
+    lang, _, _, reader, _, _ = built_pdf
+    spans = _text_ink_geometry(reader)
+    start = next(
+        i for i, span in enumerate(spans) if span["text"] == SECTION_LABELS[lang]["experience"]
+    )
+    footer = next(i for i, span in enumerate(spans) if span["text"].startswith("JIN-HO LEE"))
+    assert start < footer
+    body_bottom = max(span["box"][2] for span in spans[start:footer])
+    clearance = spans[footer]["box"][1] - body_bottom
+    assert 12 <= clearance <= float(reader.pages[0].mediabox.height) * 0.20, (
+        f"body/footer clearance is disproportionate or overlapping: {clearance:.2f}pt"
+    )
+
+
 def _image_xobjects(resources) -> list[str]:
     images: list[str] = []
     for name, reference in resources.get("/XObject", {}).items():
