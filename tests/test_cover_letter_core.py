@@ -46,10 +46,17 @@ def test_safe_path_accepts_dir_and_file(apps):
     )
 
 
-def test_safe_path_rejects_symlink_escape(apps):
-    (apps / "leak").symlink_to(REPO_ROOT / "content")
-    with pytest.raises(ValueError):
-        clc._safe_application_path("leak/personal.yaml", apps_dir=apps)
+def test_safe_path_rejects_directory_link_escape(apps, filesystem_link):
+    """The Phase 11 path-safety contract rejects paths that resolve outside applications/."""
+    archive = apps.parent / "archived-application"
+    archive.mkdir()
+    draft = archive / "draft.md"
+    draft.touch()
+    with filesystem_link(apps / "linked-application", archive) as link:
+        candidate = link / draft.name
+        assert candidate.samefile(draft)
+        with pytest.raises(ValueError, match=r"^path escapes applications/"):
+            clc._safe_application_path(candidate.relative_to(apps).as_posix(), apps_dir=apps)
 
 
 def test_sanitize_slug():
