@@ -1,5 +1,8 @@
 """Shared pytest fixtures."""
 
+import os
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 import pytest
@@ -10,6 +13,30 @@ SCHEMA_PATH = REPO_ROOT / "schema" / "cv.schema.json"
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
 REAL_PRIVATE_YAML = REPO_ROOT / "content.private" / "private.yaml"
 REAL_MASTER_CV = REPO_ROOT / "master-cv"
+
+
+@pytest.fixture
+def filesystem_link():
+    @contextmanager
+    def create(link: Path, target: Path) -> Iterator[Path]:
+        if os.name == "nt":
+            # Directory junctions resolve through the filesystem without symlink privileges.
+            from _winapi import CreateJunction
+
+            CreateJunction(str(target), str(link))
+        else:
+            link.symlink_to(target, target_is_directory=target.is_dir())
+
+        try:
+            assert link.samefile(target)
+            yield link
+        finally:
+            if os.name == "nt":
+                link.rmdir()
+            else:
+                link.unlink()
+
+    return create
 
 
 @pytest.fixture(scope="session", autouse=True)

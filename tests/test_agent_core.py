@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 import tempfile
 from pathlib import Path
@@ -27,6 +28,27 @@ def cv_tree(tmp_path: Path) -> Path:
     return content
 
 
+@pytest.fixture
+def linked_content_yaml(tmp_path, filesystem_link):
+    content = tmp_path / "content"
+    content.mkdir()
+    shutil.copyfile(REAL_CONTENT / "personal.yaml", content / "personal.yaml")
+    archive = tmp_path / "content.private"
+    archive.mkdir()
+    record = archive / "private.yaml"
+    record.touch()
+    if os.name == "nt":
+        link, target = content / "linked-archive", archive
+        candidate = link / record.name
+    else:
+        link, target = content / "linked-record.yaml", record
+        candidate = link
+
+    with filesystem_link(link, target):
+        assert candidate.samefile(record)
+        yield content, candidate
+
+
 @pytest.mark.parametrize(
     "bad",
     [
@@ -43,10 +65,13 @@ def test_safe_path_rejects(cv_tree, bad):
         agent_core._safe_content_path(bad, content_dir=cv_tree)
 
 
-def test_safe_path_rejects_symlink_escape(cv_tree):
-    (cv_tree / "leak.yaml").symlink_to(cv_tree.parent / "content.private" / "private.yaml")
-    with pytest.raises(ValueError):
-        agent_core._safe_content_path("leak.yaml", content_dir=cv_tree)
+def test_safe_path_rejects_link_escape(linked_content_yaml):
+    """The Phase 10 path-safety contract rejects YAML outside content/."""
+    content, candidate = linked_content_yaml
+    with pytest.raises(ValueError, match=r"^path escapes content/"):
+        agent_core._safe_content_path(
+            candidate.relative_to(content).as_posix(), content_dir=content
+        )
 
 
 def test_safe_path_accepts_real_file(cv_tree):
@@ -85,10 +110,11 @@ def test_list_content_files_relative_sorted(cv_tree):
     assert not any("content.private" in f for f in files)
 
 
-def test_list_content_files_excludes_symlink_to_private(cv_tree):
-    (cv_tree / "leak.yaml").symlink_to(cv_tree.parent / "content.private" / "private.yaml")
-    files = agent_core.list_content_files(content_dir=cv_tree)
-    assert "leak.yaml" not in files
+def test_list_content_files_excludes_link_to_private(linked_content_yaml):
+    """The Phase 10 editable-file contract excludes discovered YAML outside content/."""
+    content, candidate = linked_content_yaml
+    assert candidate in content.rglob("*.yaml")
+    assert agent_core.list_content_files(content_dir=content) == ["personal.yaml"]
 
 
 def test_validate_cv_clean(cv_tree):
