@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -46,10 +48,32 @@ def test_safe_path_accepts_dir_and_file(apps):
     )
 
 
-def test_safe_path_rejects_symlink_escape(apps):
-    (apps / "leak").symlink_to(REPO_ROOT / "content")
-    with pytest.raises(ValueError):
-        clc._safe_application_path("leak/personal.yaml", apps_dir=apps)
+def test_safe_path_rejects_directory_link_escape(apps):
+    """The Phase 11 path-safety contract rejects paths that resolve outside applications/."""
+    archive = apps.parent / "archived-application"
+    archive.mkdir()
+    draft = archive / "draft.md"
+    draft.touch()
+    link = apps / "linked-application"
+    if os.name == "nt":
+        # Junctions exercise real path resolution without the symlink privilege on Windows.
+        subprocess.run(
+            ["cmd.exe", "/d", "/c", "mklink", "/J", link.name, str(Path("..") / archive.name)],
+            cwd=apps,
+            check=True,
+        )
+    else:
+        link.symlink_to(archive, target_is_directory=True)
+
+    try:
+        assert (link / draft.name).resolve(strict=True) == draft.resolve(strict=True)
+        with pytest.raises(ValueError, match=r"^path escapes applications/"):
+            clc._safe_application_path(f"{link.name}/{draft.name}", apps_dir=apps)
+    finally:
+        if os.name == "nt":
+            link.rmdir()
+        else:
+            link.unlink()
 
 
 def test_sanitize_slug():
