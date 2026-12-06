@@ -17,7 +17,7 @@ cohorts.
 ================================================================================
 EXPERIENCE
 ================================================================================
-Independent Bioinformatics & ML/AI Engineer - Independent / Self-Directed    (2025-08 to present)
+Bioinformatics & ML/AI Engineer - Independent / Self-Directed    (2025-08 to present)
   - Agentic AI: Built LLM agent systems with tool use, routing, multi-agent orchestration, and persistent memory.
   - Computer Vision: Building an on-device Chrome extension for badminton analysis (TensorFlow.js, ONNX Runtime Web).
   - Bioinformatics: Rebuilt the 2015 SNU computational prototype in Snakemake to predict splice neoepitope candidates.
