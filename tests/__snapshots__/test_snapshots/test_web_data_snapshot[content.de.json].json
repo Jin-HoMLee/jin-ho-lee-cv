@@ -240,7 +240,7 @@
         "name": "Independent / Self-Directed",
         "url": null
       },
-      "role": "Unabhängiger Bioinformatik- & ML/AI-Engineer",
+      "role": "Bioinformatiker & ML/AI-Engineer",
       "period": {
         "start": "2025-08",
         "end": null
@@ -1213,7 +1213,7 @@
     "experience_chapters": [
       {
         "id": "independent",
-        "label": "Unabhängiger Bioinformatik- & ML/AI-Engineer",
+        "label": "Bioinformatiker & ML/AI-Engineer",
         "entries": [
           {
             "id": "independent-rnd-2025",

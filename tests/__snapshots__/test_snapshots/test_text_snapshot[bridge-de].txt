@@ -27,7 +27,7 @@ Betreuung von 10+ Studierenden.
 ================================================================================
 BERUFSERFAHRUNG
 ================================================================================
-Unabhängiger Bioinformatik- & ML/AI-Engineer - Independent / Self-Directed    (2025-08 bis heute)
+Bioinformatiker & ML/AI-Engineer - Independent / Self-Directed    (2025-08 bis heute)
   - Agenten-KI: LLM-Agenten mit Tools, Routing, Multi-Agenten-Orchestrierung und persistentem Gedächtnis.
   - Computer Vision: Client-seitige Chrome-Erweiterung zur Badminton-Analyse (TensorFlow.js, ONNX Runtime Web).
   - Bioinformatik: SNU-Prototyp von 2015 in Snakemake für vorhergesagte Splice-Neoepitop-Kandidaten neu aufgebaut.
