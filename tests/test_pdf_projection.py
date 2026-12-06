@@ -283,7 +283,7 @@ def test_source_grounded_role_coaching_and_2015_claims(content_dir):
     l5 = canonical["projects"]["L5"]
 
     # The stock CV lists independence in the affiliation, not the role title.
-    assert independent["role"]["en"] == "Bioinformatics & ML/AI Engineer"
+    assert independent["role"]["en"] == "Bioinformatician & ML/AI Engineer"
     assert any(
         "Snakemake" in bullet["en"] and bullet["refs"] == ["L5"]
         for bullet in independent["bullets"]
