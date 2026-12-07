@@ -421,6 +421,24 @@ def test_research_labels_match_the_approved_bilingual_stock_wording(content_dir)
             assert research["role"] == expected
 
 
+def test_research_work_covers_the_full_project_lifecycle_in_both_languages(content_dir):
+    # The requested research wording must describe the work, not coordination alone.
+    expected = {
+        "en": ("study design", "experiments", "analysis", "publication"),
+        "de": ("Studiendesign", "Experimenten", "Analyse", "Publikation"),
+    }
+    for lang, stages in expected.items():
+        for target in ("bridge", "comp-bio", "ds-ml"):
+            layout = prepare_data(content_dir, private_path=None, lang=lang, target=target)[
+                "pdf_layout"
+            ]
+            research = next(
+                item for item in layout["experience"] if item["source_ids"] == ["research"]
+            )
+            text = " ".join(research["bullets"])
+            assert all(stage in text for stage in stages)
+
+
 def test_comp_bio_compact_proofs_preserve_both_grouped_sources(content_dir):
     expected = {
         "en": (

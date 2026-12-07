@@ -80,7 +80,7 @@
       "endDate": "2022-07-28",
       "highlights": [
         "Genomics: NCT HLA/neoantigen NGS pipelines and SNU splice-candidate RNA-Seq; colorectal SNVs reference-sequenced at NCT/DKFZ (not SNU splice-candidate validation).",
-        "Biophysics: Coordinated concurrent super-resolution and spatial chromatin-analysis projects (MATLAB/Python).",
+        "Biophysics: Led concurrent super-resolution and chromatin projects from study design and experiments to analysis and publication (MATLAB/Python).",
         "Neurobiology: Studied radiation effects on 3D neural progenitor differentiation and extracellular vesicles."
       ]
     }
@@ -543,7 +543,7 @@
     },
     {
       "name": "Experimental Biophysics Portfolio — Chromatin Nano-Architecture & DNA Repair",
-      "description": "Coordinated multiple concurrent research streams combining super-resolution microscopy with computational spatial analysis of chromatin nano-architecture and DNA-repair complexes.",
+      "description": "Led concurrent super-resolution and chromatin research from study design and experiments through spatial analysis and publication, including collaboration and student supervision on DNA-repair projects.",
       "highlights": [
         "Experimental Portfolio: Led study design and delivery across concurrent COMBO-FISH chromatin-mapping and single-molecule localization microscopy projects on DNA-damage repair.",
         "Quantitative Analysis: Built MATLAB, R, and Python workflows for imaging data, spatial point-pattern analysis, and nanoscale cluster detection (DBSCAN).",
