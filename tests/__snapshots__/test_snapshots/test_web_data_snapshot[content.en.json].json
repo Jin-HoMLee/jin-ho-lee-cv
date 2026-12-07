@@ -50,7 +50,7 @@
     "answer_block": "Data Scientist and ML Engineer shipping production ML on GCP, grounded in bioinformatics — turning complex data into reproducible systems and decisions.",
     "tagline": "Data Scientist and ML Engineer with bioinformatics roots — production ML and cloud delivery on GCP.",
     "paragraphs": [
-      "Worked across bioinformatics and experimental biophysics: unpublished NGS/RNA-Seq genomics project work (HLA typing and splice-derived neoepitope candidate pipelines) at the National Center for Tumor Diseases (NCT) and Seoul National University (SNU), plus quantitative bioimage analysis and wet-lab research at the German Cancer Research Center (DKFZ), Forschungszentrum Jülich (FZ Jülich), and Kirchhoff Institute for Physics (KIP). The experimental-biophysics line comprised a coordinated portfolio of multiple concurrent imaging, DNA-repair, chromatin, and radiation-biology projects and produced 12 peer-reviewed research publications — first- and shared-first author — not genomics papers.",
+      "Worked across bioinformatics and experimental biophysics: NGS/RNA-Seq genomics project work (HLA typing and splice-derived neoepitope candidate pipelines) at the National Center for Tumor Diseases (NCT) and Seoul National University (SNU), plus quantitative bioimage analysis and wet-lab research at the German Cancer Research Center (DKFZ), Forschungszentrum Jülich (FZ Jülich), and Kirchhoff Institute for Physics (KIP). The experimental-biophysics line comprised a coordinated portfolio of multiple concurrent imaging, DNA-repair, chromatin, and radiation-biology projects and produced 12 peer-reviewed research publications — first- and shared-first author — not genomics papers.",
       "As a Cintellic consultant for an international bank, architected the migration of 1,000+ analytical processes to Google Cloud and shipped BigQueryML models for anti-financial-crime & KYC. At neuefische, taught Python, SQL, and ML lifecycles to 100+ specialists across applied data-science cohorts; in research, secured third-party funding and supervised 10+ students."
     ]
   },
@@ -339,23 +339,23 @@
         "name": "Forschungszentrum Jülich (FZ Jülich) / Institute of Molecular Pathology (IMP), Vienna BioCenter / Kirchhoff Institute for Physics (KIP) / German Cancer Research Center (DKFZ) / National Center for Tumor Diseases (NCT) / Seoul National University (SNU)",
         "url": null
       },
-      "role": "Doctoral & Post-Graduate Researcher (doctorate not awarded)",
+      "role": "Science & Research",
       "period": {
         "start": "2014-04",
         "end": "2022-07"
       },
       "bullets": [
         {
-          "en": "Genomics: unpublished NCT HLA/neoantigen NGS pipelines and SNU splice-candidate RNA-Seq; colorectal SNVs reference-sequenced at NCT/DKFZ (not SNU splice-candidate validation).",
-          "de": "Genomik: unveröffentlichte NCT-HLA-/Neoantigen-NGS-Pipelines und SNU-Splice-Kandidaten-RNA-Seq; kolorektale SNVs per Referenzsequenzierung am NCT/DKFZ (keine Validierung der SNU-Splice-Kandidaten).",
+          "en": "Genomics: NCT HLA/neoantigen NGS pipelines and SNU splice-candidate RNA-Seq; colorectal SNVs reference-sequenced at NCT/DKFZ (not SNU splice-candidate validation).",
+          "de": "Genomik: NCT-HLA-/Neoantigen-NGS-Pipelines und SNU-Splice-Kandidaten-RNA-Seq; kolorektale SNVs per Referenzsequenzierung am NCT/DKFZ (keine Validierung der SNU-Splice-Kandidaten).",
           "refs": [
             "L1",
             "L2"
           ]
         },
         {
-          "en": "Biophysics: Coordinated concurrent super-resolution and spatial chromatin-analysis projects (MATLAB/Python).",
-          "de": "Biophysik: Parallele Super-Resolution- und räumliche Chromatinanalyse-Projekte koordiniert (MATLAB/Python).",
+          "en": "Super-resolution & chromatin: Led concurrent research from study design and experiments to analysis and publication (MATLAB/Python).",
+          "de": "Super-Resolution & Chromatin: Parallele Forschung von Studiendesign und Experimenten bis zu Analyse und Publikation geleitet (MATLAB/Python).",
           "refs": [
             "L3"
           ]
@@ -375,7 +375,8 @@
       "id": "C1",
       "category": "consulting",
       "title": "Anti-Financial Crime – Know Your Customer (KYC) Platform",
-      "summary": "Cloud migration and analytics environment development for financial crime detection at a large international bank.",
+      "summary": "Developed a Google Cloud analytics environment for financial crime detection at an international bank, migrating SAS reporting workflows to Python pipelines and preparing a data model for Looker.",
+      "short_description": "Cloud migration and analytics for financial crime detection.",
       "role": "Lead Business Functional Analyst (Cintellic GmbH)",
       "period": {
         "start": "2024-08",
@@ -402,6 +403,7 @@
       "category": "consulting",
       "title": "Hyper-Personalized Digital Customer Platform",
       "summary": "Data model development supporting hyper-personalized customer communication during migration of customer data infrastructure to Google Cloud.",
+      "short_description": "Customer data model for personalized communication on Google Cloud.",
       "role": "Lead Business Functional Analyst (Cintellic GmbH)",
       "period": {
         "start": "2024-05",
@@ -425,6 +427,7 @@
       "category": "data-science",
       "title": "SignMeUp – Real-Time American Sign Language (ASL) Recognition",
       "summary": "Built a real-time ASL recognition prototype: an end-to-end machine-learning pipeline that extracts hand landmarks, classifies temporal gestures, and gives sign-language learners immediate feedback.",
+      "short_description": "Real-time American Sign Language recognition prototype.",
       "role": "Project Manager / Data Scientist (neuefische GmbH)",
       "period": {
         "start": "2023-09",
@@ -453,6 +456,7 @@
       "open_source": true,
       "title": "badminton-vision – Real-Time On-Device Computer Vision for Badminton",
       "summary": "Fully on-device Chrome MV3 extension for real-time badminton match analysis, with browser-based pose, racket, and shuttle detection; actively rebuilding toward its first stable release.",
+      "short_description": "On-device browser extension for badminton match analysis.",
       "role": "Independent Developer",
       "period": {
         "start": "2025-06",
@@ -479,6 +483,7 @@
       "category": "data-science",
       "title": "Data Science Bootcamp Program",
       "summary": "Coached multiple cohorts through an applied data-science program, combining Python, SQL, machine learning, visualization, and capstone delivery with hands-on technical mentoring.",
+      "short_description": "Applied data-science coaching and capstone mentoring.",
       "role": "Data Science Coach (neuefische GmbH)",
       "period": {
         "start": "2023-09",
@@ -509,6 +514,7 @@
       "open_source": true,
       "title": "claude-personas – Multi-Persona Framework for Claude Code",
       "summary": "Framework for running multiple specialized Claude Code personas in parallel, each with its own isolated, role-specific persistent memory, so a solo developer can cover multiple roles across a project.",
+      "short_description": "Framework for parallel Claude Code personas with isolated memory.",
       "role": "Author and Maintainer (Open Source)",
       "period": {
         "start": "2026-05",
@@ -532,7 +538,8 @@
       "id": "L1",
       "category": "life-science",
       "title": "Cancer Neoantigen Discovery – Transcriptome-Wide Splice Analysis",
-      "summary": "Unpublished computational pipeline predicting splice-junction–derived neoepitope candidate peptides from RNA-Seq data.",
+      "summary": "Computational pipeline predicting splice-junction–derived neoepitope candidate peptides from RNA-Seq data.",
+      "short_description": "RNA-seq splice-neoepitope prediction as a computational proof of concept.",
       "role": "Bioinformatics Research Intern (Seoul National University)",
       "period": {
         "start": "2015-08",
@@ -552,13 +559,14 @@
         "Cross-referenced candidate junctions with published transcript/isoform reports.",
         "Compared computational mutation-derived and splice-derived neoepitope candidate sets (no experimental co-targeting claim)."
       ],
-      "outcome": "SNU internship 2015: unpublished computational proof of concept — novel splice junctions in TCGA BRCA/LUAD/LAML RNA-seq, three-frame translation of short junction contigs, NetMHCpan predicted HLA-A*02:01 candidate 9-mers. No experimental validation, clinical use, publication, or patent."
+      "outcome": "SNU internship 2015: computational proof of concept — novel splice junctions in TCGA BRCA/LUAD/LAML RNA-seq, three-frame translation of short junction contigs, NetMHCpan predicted HLA-A*02:01 candidate 9-mers. No experimental validation, clinical use or patent."
     },
     "L2": {
       "id": "L2",
       "category": "life-science",
       "title": "Personalized Immunotherapy – High-Throughput HLA Typing Pipeline",
-      "summary": "B.Sc. thesis project: Bioinformatics workflow for identifying patient-specific cancer targets and automating HLA genotyping from Next-Generation Sequencing (NGS) data.",
+      "summary": "Bioinformatics workflow for identifying patient-specific cancer targets and automating HLA genotyping from Next-Generation Sequencing (NGS) data.",
+      "short_description": "Computational HLA typing and MHC-I binding screens from sequencing data.",
       "role": "Bioinformatics Bachelor Thesis Student (NCT Heidelberg)",
       "period": {
         "start": "2014-04",
@@ -578,13 +586,14 @@
         "Engineered a consensus methodology integrating multiple HLA typing algorithms to resolve sequence ambiguities and improve call consistency.",
         "Checked the pipeline computationally by comparing binding-specificity predictions across HLA alleles to flag inconsistent allele calls."
       ],
-      "outcome": "B.Sc. thesis, NCT Heidelberg: in-silico HLA typing from WES/NGS and ANN-based MHC-I binding screens for missense-mutation candidates. Unpublished."
+      "outcome": "B.Sc. thesis, NCT Heidelberg: in-silico HLA typing from WES/NGS and ANN-based MHC-I binding screens for missense-mutation candidates."
     },
     "L3": {
       "id": "L3",
       "category": "life-science",
       "title": "Experimental Biophysics Portfolio — Chromatin Nano-Architecture & DNA Repair",
-      "summary": "Coordinated multiple concurrent research streams combining super-resolution microscopy with computational spatial analysis of chromatin nano-architecture and DNA-repair complexes.",
+      "summary": "Super-resolution & chromatin: Led concurrent research from study design and experiments through data analysis and publication, including collaboration and student supervision across projects.",
+      "short_description": "Super-resolution microscopy and spatial chromatin analysis.",
       "role": "Graduate Researcher / Master's Candidate",
       "period": {
         "start": "2017-02",
@@ -611,6 +620,7 @@
       "category": "life-science",
       "title": "Neural Stem Cell Research – Radiation Effects on 3D Differentiation",
       "summary": "Scientific research project investigating the impact of ionizing radiation and extracellular vesicles on human neural progenitor cell differentiation.",
+      "short_description": "Radiation and extracellular vesicles in neural progenitor differentiation.",
       "role": "Doctoral Researcher (RWTH Aachen, Forschungszentrum Jülich)",
       "period": {
         "start": "2018-09",
@@ -637,7 +647,8 @@
       "category": "life-science",
       "open_source": true,
       "title": "Splice Neoepitope Pipeline – Reproducible Snakemake Workflow",
-      "summary": "Modernised, open-source reimplementation of the 2015 SNU computational proof of concept for predicted splice-junction–derived neoepitope candidates as a reproducible Snakemake pipeline with optional structural modelling.",
+      "summary": "Modernised, open-source reimplementation of the 2015 SNU computational proof of concept for predicting splice neoepitope candidates from RNA-seq data as a reproducible Snakemake pipeline with optional structural modelling.",
+      "short_description": "Open-source RNA-seq pipeline for predicting splice neoepitope candidates, with reproducible Snakemake workflows and optional structural modelling.",
       "role": "Author and Maintainer (Open Source)",
       "period": {
         "start": "2026-03",
@@ -670,7 +681,8 @@
       "id": "C1",
       "category": "consulting",
       "title": "Anti-Financial Crime – Know Your Customer (KYC) Platform",
-      "summary": "Cloud migration and analytics environment development for financial crime detection at a large international bank.",
+      "summary": "Developed a Google Cloud analytics environment for financial crime detection at an international bank, migrating SAS reporting workflows to Python pipelines and preparing a data model for Looker.",
+      "short_description": "Cloud migration and analytics for financial crime detection.",
       "role": "Lead Business Functional Analyst (Cintellic GmbH)",
       "period": {
         "start": "2024-08",
@@ -697,6 +709,7 @@
       "category": "data-science",
       "title": "SignMeUp – Real-Time American Sign Language (ASL) Recognition",
       "summary": "Built a real-time ASL recognition prototype: an end-to-end machine-learning pipeline that extracts hand landmarks, classifies temporal gestures, and gives sign-language learners immediate feedback.",
+      "short_description": "Real-time American Sign Language recognition prototype.",
       "role": "Project Manager / Data Scientist (neuefische GmbH)",
       "period": {
         "start": "2023-09",
@@ -724,7 +737,8 @@
       "category": "life-science",
       "open_source": true,
       "title": "Splice Neoepitope Pipeline – Reproducible Snakemake Workflow",
-      "summary": "Modernised, open-source reimplementation of the 2015 SNU computational proof of concept for predicted splice-junction–derived neoepitope candidates as a reproducible Snakemake pipeline with optional structural modelling.",
+      "summary": "Modernised, open-source reimplementation of the 2015 SNU computational proof of concept for predicting splice neoepitope candidates from RNA-seq data as a reproducible Snakemake pipeline with optional structural modelling.",
+      "short_description": "Open-source RNA-seq pipeline for predicting splice neoepitope candidates, with reproducible Snakemake workflows and optional structural modelling.",
       "role": "Author and Maintainer (Open Source)",
       "period": {
         "start": "2026-03",
@@ -1521,7 +1535,7 @@
             "type": "Internship",
             "role": "Research Intern — Bio & Health Informatics",
             "org": "Seoul National University · Seoul, South Korea",
-            "summary": "Built an unpublished Shell/Python/R proof-of-concept pipeline from TCGA RNA-Seq splice junctions to predicted, unvalidated MHC-I-binding neoepitope candidates.",
+            "summary": "Built a Shell/Python/R proof-of-concept pipeline from TCGA RNA-Seq splice junctions to predicted, unvalidated MHC-I-binding neoepitope candidates.",
             "tags": [
               "RNA-Seq",
               "splice junctions",

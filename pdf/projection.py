@@ -92,6 +92,7 @@ def _proof(data: dict[str, Any], project_id: str) -> dict[str, Any]:
         "source_ids": [project_id],
         "title": project["title"].split(" – ")[0],
         "text": project["summary"],
+        "short_text": project.get("short_description", project["summary"]),
         "url": data["project_links"][project_id],
         "links": [{"id": project_id, "url": data["project_links"][project_id]}],
     }
@@ -294,9 +295,7 @@ def build_one_page_layout(
             entry(
                 ["research"],
                 org=research_org,
-                role=_localized(
-                    lang, "Scientific research foundation", "Wissenschaftliche Grundlage"
-                ),
+                role=_localized(lang, "Science & Research", "Wissenschaftliche Forschung"),
                 period=research["period"],
                 bullets=[_bullet_by_refs(research, ["L3"], lang)] + extras["research"],
             ),
@@ -348,8 +347,11 @@ def build_one_page_layout(
         proofs.append(
             {
                 "source_ids": ["L2", "L1"],
-                "title": _localized(lang, "HLA & neoantigen work", "HLA- & Neoantigen-Arbeit"),
+                "title": _localized(lang, "HLA typing", "HLA-Typisierung"),
                 "text": l2["summary"] + " " + l1["summary"],
+                "short_text": l2.get("short_description", l2["summary"])
+                + " "
+                + l1.get("short_description", l1["summary"]),
                 "url": data["project_links"]["L2"],
                 "links": [
                     {"id": project_id, "url": data["project_links"][project_id]}

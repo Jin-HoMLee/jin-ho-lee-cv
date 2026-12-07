@@ -1,7 +1,8 @@
 id: L2
 category: life-science
 title: "Personalized Immunotherapy – High-Throughput HLA Typing Pipeline"
-summary: "B.Sc. thesis project: Bioinformatics workflow for identifying patient-specific cancer targets and automating HLA genotyping from Next-Generation Sequencing (NGS) data."
+summary: "Bioinformatics workflow for identifying patient-specific cancer targets and automating HLA genotyping from Next-Generation Sequencing (NGS) data."
+short_description: "Computational HLA typing and MHC-I binding screens from sequencing data."
 role: "Bioinformatics Bachelor Thesis Student (NCT Heidelberg)"
 period:
   start: "2014-04"
@@ -18,4 +19,4 @@ contributions:
   - "Implemented predictive modeling using ANNs (NetMHCPan) to screen missense mutations for MHC-I binding affinity."
   - "Engineered a consensus methodology integrating multiple HLA typing algorithms to resolve sequence ambiguities and improve call consistency."
   - "Checked the pipeline computationally by comparing binding-specificity predictions across HLA alleles to flag inconsistent allele calls."
-outcome: "B.Sc. thesis, NCT Heidelberg: in-silico HLA typing from WES/NGS and ANN-based MHC-I binding screens for missense-mutation candidates. Unpublished."
+outcome: "B.Sc. thesis, NCT Heidelberg: in-silico HLA typing from WES/NGS and ANN-based MHC-I binding screens for missense-mutation candidates."

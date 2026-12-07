@@ -63,17 +63,17 @@
     name: "Forschungszentrum Jülich (FZ Jülich) / Institute of Molecular Pathology (IMP), Vienna BioCenter / Kirchhoff Institute for Physics (KIP) / German Cancer Research Center (DKFZ) / National Center for Tumor Diseases (NCT) / Seoul National University (SNU)"
     url: null
   role:
-    en: "Doctoral & Post-Graduate Researcher (doctorate not awarded)"
-    de: "Doktorand & postgradualer Forscher (Promotion nicht abgeschlossen)"
+    en: "Science & Research"
+    de: "Wissenschaftliche Forschung"
   period:
     start: "2014-04"
     end: "2022-07"
   bullets:
-    - en: "Genomics: unpublished NCT HLA/neoantigen NGS pipelines and SNU splice-candidate RNA-Seq; colorectal SNVs reference-sequenced at NCT/DKFZ (not SNU splice-candidate validation)."
-      de: "Genomik: unveröffentlichte NCT-HLA-/Neoantigen-NGS-Pipelines und SNU-Splice-Kandidaten-RNA-Seq; kolorektale SNVs per Referenzsequenzierung am NCT/DKFZ (keine Validierung der SNU-Splice-Kandidaten)."
+    - en: "Genomics: NCT HLA/neoantigen NGS pipelines and SNU splice-candidate RNA-Seq; colorectal SNVs reference-sequenced at NCT/DKFZ (not SNU splice-candidate validation)."
+      de: "Genomik: NCT-HLA-/Neoantigen-NGS-Pipelines und SNU-Splice-Kandidaten-RNA-Seq; kolorektale SNVs per Referenzsequenzierung am NCT/DKFZ (keine Validierung der SNU-Splice-Kandidaten)."
       refs: [L1, L2]
-    - en: "Biophysics: Coordinated concurrent super-resolution and spatial chromatin-analysis projects (MATLAB/Python)."
-      de: "Biophysik: Parallele Super-Resolution- und räumliche Chromatinanalyse-Projekte koordiniert (MATLAB/Python)."
+    - en: "Super-resolution & chromatin: Led concurrent research from study design and experiments to analysis and publication (MATLAB/Python)."
+      de: "Super-Resolution & Chromatin: Parallele Forschung von Studiendesign und Experimenten bis zu Analyse und Publikation geleitet (MATLAB/Python)."
       refs: [L3]
     - en: "Neurobiology: Studied radiation effects on 3D neural progenitor differentiation and extracellular vesicles."
       de: "Neurobiologie: Strahlungseffekte auf 3D-Differenzierung neuronaler Vorläufer und extrazelluläre Vesikel untersucht."

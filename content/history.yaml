@@ -357,8 +357,8 @@ experience_chapters:
           en: Seoul National University · Seoul, South Korea
           de: Seoul National University · Seoul, Südkorea
         summary:
-          en: Built an unpublished Shell/Python/R proof-of-concept pipeline from TCGA RNA-Seq splice junctions to predicted, unvalidated MHC-I-binding neoepitope candidates.
-          de: Eine unveröffentlichte Shell-/Python-/R-Proof-of-Concept-Pipeline von TCGA-RNA-Seq-Splice-Junctions zu vorhergesagten, unvalidierten MHC-I-bindenden Neoepitop-Kandidaten entwickelt.
+          en: Built a Shell/Python/R proof-of-concept pipeline from TCGA RNA-Seq splice junctions to predicted, unvalidated MHC-I-binding neoepitope candidates.
+          de: Eine Shell-/Python-/R-Proof-of-Concept-Pipeline von TCGA-RNA-Seq-Splice-Junctions zu vorhergesagten, unvalidierten MHC-I-bindenden Neoepitop-Kandidaten entwickelt.
         tags:
           - RNA-Seq
           - splice junctions

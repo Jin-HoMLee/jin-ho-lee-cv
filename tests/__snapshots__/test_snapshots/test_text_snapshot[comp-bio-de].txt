@@ -7,13 +7,12 @@ PROFIL
 ================================================================================
 Entwicklung von In-silico-Pipelines zur HLA-Typisierung und Neoantigen-
 Kandidatenidentifizierung aus realen Patienten-NGS- und RNA-Seq-Daten am NCT und
-an der SNU (unveröffentlichte computergestützte Projektarbeit), später in
-reproduzierbare Snakemake-Workflows überführt. Ein koordiniertes
-Forschungsportfolio in experimenteller Biophysik am DKFZ, FZ Jülich und KIP
-umfasste mehrere parallel laufende Projekte zu Super-Resolution, DNA-
-Schadensreparatur und Chromatinanalyse und brachte 12 peer-reviewed
-Forschungspublikationen — als Erst- bzw. geteilter Erstautor — hervor, keine
-Genomik-Publikationen.
+an der SNU (computergestützte Projektarbeit), später in reproduzierbare
+Snakemake-Workflows überführt. Ein koordiniertes Forschungsportfolio in
+experimenteller Biophysik am DKFZ, FZ Jülich und KIP umfasste mehrere parallel
+laufende Projekte zu Super-Resolution, DNA-Schadensreparatur und
+Chromatinanalyse und brachte 12 peer-reviewed Forschungspublikationen — als
+Erst- bzw. geteilter Erstautor — hervor, keine Genomik-Publikationen.
 
 Ebenso zu Hause in der Produktion: Migration von 1.000+ analytischen Prozessen
 in die Google Cloud, Aufbau reproduzierbarer Daten-Pipelines und Unterricht von
@@ -38,9 +37,9 @@ Data Science Trainee & Associate - neuefische GmbH    (2023-02 bis 2024-04)
   - Coaching-Umsetzung: Schulung von 100+ Fachkräften in Python, SQL und ML-Lebenszyklen im Rahmen praxisnaher Data-Science-Kohorten; Betreuung von Capstone-Projekten.
   - ML-Entwicklung: Echtzeit-ASL-Erkennungsprototyp mit LSTMs, MediaPipe und TensorFlow entwickelt.
 
-Doktorand & postgradualer Forscher (Promotion nicht abgeschlossen) - Forschungszentrum Jülich (FZ Jülich) / Institute of Molecular Pathology (IMP), Vienna BioCenter / Kirchhoff Institute for Physics (KIP) / German Cancer Research Center (DKFZ) / National Center for Tumor Diseases (NCT) / Seoul National University (SNU)    (2014-04 bis 2022-07)
-  - Genomik: unveröffentlichte NCT-HLA-/Neoantigen-NGS-Pipelines und SNU-Splice-Kandidaten-RNA-Seq; kolorektale SNVs per Referenzsequenzierung am NCT/DKFZ (keine Validierung der SNU-Splice-Kandidaten).
-  - Biophysik: Parallele Super-Resolution- und räumliche Chromatinanalyse-Projekte koordiniert (MATLAB/Python).
+Wissenschaftliche Forschung - Forschungszentrum Jülich (FZ Jülich) / Institute of Molecular Pathology (IMP), Vienna BioCenter / Kirchhoff Institute for Physics (KIP) / German Cancer Research Center (DKFZ) / National Center for Tumor Diseases (NCT) / Seoul National University (SNU)    (2014-04 bis 2022-07)
+  - Genomik: NCT-HLA-/Neoantigen-NGS-Pipelines und SNU-Splice-Kandidaten-RNA-Seq; kolorektale SNVs per Referenzsequenzierung am NCT/DKFZ (keine Validierung der SNU-Splice-Kandidaten).
+  - Super-Resolution & Chromatin: Parallele Forschung von Studiendesign und Experimenten bis zu Analyse und Publikation geleitet (MATLAB/Python).
   - Neurobiologie: Strahlungseffekte auf 3D-Differenzierung neuronaler Vorläufer und extrazelluläre Vesikel untersucht.
 
 ================================================================================
@@ -49,8 +48,8 @@ AUSGEWÄHLTE PROJEKTE
 Splice-Neoepitop-Pipeline – Reproduzierbarer Snakemake-Workflow    (2026-03 bis heute)
   Autor und Maintainer (Open Source)
   Modernisierte Open-Source-Neuimplementierung des computergestützten SNU-Proof-
-  of-Concept von 2015 für vorhergesagte splice-junction-abgeleitete Neoepitop-
-  Kandidaten als reproduzierbare Snakemake-Pipeline mit optionaler
+  of-Concept von 2015 zur Vorhersage von Splice-Neoepitop-Kandidaten aus RNA-
+  Seq-Daten als reproduzierbare Snakemake-Pipeline mit optionaler
   Strukturmodellierung.
   Ergebnis: Open-Source-Snakemake-8-Workflow (MIT): RNA-Seq → Junction-Klassen
   gegen matched normal + GENCODE → OptiType-HLA → MHCflurry-MHC-I-
@@ -62,22 +61,21 @@ Splice-Neoepitop-Pipeline – Reproduzierbarer Snakemake-Workflow    (2026-03 bi
 
 Personalisierte Immuntherapie – Hochdurchsatz-HLA-Typisierungs-Pipeline    (2014-04 bis 2014-05)
   Bioinformatik-Bachelorand (NCT Heidelberg)
-  B.Sc.-Thesisprojekt: Bioinformatischer Workflow zur Identifizierung
-  patientenspezifischer Krebs-Targets und Automatisierung der HLA-
-  Genotypisierung aus Next-Generation-Sequencing-Daten (NGS).
+  Bioinformatischer Workflow zur Identifizierung patientenspezifischer Krebs-
+  Targets und Automatisierung der HLA-Genotypisierung aus Next-Generation-
+  Sequencing-Daten (NGS).
   Ergebnis: B.Sc.-Thesis, NCT Heidelberg: In-silico-HLA-Typisierung aus WES/NGS
   und ANN-basierte MHC-I-Bindungsscreens für Missense-Mutationskandidaten.
-  Unveröffentlicht.
 
 Krebs-Neoantigen-Entdeckung – Transkriptomweite Splice-Analyse    (2015-08 bis 2015-11)
   Bioinformatik-Forschungspraktikant (Seoul National University)
-  Unveröffentlichte computergestützte Pipeline zur Vorhersage splice-junction-
-  abgeleiteter Neoepitop-Kandidatenpeptide aus RNA-Seq-Daten.
-  Ergebnis: SNU-Praktikum 2015: unveröffentlichter computergestützter
-  Machbarkeitsnachweis — neue Splice-Junctions in TCGA-BRCA/LUAD/LAML-RNA-Seq,
-  Drei-Rahmen-Translation kurzer Junction-Contigs, von NetMHCpan vorhergesagte
+  Computergestützte Pipeline zur Vorhersage splice-junction-abgeleiteter
+  Neoepitop-Kandidatenpeptide aus RNA-Seq-Daten.
+  Ergebnis: SNU-Praktikum 2015: computergestützter Machbarkeitsnachweis — neue
+  Splice-Junctions in TCGA-BRCA/LUAD/LAML-RNA-Seq, Drei-Rahmen-Translation
+  kurzer Junction-Contigs, von NetMHCpan vorhergesagte
   HLA-A*02:01-Kandidaten-9-mere. Keine experimentelle Validierung, klinische
-  Nutzung, Publikation oder Patent.
+  Nutzung oder Patent.
 
 ================================================================================
 AUSBILDUNG

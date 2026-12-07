@@ -31,9 +31,9 @@ Data Science Trainee & Associate - neuefische GmbH    (2023-02 bis 2024-04)
   - ML-Entwicklung: Echtzeit-ASL-Erkennungsprototyp mit LSTMs, MediaPipe und TensorFlow entwickelt.
   - Coaching-Umsetzung: Schulung von 100+ Fachkräften in Python, SQL und ML-Lebenszyklen im Rahmen praxisnaher Data-Science-Kohorten; Betreuung von Capstone-Projekten.
 
-Doktorand & postgradualer Forscher (Promotion nicht abgeschlossen) - Forschungszentrum Jülich (FZ Jülich) / Institute of Molecular Pathology (IMP), Vienna BioCenter / Kirchhoff Institute for Physics (KIP) / German Cancer Research Center (DKFZ) / National Center for Tumor Diseases (NCT) / Seoul National University (SNU)    (2014-04 bis 2022-07)
-  - Genomik: unveröffentlichte NCT-HLA-/Neoantigen-NGS-Pipelines und SNU-Splice-Kandidaten-RNA-Seq; kolorektale SNVs per Referenzsequenzierung am NCT/DKFZ (keine Validierung der SNU-Splice-Kandidaten).
-  - Biophysik: Parallele Super-Resolution- und räumliche Chromatinanalyse-Projekte koordiniert (MATLAB/Python).
+Wissenschaftliche Forschung - Forschungszentrum Jülich (FZ Jülich) / Institute of Molecular Pathology (IMP), Vienna BioCenter / Kirchhoff Institute for Physics (KIP) / German Cancer Research Center (DKFZ) / National Center for Tumor Diseases (NCT) / Seoul National University (SNU)    (2014-04 bis 2022-07)
+  - Genomik: NCT-HLA-/Neoantigen-NGS-Pipelines und SNU-Splice-Kandidaten-RNA-Seq; kolorektale SNVs per Referenzsequenzierung am NCT/DKFZ (keine Validierung der SNU-Splice-Kandidaten).
+  - Super-Resolution & Chromatin: Parallele Forschung von Studiendesign und Experimenten bis zu Analyse und Publikation geleitet (MATLAB/Python).
   - Neurobiologie: Strahlungseffekte auf 3D-Differenzierung neuronaler Vorläufer und extrazelluläre Vesikel untersucht.
 
 ================================================================================
@@ -41,8 +41,10 @@ AUSGEWÄHLTE PROJEKTE
 ================================================================================
 Anti-Financial Crime – Know-Your-Customer-Plattform (KYC)    (2024-08 bis 2025-07)
   Lead Business Functional Analyst (Cintellic GmbH)
-  Cloud-Migration und Entwicklung einer Analyse-Umgebung zur Erkennung von
-  Finanzkriminalität bei einer großen internationalen Bank.
+  Entwicklung einer Google-Cloud-Analyseumgebung zur Erkennung von
+  Finanzkriminalität bei einer internationalen Bank, Migration von SAS-
+  Reporting-Workflows in Python-Pipelines und Vorbereitung eines Datenmodells
+  für Looker.
   Ergebnis: Ermöglichung der Überführung bestehender Reporting-Prozesse in eine
   skalierbare cloudbasierte Analyse-Umgebung.
 

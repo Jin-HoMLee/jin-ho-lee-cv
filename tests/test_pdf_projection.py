@@ -38,8 +38,8 @@ def test_experience_coverage_is_identical_across_targets_and_languages(content_d
         },
         "neuefische": {"en": ("Coaching", "ML Development"), "de": ("Coaching", "ML-Entwicklung")},
         "research": {
-            "en": ("Genomics", "Biophysics", "Neurobiology"),
-            "de": ("Genomik", "Biophysik", "Neurobiologie"),
+            "en": ("Genomics", "Super-resolution & chromatin", "Neurobiology"),
+            "de": ("Genomik", "Super-Resolution & Chromatin", "Neurobiologie"),
         },
     }
     for lang in ("en", "de"):
@@ -93,7 +93,7 @@ def test_comp_bio_projection_keeps_relevant_quantified_evidence(content_dir):
     assert len(_entry(data, "research")["bullets"]) == 3
     assert "NCT/DKFZ" in _entry(data, "research")["bullets"][0]["en"]
     assert "not SNU splice-candidate validation" in _entry(data, "research")["bullets"][0]["en"]
-    assert "doctorate not awarded" in _entry(data, "research")["role"]
+    assert _entry(data, "research")["role"] == "Science & Research"
 
     skills = _skill_items(data)
     assert {"RNA-Seq", "HLA Typing", "MHCflurry", "Snakemake", "Docker"} <= skills
@@ -289,7 +289,7 @@ def test_source_grounded_role_coaching_and_2015_claims(content_dir):
         for bullet in independent["bullets"]
     )
     assert "capstone" in neuefische["bullets"][0]["en"].lower()
-    assert "unpublished computational proof of concept" in l1["outcome"].lower()
+    assert "computational proof of concept" in l1["outcome"].lower()
     l1_text = " ".join(l1["contributions"] + [l1["outcome"]]).lower()
     assert "validated neoantigen" not in l1_text
     assert "tumor-specific" not in l1_text
@@ -314,7 +314,7 @@ def test_comp_bio_pdf_honesty_boundaries_for_application_export(content_dir):
     genomics = research["bullets"][0]["en"]
     tagline = data["profile"]["tagline"]
 
-    assert research["role"] == "Doctoral & Post-Graduate Researcher (doctorate not awarded)"
+    assert research["role"] == "Science & Research"
     assert "PhD" not in research["role"]
     assert "Dr." not in research["role"]
     assert "M.Sc." in tagline
@@ -322,9 +322,9 @@ def test_comp_bio_pdf_honesty_boundaries_for_application_export(content_dir):
     assert "NCT/DKFZ" in genomics
     assert "not SNU splice-candidate validation" in genomics
     assert [project["id"] for project in data["selected_projects"]] == ["L5", "L2", "L1"]
-    assert "unpublished" in data["selected_projects"][2]["outcome"].lower()
+    assert "computational" in data["selected_projects"][2]["outcome"].lower()
     assert "patent" in data["selected_projects"][2]["outcome"].lower()
-    assert "Unpublished" in data["selected_projects"][1]["outcome"]
+    assert "in-silico" in data["selected_projects"][1]["outcome"].lower()
     assert "not claimed as already run on SLURM" in data["selected_projects"][0]["outcome"]
     assert all(bullet.get("refs") != ["D4"] for bullet in independent["bullets"])
     assert "3 selected of 12 peer-reviewed" in data["publications_summary"]
@@ -384,12 +384,12 @@ def test_one_page_comp_bio_expands_grounded_research_evidence(content_dir):
     text = " ".join(research["bullets"])
 
     assert "NCT/DKFZ" in text
-    assert "super-resolution" in text
-    assert "DNA-repair" in text
+    assert "super-resolution" in text.lower()
+    assert "data analysis" in text
     assert "neural progenitor differentiation" in text
     assert "third-party funding" in text
     assert "10+ students" in text
-    assert "doctorate not awarded" in research["role"]
+    assert research["role"] == "Science & Research"
     assert [proof["source_ids"] for proof in layout["proofs"]] == [
         ["L5"],
         ["L2", "L1"],
@@ -404,6 +404,66 @@ def test_one_page_layout_is_localized(content_dir):
     text = " ".join(research["bullets"])
 
     assert layout["focus"]["title"] == "Computational Biologist · Bioinformatician"
-    assert "Promotion nicht abgeschlossen" in research["role"]
+    assert research["role"] == "Wissenschaftliche Forschung"
     assert "Drittmitteln" in text
     assert "10+ Studierenden" in text
+
+
+def test_research_labels_match_the_approved_bilingual_stock_wording(content_dir):
+    for lang, expected in (("en", "Science & Research"), ("de", "Wissenschaftliche Forschung")):
+        for target in ("bridge", "comp-bio", "ds-ml"):
+            layout = prepare_data(content_dir, private_path=None, lang=lang, target=target)[
+                "pdf_layout"
+            ]
+            research = next(
+                item for item in layout["experience"] if item["source_ids"] == ["research"]
+            )
+            assert research["role"] == expected
+
+
+def test_research_work_covers_the_full_project_lifecycle_in_both_languages(content_dir):
+    # The requested research wording must describe the work, not coordination alone.
+    expected = {
+        "en": ("study design", "experiments", "analysis", "publication"),
+        "de": ("Studiendesign", "Experimenten", "Analyse", "Publikation"),
+    }
+    for lang, stages in expected.items():
+        for target in ("bridge", "comp-bio", "ds-ml"):
+            layout = prepare_data(content_dir, private_path=None, lang=lang, target=target)[
+                "pdf_layout"
+            ]
+            research = next(
+                item for item in layout["experience"] if item["source_ids"] == ["research"]
+            )
+            text = " ".join(research["bullets"])
+            prefix = {"en": "Super-resolution & chromatin:", "de": "Super-Resolution & Chromatin:"}
+            assert any(bullet.startswith(prefix[lang]) for bullet in research["bullets"])
+            assert all(stage.lower() in text.lower() for stage in stages)
+            if target == "comp-bio":
+                assert {"en": "data analysis", "de": "Datenanalyse"}[lang] in text
+
+
+def test_comp_bio_compact_proofs_preserve_both_grouped_sources(content_dir):
+    expected = {
+        "en": (
+            "Open-source RNA-seq pipeline for predicting splice neoepitope candidates, "
+            "with reproducible Snakemake workflows and optional structural modelling.",
+            "Computational HLA typing and MHC-I binding screens from sequencing data. "
+            "RNA-seq splice-neoepitope prediction as a computational proof of concept.",
+        ),
+        "de": (
+            "Open-Source-RNA-Seq-Pipeline zur Vorhersage von Splice-Neoepitop-Kandidaten "
+            "mit reproduzierbaren Snakemake-Workflows und optionaler Strukturmodellierung.",
+            "Computergestützte HLA-Typisierung und MHC-I-Bindungsscreens aus Sequenzierungsdaten. "
+            "RNA-Seq-basierte Splice-Neoepitop-Vorhersage als computergestützter Machbarkeitsnachweis.",
+        ),
+    }
+    for lang, descriptions in expected.items():
+        proofs = prepare_data(content_dir, private_path=None, lang=lang, target="comp-bio")[
+            "pdf_layout"
+        ]["proofs"]
+        assert [proof["short_text"] for proof in proofs] == list(descriptions)
+        # The requested HLA title replaces the previous grouped-project label.
+        assert proofs[1]["title"] == {"en": "HLA typing", "de": "HLA-Typisierung"}[lang]
+        assert [link["id"] for link in proofs[1]["links"]] == ["L2", "L1"]
+        assert all(proof["text"] != proof["short_text"] for proof in proofs)

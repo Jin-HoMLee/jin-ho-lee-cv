@@ -325,6 +325,7 @@
         "category": { "enum": ["life-science", "data-science", "consulting"] },
         "title": { "type": "string", "minLength": 1 },
         "summary": { "type": "string", "minLength": 1 },
+        "short_description": { "type": "string", "minLength": 1 },
         "role": { "type": "string", "minLength": 1 },
         "period": { "$ref": "#/$defs/Period" },
         "technologies": {

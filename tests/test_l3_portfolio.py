@@ -14,9 +14,9 @@ def test_l3_is_an_umbrella_portfolio_without_inventing_an_exact_count(content_di
     assert l3_en["period"] == {"start": "2017-02", "end": "2018-08"}
 
     assert "Portfolio" in l3_en["title"]
-    assert "multiple concurrent research streams" in l3_en["summary"]
+    assert "concurrent" in l3_en["summary"]
     assert "Forschungsportfolio zur experimentellen Biophysik" in l3_de["title"]
-    assert "mehrerer paralleler Forschungsstränge" in l3_de["summary"]
+    assert "Parallele" in l3_de["summary"]
 
     en_detail = " ".join([l3_en["summary"], *l3_en["contributions"], l3_en["outcome"]])
     de_detail = " ".join([l3_de["summary"], *l3_de["contributions"], l3_de["outcome"]])
@@ -58,8 +58,8 @@ def test_l3_portfolio_leadership_surfaces_in_experience_and_comp_bio_profile(con
     en_l3 = next(bullet["en"] for bullet in en_research["bullets"] if bullet["refs"] == ["L3"])
     de_l3 = next(bullet["de"] for bullet in de_research["bullets"] if bullet["refs"] == ["L3"])
 
-    assert "Coordinated concurrent" in en_l3
-    assert "Parallele" in de_l3 and "koordiniert" in de_l3
+    assert "Led concurrent" in en_l3
+    assert "Parallele" in de_l3 and "geleitet" in de_l3
     # Role-first taglines stay concise; the multi-project evidence remains in the
     # detailed profile paragraph and the research experience entry.
     assert "multi-project" not in en["profile"]["tagline"]

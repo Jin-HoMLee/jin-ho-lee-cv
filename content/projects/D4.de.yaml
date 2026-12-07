@@ -3,6 +3,7 @@ category: data-science
 open_source: true
 title: "claude-personas – Multi-Persona-Framework für Claude Code"
 summary: "Framework zum parallelen Betrieb mehrerer spezialisierter Claude-Code-Personas, jede mit eigenem, isoliertem und rollenspezifischem persistentem Gedächtnis, damit eine Einzelperson mehrere Rollen in einem Projekt abdecken kann."
+short_description: "Framework für parallele Claude-Code-Personas mit isoliertem Gedächtnis."
 role: "Autor und Maintainer (Open Source)"
 period:
   start: "2026-05"

@@ -2,6 +2,7 @@ id: C2
 category: consulting
 title: "Hyperpersonalisierte digitale Kundenplattform"
 summary: "Entwicklung eines Datenmodells zur Unterstützung hyperpersonalisierter Kundenkommunikation im Rahmen der Migration der Kundendaten-Infrastruktur auf Google Cloud."
+short_description: "Kundendatenmodell für personalisierte Kommunikation auf Google Cloud."
 role: "Lead Business Functional Analyst (Cintellic GmbH)"
 period:
   start: "2024-05"

@@ -3,6 +3,7 @@ category: data-science
 open_source: true
 title: "badminton-vision – Echtzeit-Computer-Vision für Badminton, direkt im Browser"
 summary: "Vollständig geräteseitige Chrome-MV3-Erweiterung zur Echtzeit-Analyse von Badmintonspielen mit browserbasierter Pose-, Schläger- und Shuttle-Erkennung; aktiv auf dem Weg zum ersten stabilen Release."
+short_description: "Geräteseitige Browser-Erweiterung zur Analyse von Badmintonspielen."
 role: "Unabhängiger Entwickler"
 period:
   start: "2025-06"

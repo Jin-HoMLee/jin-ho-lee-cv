@@ -3,6 +3,7 @@ category: data-science
 open_source: true
 title: "badminton-vision – Real-Time On-Device Computer Vision for Badminton"
 summary: "Fully on-device Chrome MV3 extension for real-time badminton match analysis, with browser-based pose, racket, and shuttle detection; actively rebuilding toward its first stable release."
+short_description: "On-device browser extension for badminton match analysis."
 role: "Independent Developer"
 period:
   start: "2025-06"

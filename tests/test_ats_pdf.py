@@ -742,4 +742,24 @@ def test_tailored_export_stays_one_page_and_keeps_extra_evidence(lang: str, tmp_
     assert labels["experience"] in page1
     assert labels["projects"] in page1
     assert "Splice" in page1 and "HLA" in page1
+    source_text = " ".join((PdfReader(pdf).pages[0].extract_text() or "").split()).replace(
+        "- ", "-"
+    )
+    if lang == "en":
+        assert "2015 SNU computational proof of concept" in source_text
+        assert "automating HLA genotyping" in source_text
+        assert "RNA-Seq data" in source_text
+        assert "B.Sc. thesis project" not in source_text
+    else:
+        assert "SNU-Proof-of-Concept von 2015" in source_text
+        assert "HLA-Genotypisierung" in source_text
+        assert "RNA-Seq-Daten" in source_text
+        assert "B.Sc.-Thesisprojekt" not in source_text
     assert "DAAD" in page1, "appended bullet must remain visible"
+
+
+def test_stock_cvs_omit_publication_status_labels(built_pdf):
+    _, _, _, _, poppler, pypdf_text = built_pdf
+    for text in (poppler, pypdf_text):
+        assert "unpublished" not in text.lower()
+        assert "unveröffentlicht" not in text.lower()

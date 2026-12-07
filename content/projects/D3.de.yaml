@@ -2,6 +2,7 @@ id: D3
 category: data-science
 title: "Data-Science-Bootcamp-Programm"
 summary: "Begleitung mehrerer Kohorten in einem praxisnahen Data-Science-Programm mit Python, SQL, Machine Learning, Visualisierung und Capstone-Projekten durch technisches Mentoring."
+short_description: "Praxisnahes Data-Science-Coaching und Capstone-Mentoring."
 role: "Data Science Coach (neuefische GmbH)"
 period:
   start: "2023-09"

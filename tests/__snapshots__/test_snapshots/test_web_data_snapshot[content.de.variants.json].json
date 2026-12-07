@@ -2,7 +2,7 @@
   "comp-bio": {
     "headline": "Computational Biologe · Bioinformatiker",
     "tagline": "Computational Biologist und Bioinformatiker (M.Sc. Molekulare Biotechnologie) mit praktischer NGS-Arbeit zu HLA-Typisierung und vorhergesagten splice-abgeleiteten MHC-I-Neoepitop-Kandidaten sowie produktivem Python-/Cloud-Data-Engineering.",
-    "lead_paragraph": "Entwicklung von In-silico-Pipelines zur HLA-Typisierung und Neoantigen-Kandidatenidentifizierung aus realen Patienten-NGS- und RNA-Seq-Daten am NCT und an der SNU (unveröffentlichte computergestützte Projektarbeit), später in reproduzierbare Snakemake-Workflows überführt. Ein koordiniertes Forschungsportfolio in experimenteller Biophysik am DKFZ, FZ Jülich und KIP umfasste mehrere parallel laufende Projekte zu Super-Resolution, DNA-Schadensreparatur und Chromatinanalyse und brachte 12 peer-reviewed Forschungspublikationen — als Erst- bzw. geteilter Erstautor — hervor, keine Genomik-Publikationen.",
+    "lead_paragraph": "Entwicklung von In-silico-Pipelines zur HLA-Typisierung und Neoantigen-Kandidatenidentifizierung aus realen Patienten-NGS- und RNA-Seq-Daten am NCT und an der SNU (computergestützte Projektarbeit), später in reproduzierbare Snakemake-Workflows überführt. Ein koordiniertes Forschungsportfolio in experimenteller Biophysik am DKFZ, FZ Jülich und KIP umfasste mehrere parallel laufende Projekte zu Super-Resolution, DNA-Schadensreparatur und Chromatinanalyse und brachte 12 peer-reviewed Forschungspublikationen — als Erst- bzw. geteilter Erstautor — hervor, keine Genomik-Publikationen.",
     "second_paragraph": "Ebenso zu Hause in der Produktion: Migration von 1.000+ analytischen Prozessen in die Google Cloud, Aufbau reproduzierbarer Daten-Pipelines und Unterricht von 100+ Fachkräften in Python, SQL und ML-Lebenszyklen im Rahmen praxisnaher Data-Science-Kohorten — bei gleichzeitiger Einwerbung von Drittmitteln und Betreuung von 10+ Studierenden.",
     "skills": {
       "categories": [
@@ -271,23 +271,23 @@
           "name": "Forschungszentrum Jülich (FZ Jülich) / Institute of Molecular Pathology (IMP), Vienna BioCenter / Kirchhoff Institute for Physics (KIP) / German Cancer Research Center (DKFZ) / National Center for Tumor Diseases (NCT) / Seoul National University (SNU)",
           "url": null
         },
-        "role": "Doktorand & postgradualer Forscher (Promotion nicht abgeschlossen)",
+        "role": "Wissenschaftliche Forschung",
         "period": {
           "start": "2014-04",
           "end": "2022-07"
         },
         "bullets": [
           {
-            "en": "Genomics: unpublished NCT HLA/neoantigen NGS pipelines and SNU splice-candidate RNA-Seq; colorectal SNVs reference-sequenced at NCT/DKFZ (not SNU splice-candidate validation).",
-            "de": "Genomik: unveröffentlichte NCT-HLA-/Neoantigen-NGS-Pipelines und SNU-Splice-Kandidaten-RNA-Seq; kolorektale SNVs per Referenzsequenzierung am NCT/DKFZ (keine Validierung der SNU-Splice-Kandidaten).",
+            "en": "Genomics: NCT HLA/neoantigen NGS pipelines and SNU splice-candidate RNA-Seq; colorectal SNVs reference-sequenced at NCT/DKFZ (not SNU splice-candidate validation).",
+            "de": "Genomik: NCT-HLA-/Neoantigen-NGS-Pipelines und SNU-Splice-Kandidaten-RNA-Seq; kolorektale SNVs per Referenzsequenzierung am NCT/DKFZ (keine Validierung der SNU-Splice-Kandidaten).",
             "refs": [
               "L1",
               "L2"
             ]
           },
           {
-            "en": "Biophysics: Coordinated concurrent super-resolution and spatial chromatin-analysis projects (MATLAB/Python).",
-            "de": "Biophysik: Parallele Super-Resolution- und räumliche Chromatinanalyse-Projekte koordiniert (MATLAB/Python).",
+            "en": "Super-resolution & chromatin: Led concurrent research from study design and experiments to analysis and publication (MATLAB/Python).",
+            "de": "Super-Resolution & Chromatin: Parallele Forschung von Studiendesign und Experimenten bis zu Analyse und Publikation geleitet (MATLAB/Python).",
             "refs": [
               "L3"
             ]
@@ -539,23 +539,23 @@
           "name": "Forschungszentrum Jülich (FZ Jülich) / Institute of Molecular Pathology (IMP), Vienna BioCenter / Kirchhoff Institute for Physics (KIP) / German Cancer Research Center (DKFZ) / National Center for Tumor Diseases (NCT) / Seoul National University (SNU)",
           "url": null
         },
-        "role": "Doktorand & postgradualer Forscher (Promotion nicht abgeschlossen)",
+        "role": "Wissenschaftliche Forschung",
         "period": {
           "start": "2014-04",
           "end": "2022-07"
         },
         "bullets": [
           {
-            "en": "Genomics: unpublished NCT HLA/neoantigen NGS pipelines and SNU splice-candidate RNA-Seq; colorectal SNVs reference-sequenced at NCT/DKFZ (not SNU splice-candidate validation).",
-            "de": "Genomik: unveröffentlichte NCT-HLA-/Neoantigen-NGS-Pipelines und SNU-Splice-Kandidaten-RNA-Seq; kolorektale SNVs per Referenzsequenzierung am NCT/DKFZ (keine Validierung der SNU-Splice-Kandidaten).",
+            "en": "Genomics: NCT HLA/neoantigen NGS pipelines and SNU splice-candidate RNA-Seq; colorectal SNVs reference-sequenced at NCT/DKFZ (not SNU splice-candidate validation).",
+            "de": "Genomik: NCT-HLA-/Neoantigen-NGS-Pipelines und SNU-Splice-Kandidaten-RNA-Seq; kolorektale SNVs per Referenzsequenzierung am NCT/DKFZ (keine Validierung der SNU-Splice-Kandidaten).",
             "refs": [
               "L1",
               "L2"
             ]
           },
           {
-            "en": "Biophysics: Coordinated concurrent super-resolution and spatial chromatin-analysis projects (MATLAB/Python).",
-            "de": "Biophysik: Parallele Super-Resolution- und räumliche Chromatinanalyse-Projekte koordiniert (MATLAB/Python).",
+            "en": "Super-resolution & chromatin: Led concurrent research from study design and experiments to analysis and publication (MATLAB/Python).",
+            "de": "Super-Resolution & Chromatin: Parallele Forschung von Studiendesign und Experimenten bis zu Analyse und Publikation geleitet (MATLAB/Python).",
             "refs": [
               "L3"
             ]
