@@ -631,7 +631,7 @@
       "@id": "https://jinholee.is-a.dev/projects/C1/",
       "name": "Anti-Financial Crime – Know Your Customer (KYC) Platform",
       "url": "https://jinholee.is-a.dev/projects/C1/",
-      "description": "Cloud migration and analytics environment development for financial crime detection at a large international bank.",
+      "description": "Developed a Google Cloud analytics environment for financial crime detection at an international bank, migrating SAS reporting workflows to Python pipelines and preparing a data model for Looker.",
       "dateCreated": "2024-08",
       "keywords": [
         "Google Cloud Platform",
@@ -822,7 +822,7 @@
       "@id": "https://jinholee.is-a.dev/projects/L5/",
       "name": "Splice Neoepitope Pipeline – Reproducible Snakemake Workflow",
       "url": "https://jinholee.is-a.dev/projects/L5/",
-      "description": "Modernised, open-source reimplementation of the 2015 SNU computational proof of concept for predicting splice neoepitope candidates from RNA-seq data, as a reproducible Snakemake pipeline with optional structural modelling.",
+      "description": "Open-source Snakemake pipeline predicting splice neoepitope candidates from RNA-seq data: a modernised reimplementation of the 2015 SNU computational proof of concept, with optional structural modelling.",
       "dateCreated": "2026-03",
       "keywords": [
         "Snakemake 8.x",

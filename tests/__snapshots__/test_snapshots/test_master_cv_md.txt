@@ -48,7 +48,7 @@ As a Cintellic consultant for an international bank, architected the migration o
 
 ## Selected Projects
 ### Anti-Financial Crime – Know Your Customer (KYC) Platform
-Cloud migration and analytics environment development for financial crime detection at a large international bank.
+Developed a Google Cloud analytics environment for financial crime detection at an international bank, migrating SAS reporting workflows to Python pipelines and preparing a data model for Looker.
 - Expanded the Python-based analytics environment in Google Cloud.
 - Migrated legacy SAS reporting workflows to Python-based pipelines.
 - Explored BI capabilities using Looker and prepared the data model.
@@ -60,7 +60,7 @@ Built a real-time ASL recognition prototype: an end-to-end machine-learning pipe
 - Model Development: Designed and optimized an LSTM neural network to classify temporal sequences of ASL gestures.
 - Data Engineering: Developed a pipeline for real-time landmark extraction, feature engineering, and data cleaning from video feeds.
 ### Splice Neoepitope Pipeline – Reproducible Snakemake Workflow
-Modernised, open-source reimplementation of the 2015 SNU computational proof of concept for predicting splice neoepitope candidates from RNA-seq data, as a reproducible Snakemake pipeline with optional structural modelling.
+Open-source Snakemake pipeline predicting splice neoepitope candidates from RNA-seq data: a modernised reimplementation of the 2015 SNU computational proof of concept, with optional structural modelling.
 - Re-engineered the original SNU pipeline as a fully reproducible Snakemake 8.x workflow with per-rule Conda environments — installable without manual dependency management; run locally and on GCP GPU VMs, and executor-portable to a SLURM cluster by design (per-rule resources + Conda) — a config swap, not a rewrite.
 - Implemented tumor-vs-matched-normal junction filtering against GENCODE annotation, assigning computational junction classes (annotated, normal_shared, tumor_exclusive) without experimental tumor-specificity proof.
 - Integrated patient-specific HLA typing (OptiType) and MHC-I peptide presentation prediction (MHCflurry 2.x Class1PresentationPredictor) for end-to-end neoepitope candidate ranking.

@@ -48,8 +48,9 @@ SELECTED PROJECTS
 ================================================================================
 Anti-Financial Crime – Know Your Customer (KYC) Platform    (2024-08 to 2025-07)
   Lead Business Functional Analyst (Cintellic GmbH)
-  Cloud migration and analytics environment development for financial crime
-  detection at a large international bank.
+  Developed a Google Cloud analytics environment for financial crime detection
+  at an international bank, migrating SAS reporting workflows to Python
+  pipelines and preparing a data model for Looker.
   Outcome: Enabled transition of legacy reporting processes into a scalable
   cloud-based analytics environment.
 
@@ -63,9 +64,9 @@ SignMeUp – Real-Time American Sign Language (ASL) Recognition    (2023-09 to 2
 
 Splice Neoepitope Pipeline – Reproducible Snakemake Workflow    (2026-03 to present)
   Author and Maintainer (Open Source)
-  Modernised, open-source reimplementation of the 2015 SNU computational proof
-  of concept for predicting splice neoepitope candidates from RNA-seq data, as a
-  reproducible Snakemake pipeline with optional structural modelling.
+  Open-source Snakemake pipeline predicting splice neoepitope candidates from
+  RNA-seq data: a modernised reimplementation of the 2015 SNU computational
+  proof of concept, with optional structural modelling.
   Outcome: Open-source Snakemake 8 workflow (MIT): RNA-Seq → junction classes vs
   matched normal + GENCODE → OptiType HLA → MHCflurry MHC-I candidate ranking;
   optional TCR-pMHC modelling. Ran locally and on GCP; SLURM-portable by design

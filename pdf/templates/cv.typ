@@ -210,7 +210,7 @@
       ]
     },
   )
-  let description = if tailored and layout.target == "comp-bio" {
+  let description = if layout.target == "comp-bio" {
     proof.short_text
   } else {
     proof.text

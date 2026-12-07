@@ -375,7 +375,7 @@
       "id": "C1",
       "category": "consulting",
       "title": "Anti-Financial Crime – Know Your Customer (KYC) Platform",
-      "summary": "Cloud migration and analytics environment development for financial crime detection at a large international bank.",
+      "summary": "Developed a Google Cloud analytics environment for financial crime detection at an international bank, migrating SAS reporting workflows to Python pipelines and preparing a data model for Looker.",
       "short_description": "Cloud migration and analytics for financial crime detection.",
       "role": "Lead Business Functional Analyst (Cintellic GmbH)",
       "period": {
@@ -539,7 +539,7 @@
       "category": "life-science",
       "title": "Cancer Neoantigen Discovery – Transcriptome-Wide Splice Analysis",
       "summary": "Computational pipeline predicting splice-junction–derived neoepitope candidate peptides from RNA-Seq data.",
-      "short_description": "RNA-seq splice-neoepitope prediction.",
+      "short_description": "RNA-seq splice-neoepitope prediction as a computational proof of concept.",
       "role": "Bioinformatics Research Intern (Seoul National University)",
       "period": {
         "start": "2015-08",
@@ -566,7 +566,7 @@
       "category": "life-science",
       "title": "Personalized Immunotherapy – High-Throughput HLA Typing Pipeline",
       "summary": "B.Sc. thesis project: Bioinformatics workflow for identifying patient-specific cancer targets and automating HLA genotyping from Next-Generation Sequencing (NGS) data.",
-      "short_description": "Computational HLA typing from sequencing data.",
+      "short_description": "Computational HLA typing and MHC-I binding screens from sequencing data.",
       "role": "Bioinformatics Bachelor Thesis Student (NCT Heidelberg)",
       "period": {
         "start": "2014-04",
@@ -647,8 +647,8 @@
       "category": "life-science",
       "open_source": true,
       "title": "Splice Neoepitope Pipeline – Reproducible Snakemake Workflow",
-      "summary": "Modernised, open-source reimplementation of the 2015 SNU computational proof of concept for predicting splice neoepitope candidates from RNA-seq data, as a reproducible Snakemake pipeline with optional structural modelling.",
-      "short_description": "Open-source RNA-seq pipeline for predicting splice neoepitope candidates.",
+      "summary": "Open-source Snakemake pipeline predicting splice neoepitope candidates from RNA-seq data: a modernised reimplementation of the 2015 SNU computational proof of concept, with optional structural modelling.",
+      "short_description": "Open-source RNA-seq pipeline for predicting splice neoepitope candidates, with reproducible Snakemake workflows and optional structural modelling.",
       "role": "Author and Maintainer (Open Source)",
       "period": {
         "start": "2026-03",
@@ -681,7 +681,7 @@
       "id": "C1",
       "category": "consulting",
       "title": "Anti-Financial Crime – Know Your Customer (KYC) Platform",
-      "summary": "Cloud migration and analytics environment development for financial crime detection at a large international bank.",
+      "summary": "Developed a Google Cloud analytics environment for financial crime detection at an international bank, migrating SAS reporting workflows to Python pipelines and preparing a data model for Looker.",
       "short_description": "Cloud migration and analytics for financial crime detection.",
       "role": "Lead Business Functional Analyst (Cintellic GmbH)",
       "period": {
@@ -737,8 +737,8 @@
       "category": "life-science",
       "open_source": true,
       "title": "Splice Neoepitope Pipeline – Reproducible Snakemake Workflow",
-      "summary": "Modernised, open-source reimplementation of the 2015 SNU computational proof of concept for predicting splice neoepitope candidates from RNA-seq data, as a reproducible Snakemake pipeline with optional structural modelling.",
-      "short_description": "Open-source RNA-seq pipeline for predicting splice neoepitope candidates.",
+      "summary": "Open-source Snakemake pipeline predicting splice neoepitope candidates from RNA-seq data: a modernised reimplementation of the 2015 SNU computational proof of concept, with optional structural modelling.",
+      "short_description": "Open-source RNA-seq pipeline for predicting splice neoepitope candidates, with reproducible Snakemake workflows and optional structural modelling.",
       "role": "Author and Maintainer (Open Source)",
       "period": {
         "start": "2026-03",

@@ -45,9 +45,9 @@ SELECTED PROJECTS
 ================================================================================
 Splice Neoepitope Pipeline – Reproducible Snakemake Workflow    (2026-03 to present)
   Author and Maintainer (Open Source)
-  Modernised, open-source reimplementation of the 2015 SNU computational proof
-  of concept for predicting splice neoepitope candidates from RNA-seq data, as a
-  reproducible Snakemake pipeline with optional structural modelling.
+  Open-source Snakemake pipeline predicting splice neoepitope candidates from
+  RNA-seq data: a modernised reimplementation of the 2015 SNU computational
+  proof of concept, with optional structural modelling.
   Outcome: Open-source Snakemake 8 workflow (MIT): RNA-Seq → junction classes vs
   matched normal + GENCODE → OptiType HLA → MHCflurry MHC-I candidate ranking;
   optional TCR-pMHC modelling. Ran locally and on GCP; SLURM-portable by design

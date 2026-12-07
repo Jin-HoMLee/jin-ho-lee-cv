@@ -424,13 +424,16 @@ def test_research_labels_match_the_approved_bilingual_stock_wording(content_dir)
 def test_comp_bio_compact_proofs_preserve_both_grouped_sources(content_dir):
     expected = {
         "en": (
-            "Open-source RNA-seq pipeline for predicting splice neoepitope candidates.",
-            "Computational HLA typing from sequencing data. RNA-seq splice-neoepitope prediction.",
+            "Open-source RNA-seq pipeline for predicting splice neoepitope candidates, "
+            "with reproducible Snakemake workflows and optional structural modelling.",
+            "Computational HLA typing and MHC-I binding screens from sequencing data. "
+            "RNA-seq splice-neoepitope prediction as a computational proof of concept.",
         ),
         "de": (
-            "Open-Source-RNA-Seq-Pipeline zur Vorhersage von Splice-Neoepitop-Kandidaten.",
-            "Computergestützte HLA-Typisierung aus Sequenzierungsdaten. "
-            "RNA-Seq-basierte Splice-Neoepitop-Vorhersage.",
+            "Open-Source-RNA-Seq-Pipeline zur Vorhersage von Splice-Neoepitop-Kandidaten "
+            "mit reproduzierbaren Snakemake-Workflows und optionaler Strukturmodellierung.",
+            "Computergestützte HLA-Typisierung und MHC-I-Bindungsscreens aus Sequenzierungsdaten. "
+            "RNA-Seq-basierte Splice-Neoepitop-Vorhersage als computergestützter Machbarkeitsnachweis.",
         ),
     }
     for lang, descriptions in expected.items():
@@ -438,5 +441,7 @@ def test_comp_bio_compact_proofs_preserve_both_grouped_sources(content_dir):
             "pdf_layout"
         ]["proofs"]
         assert [proof["short_text"] for proof in proofs] == list(descriptions)
+        # The requested HLA title replaces the previous grouped-project label.
+        assert proofs[1]["title"] == {"en": "HLA typing", "de": "HLA-Typisierung"}[lang]
         assert [link["id"] for link in proofs[1]["links"]] == ["L2", "L1"]
         assert all(proof["text"] != proof["short_text"] for proof in proofs)

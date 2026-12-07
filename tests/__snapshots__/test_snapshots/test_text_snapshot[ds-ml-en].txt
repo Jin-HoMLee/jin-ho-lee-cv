@@ -41,8 +41,9 @@ SELECTED PROJECTS
 ================================================================================
 Anti-Financial Crime – Know Your Customer (KYC) Platform    (2024-08 to 2025-07)
   Lead Business Functional Analyst (Cintellic GmbH)
-  Cloud migration and analytics environment development for financial crime
-  detection at a large international bank.
+  Developed a Google Cloud analytics environment for financial crime detection
+  at an international bank, migrating SAS reporting workflows to Python
+  pipelines and preparing a data model for Looker.
   Outcome: Enabled transition of legacy reporting processes into a scalable
   cloud-based analytics environment.
 

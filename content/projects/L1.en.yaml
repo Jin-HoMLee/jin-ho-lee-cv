@@ -2,7 +2,7 @@ id: L1
 category: life-science
 title: "Cancer Neoantigen Discovery – Transcriptome-Wide Splice Analysis"
 summary: "Computational pipeline predicting splice-junction–derived neoepitope candidate peptides from RNA-Seq data."
-short_description: "RNA-seq splice-neoepitope prediction."
+short_description: "RNA-seq splice-neoepitope prediction as a computational proof of concept."
 role: "Bioinformatics Research Intern (Seoul National University)"
 period:
   start: "2015-08"

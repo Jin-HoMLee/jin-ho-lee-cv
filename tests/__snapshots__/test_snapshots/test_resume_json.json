@@ -362,7 +362,7 @@
   "projects": [
     {
       "name": "Anti-Financial Crime – Know Your Customer (KYC) Platform",
-      "description": "Cloud migration and analytics environment development for financial crime detection at a large international bank.",
+      "description": "Developed a Google Cloud analytics environment for financial crime detection at an international bank, migrating SAS reporting workflows to Python pipelines and preparing a data model for Looker.",
       "highlights": [
         "Expanded the Python-based analytics environment in Google Cloud.",
         "Migrated legacy SAS reporting workflows to Python-based pipelines.",
@@ -589,7 +589,7 @@
     },
     {
       "name": "Splice Neoepitope Pipeline – Reproducible Snakemake Workflow",
-      "description": "Modernised, open-source reimplementation of the 2015 SNU computational proof of concept for predicting splice neoepitope candidates from RNA-seq data, as a reproducible Snakemake pipeline with optional structural modelling.",
+      "description": "Open-source Snakemake pipeline predicting splice neoepitope candidates from RNA-seq data: a modernised reimplementation of the 2015 SNU computational proof of concept, with optional structural modelling.",
       "highlights": [
         "Re-engineered the original SNU pipeline as a fully reproducible Snakemake 8.x workflow with per-rule Conda environments — installable without manual dependency management; run locally and on GCP GPU VMs, and executor-portable to a SLURM cluster by design (per-rule resources + Conda) — a config swap, not a rewrite.",
         "Implemented tumor-vs-matched-normal junction filtering against GENCODE annotation, assigning computational junction classes (annotated, normal_shared, tumor_exclusive) without experimental tumor-specificity proof.",

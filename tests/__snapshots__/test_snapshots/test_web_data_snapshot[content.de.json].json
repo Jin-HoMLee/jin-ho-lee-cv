@@ -375,7 +375,7 @@
       "id": "C1",
       "category": "consulting",
       "title": "Anti-Financial Crime – Know-Your-Customer-Plattform (KYC)",
-      "summary": "Cloud-Migration und Entwicklung einer Analyse-Umgebung zur Erkennung von Finanzkriminalität bei einer großen internationalen Bank.",
+      "summary": "Entwicklung einer Google-Cloud-Analyseumgebung zur Erkennung von Finanzkriminalität bei einer internationalen Bank, Migration von SAS-Reporting-Workflows in Python-Pipelines und Vorbereitung eines Datenmodells für Looker.",
       "short_description": "Cloud-Migration und Analytik zur Erkennung von Finanzkriminalität.",
       "role": "Lead Business Functional Analyst (Cintellic GmbH)",
       "period": {
@@ -539,7 +539,7 @@
       "category": "life-science",
       "title": "Krebs-Neoantigen-Entdeckung – Transkriptomweite Splice-Analyse",
       "summary": "Computergestützte Pipeline zur Vorhersage splice-junction-abgeleiteter Neoepitop-Kandidatenpeptide aus RNA-Seq-Daten.",
-      "short_description": "RNA-Seq-basierte Splice-Neoepitop-Vorhersage.",
+      "short_description": "RNA-Seq-basierte Splice-Neoepitop-Vorhersage als computergestützter Machbarkeitsnachweis.",
       "role": "Bioinformatik-Forschungspraktikant (Seoul National University)",
       "period": {
         "start": "2015-08",
@@ -566,7 +566,7 @@
       "category": "life-science",
       "title": "Personalisierte Immuntherapie – Hochdurchsatz-HLA-Typisierungs-Pipeline",
       "summary": "B.Sc.-Thesisprojekt: Bioinformatischer Workflow zur Identifizierung patientenspezifischer Krebs-Targets und Automatisierung der HLA-Genotypisierung aus Next-Generation-Sequencing-Daten (NGS).",
-      "short_description": "Computergestützte HLA-Typisierung aus Sequenzierungsdaten.",
+      "short_description": "Computergestützte HLA-Typisierung und MHC-I-Bindungsscreens aus Sequenzierungsdaten.",
       "role": "Bioinformatik-Bachelorand (NCT Heidelberg)",
       "period": {
         "start": "2014-04",
@@ -647,8 +647,8 @@
       "category": "life-science",
       "open_source": true,
       "title": "Splice-Neoepitop-Pipeline – Reproduzierbarer Snakemake-Workflow",
-      "summary": "Modernisierte Open-Source-Neuimplementierung des computergestützten SNU-Proof-of-Concept von 2015 zur Vorhersage von Splice-Neoepitop-Kandidaten aus RNA-Seq-Daten als reproduzierbare Snakemake-Pipeline mit optionaler Strukturmodellierung.",
-      "short_description": "Open-Source-RNA-Seq-Pipeline zur Vorhersage von Splice-Neoepitop-Kandidaten.",
+      "summary": "Open-Source-Snakemake-Pipeline zur Vorhersage von Splice-Neoepitop-Kandidaten aus RNA-Seq-Daten: modernisierte Neuimplementierung des computergestützten SNU-Proof-of-Concepts von 2015 mit optionaler Strukturmodellierung.",
+      "short_description": "Open-Source-RNA-Seq-Pipeline zur Vorhersage von Splice-Neoepitop-Kandidaten mit reproduzierbaren Snakemake-Workflows und optionaler Strukturmodellierung.",
       "role": "Autor und Maintainer (Open Source)",
       "period": {
         "start": "2026-03",
@@ -681,7 +681,7 @@
       "id": "C1",
       "category": "consulting",
       "title": "Anti-Financial Crime – Know-Your-Customer-Plattform (KYC)",
-      "summary": "Cloud-Migration und Entwicklung einer Analyse-Umgebung zur Erkennung von Finanzkriminalität bei einer großen internationalen Bank.",
+      "summary": "Entwicklung einer Google-Cloud-Analyseumgebung zur Erkennung von Finanzkriminalität bei einer internationalen Bank, Migration von SAS-Reporting-Workflows in Python-Pipelines und Vorbereitung eines Datenmodells für Looker.",
       "short_description": "Cloud-Migration und Analytik zur Erkennung von Finanzkriminalität.",
       "role": "Lead Business Functional Analyst (Cintellic GmbH)",
       "period": {
@@ -737,8 +737,8 @@
       "category": "life-science",
       "open_source": true,
       "title": "Splice-Neoepitop-Pipeline – Reproduzierbarer Snakemake-Workflow",
-      "summary": "Modernisierte Open-Source-Neuimplementierung des computergestützten SNU-Proof-of-Concept von 2015 zur Vorhersage von Splice-Neoepitop-Kandidaten aus RNA-Seq-Daten als reproduzierbare Snakemake-Pipeline mit optionaler Strukturmodellierung.",
-      "short_description": "Open-Source-RNA-Seq-Pipeline zur Vorhersage von Splice-Neoepitop-Kandidaten.",
+      "summary": "Open-Source-Snakemake-Pipeline zur Vorhersage von Splice-Neoepitop-Kandidaten aus RNA-Seq-Daten: modernisierte Neuimplementierung des computergestützten SNU-Proof-of-Concepts von 2015 mit optionaler Strukturmodellierung.",
+      "short_description": "Open-Source-RNA-Seq-Pipeline zur Vorhersage von Splice-Neoepitop-Kandidaten mit reproduzierbaren Snakemake-Workflows und optionaler Strukturmodellierung.",
       "role": "Autor und Maintainer (Open Source)",
       "period": {
         "start": "2026-03",

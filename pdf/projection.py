@@ -347,7 +347,7 @@ def build_one_page_layout(
         proofs.append(
             {
                 "source_ids": ["L2", "L1"],
-                "title": _localized(lang, "HLA & neoantigen work", "HLA- & Neoantigen-Arbeit"),
+                "title": _localized(lang, "HLA typing", "HLA-Typisierung"),
                 "text": l2["summary"] + " " + l1["summary"],
                 "short_text": l2.get("short_description", l2["summary"])
                 + " "
