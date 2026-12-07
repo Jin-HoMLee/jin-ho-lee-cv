@@ -424,12 +424,14 @@ def test_research_labels_match_the_approved_bilingual_stock_wording(content_dir)
 def test_comp_bio_compact_proofs_preserve_both_grouped_sources(content_dir):
     expected = {
         "en": (
-            "Open-source workflow for predicting splice-derived neoepitope candidates.",
+            "Open-source workflow for predicting splice-derived neoepitope candidates. "
+            "These candidates arise from changes in how RNA segments are joined.",
             "Unpublished computational HLA typing from sequencing data. "
             "Unpublished RNA-seq splice-neoepitope prediction.",
         ),
         "de": (
-            "Open-Source-Workflow zur Vorhersage splice-abgeleiteter Neoepitop-Kandidaten.",
+            "Open-Source-Workflow zur Vorhersage splice-abgeleiteter Neoepitop-Kandidaten. "
+            "Diese Kandidaten entstehen durch Veränderungen bei der Verknüpfung von RNA-Abschnitten.",
             "Unveröffentlichte computergestützte HLA-Typisierung aus Sequenzierungsdaten. "
             "Unveröffentlichte RNA-Seq-basierte Splice-Neoepitop-Vorhersage.",
         ),

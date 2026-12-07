@@ -589,7 +589,7 @@
     },
     {
       "name": "Splice Neoepitope Pipeline – Reproducible Snakemake Workflow",
-      "description": "Modernised, open-source reimplementation of the 2015 SNU computational proof of concept for predicted splice-junction–derived neoepitope candidates as a reproducible Snakemake pipeline with optional structural modelling.",
+      "description": "Modernised, open-source reimplementation of the 2015 SNU computational proof of concept for predicted splice-junction–derived neoepitope candidates as a reproducible Snakemake pipeline with optional structural modelling. These candidates arise from changes in how RNA segments are joined.",
       "highlights": [
         "Re-engineered the original SNU pipeline as a fully reproducible Snakemake 8.x workflow with per-rule Conda environments — installable without manual dependency management; run locally and on GCP GPU VMs, and executor-portable to a SLURM cluster by design (per-rule resources + Conda) — a config swap, not a rewrite.",
         "Implemented tumor-vs-matched-normal junction filtering against GENCODE annotation, assigning computational junction classes (annotated, normal_shared, tumor_exclusive) without experimental tumor-specificity proof.",

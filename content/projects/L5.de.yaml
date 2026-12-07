@@ -2,8 +2,8 @@ id: L5
 category: life-science
 open_source: true
 title: "Splice-Neoepitop-Pipeline – Reproduzierbarer Snakemake-Workflow"
-summary: "Modernisierte Open-Source-Neuimplementierung des computergestützten SNU-Proof-of-Concept von 2015 für vorhergesagte splice-junction-abgeleitete Neoepitop-Kandidaten als reproduzierbare Snakemake-Pipeline mit optionaler Strukturmodellierung."
-short_description: "Open-Source-Workflow zur Vorhersage splice-abgeleiteter Neoepitop-Kandidaten."
+summary: "Modernisierte Open-Source-Neuimplementierung des computergestützten SNU-Proof-of-Concept von 2015 für vorhergesagte splice-junction-abgeleitete Neoepitop-Kandidaten als reproduzierbare Snakemake-Pipeline mit optionaler Strukturmodellierung. Diese Kandidaten entstehen durch Veränderungen bei der Verknüpfung von RNA-Abschnitten."
+short_description: "Open-Source-Workflow zur Vorhersage splice-abgeleiteter Neoepitop-Kandidaten. Diese Kandidaten entstehen durch Veränderungen bei der Verknüpfung von RNA-Abschnitten."
 role: "Autor und Maintainer (Open Source)"
 period:
   start: "2026-03"
