@@ -210,12 +210,7 @@
       ]
     },
   )
-  let description = if layout.target == "comp-bio" {
-    proof.short_text
-  } else {
-    proof.text
-  }
-  siblings((title, text(size: 7.8pt, fill: muted)[#description]), rhythm.attachment)
+  siblings((title, text(size: 7.8pt, fill: muted)[#proof.text]), rhythm.attachment)
 })
 
 #let proof-card(proof, height) = block(

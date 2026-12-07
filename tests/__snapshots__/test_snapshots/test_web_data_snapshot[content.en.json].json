@@ -354,8 +354,8 @@
           ]
         },
         {
-          "en": "Biophysics: Led concurrent super-resolution and chromatin projects from study design and experiments to analysis and publication (MATLAB/Python).",
-          "de": "Biophysik: Parallele Super-Resolution- und Chromatinprojekte von Studiendesign und Experimenten bis zu Analyse und Publikation geleitet (MATLAB/Python).",
+          "en": "Super-resolution & chromatin: Led concurrent research from study design and experiments to analysis and publication (MATLAB/Python).",
+          "de": "Super-Resolution & Chromatin: Parallele Forschung von Studiendesign und Experimenten bis zu Analyse und Publikation geleitet (MATLAB/Python).",
           "refs": [
             "L3"
           ]
@@ -565,7 +565,7 @@
       "id": "L2",
       "category": "life-science",
       "title": "Personalized Immunotherapy – High-Throughput HLA Typing Pipeline",
-      "summary": "B.Sc. thesis project: Bioinformatics workflow for identifying patient-specific cancer targets and automating HLA genotyping from Next-Generation Sequencing (NGS) data.",
+      "summary": "Bioinformatics workflow for identifying patient-specific cancer targets and automating HLA genotyping from Next-Generation Sequencing (NGS) data.",
       "short_description": "Computational HLA typing and MHC-I binding screens from sequencing data.",
       "role": "Bioinformatics Bachelor Thesis Student (NCT Heidelberg)",
       "period": {
@@ -592,7 +592,7 @@
       "id": "L3",
       "category": "life-science",
       "title": "Experimental Biophysics Portfolio — Chromatin Nano-Architecture & DNA Repair",
-      "summary": "Led concurrent super-resolution and chromatin research from study design and experiments through spatial analysis and publication, including collaboration and student supervision on DNA-repair projects.",
+      "summary": "Super-resolution & chromatin: Led concurrent research from study design and experiments through spatial analysis and publication, including collaboration and student supervision on DNA-repair projects.",
       "short_description": "Super-resolution microscopy and spatial chromatin analysis.",
       "role": "Graduate Researcher / Master's Candidate",
       "period": {
@@ -647,7 +647,7 @@
       "category": "life-science",
       "open_source": true,
       "title": "Splice Neoepitope Pipeline – Reproducible Snakemake Workflow",
-      "summary": "Open-source Snakemake pipeline predicting splice neoepitope candidates from RNA-seq data: a modernised reimplementation of the 2015 SNU computational proof of concept, with optional structural modelling.",
+      "summary": "Modernised, open-source reimplementation of the 2015 SNU computational proof of concept for predicting splice neoepitope candidates from RNA-seq data as a reproducible Snakemake pipeline with optional structural modelling.",
       "short_description": "Open-source RNA-seq pipeline for predicting splice neoepitope candidates, with reproducible Snakemake workflows and optional structural modelling.",
       "role": "Author and Maintainer (Open Source)",
       "period": {
@@ -737,7 +737,7 @@
       "category": "life-science",
       "open_source": true,
       "title": "Splice Neoepitope Pipeline – Reproducible Snakemake Workflow",
-      "summary": "Open-source Snakemake pipeline predicting splice neoepitope candidates from RNA-seq data: a modernised reimplementation of the 2015 SNU computational proof of concept, with optional structural modelling.",
+      "summary": "Modernised, open-source reimplementation of the 2015 SNU computational proof of concept for predicting splice neoepitope candidates from RNA-seq data as a reproducible Snakemake pipeline with optional structural modelling.",
       "short_description": "Open-source RNA-seq pipeline for predicting splice neoepitope candidates, with reproducible Snakemake workflows and optional structural modelling.",
       "role": "Author and Maintainer (Open Source)",
       "period": {

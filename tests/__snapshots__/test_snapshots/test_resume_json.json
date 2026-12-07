@@ -80,7 +80,7 @@
       "endDate": "2022-07-28",
       "highlights": [
         "Genomics: NCT HLA/neoantigen NGS pipelines and SNU splice-candidate RNA-Seq; colorectal SNVs reference-sequenced at NCT/DKFZ (not SNU splice-candidate validation).",
-        "Biophysics: Led concurrent super-resolution and chromatin projects from study design and experiments to analysis and publication (MATLAB/Python).",
+        "Super-resolution & chromatin: Led concurrent research from study design and experiments to analysis and publication (MATLAB/Python).",
         "Neurobiology: Studied radiation effects on 3D neural progenitor differentiation and extracellular vesicles."
       ]
     }
@@ -520,7 +520,7 @@
     },
     {
       "name": "Personalized Immunotherapy – High-Throughput HLA Typing Pipeline",
-      "description": "B.Sc. thesis project: Bioinformatics workflow for identifying patient-specific cancer targets and automating HLA genotyping from Next-Generation Sequencing (NGS) data.",
+      "description": "Bioinformatics workflow for identifying patient-specific cancer targets and automating HLA genotyping from Next-Generation Sequencing (NGS) data.",
       "highlights": [
         "Developed an in silico genotyping pipeline to extract HLA alleles directly from Whole-Exome Sequencing (WXS) data.",
         "Implemented predictive modeling using ANNs (NetMHCPan) to screen missense mutations for MHC-I binding affinity.",
@@ -543,7 +543,7 @@
     },
     {
       "name": "Experimental Biophysics Portfolio — Chromatin Nano-Architecture & DNA Repair",
-      "description": "Led concurrent super-resolution and chromatin research from study design and experiments through spatial analysis and publication, including collaboration and student supervision on DNA-repair projects.",
+      "description": "Super-resolution & chromatin: Led concurrent research from study design and experiments through spatial analysis and publication, including collaboration and student supervision on DNA-repair projects.",
       "highlights": [
         "Experimental Portfolio: Led study design and delivery across concurrent COMBO-FISH chromatin-mapping and single-molecule localization microscopy projects on DNA-damage repair.",
         "Quantitative Analysis: Built MATLAB, R, and Python workflows for imaging data, spatial point-pattern analysis, and nanoscale cluster detection (DBSCAN).",
@@ -589,7 +589,7 @@
     },
     {
       "name": "Splice Neoepitope Pipeline – Reproducible Snakemake Workflow",
-      "description": "Open-source Snakemake pipeline predicting splice neoepitope candidates from RNA-seq data: a modernised reimplementation of the 2015 SNU computational proof of concept, with optional structural modelling.",
+      "description": "Modernised, open-source reimplementation of the 2015 SNU computational proof of concept for predicting splice neoepitope candidates from RNA-seq data as a reproducible Snakemake pipeline with optional structural modelling.",
       "highlights": [
         "Re-engineered the original SNU pipeline as a fully reproducible Snakemake 8.x workflow with per-rule Conda environments — installable without manual dependency management; run locally and on GCP GPU VMs, and executor-portable to a SLURM cluster by design (per-rule resources + Conda) — a config swap, not a rewrite.",
         "Implemented tumor-vs-matched-normal junction filtering against GENCODE annotation, assigning computational junction classes (annotated, normal_shared, tumor_exclusive) without experimental tumor-specificity proof.",

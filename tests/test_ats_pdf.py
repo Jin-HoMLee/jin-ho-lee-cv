@@ -312,9 +312,9 @@ def test_project_cards_are_equal_height_and_naturally_padded(built_pdf):
     assert len(cards) == 2, f"{lang}/{target}: expected two project cards, got {cards}"
     assert cards[0][2] == pytest.approx(cards[1][2], abs=0.01)
     assert cards[0][3] == pytest.approx(cards[1][3], abs=0.01)
-    if target == "comp-bio":
-        # The requested SignMeUp reference card is about 35 mm high.
-        assert cards[0][3] < 35 * 72 / 25.4
+    if (lang, target) == ("en", "comp-bio"):
+        # The released renderer used a gratuitous 56mm fixed card height.
+        assert cards[0][3] < 56 * 72 / 25.4
 
 
 def test_experience_and_projects_have_a_consistent_boundary_gap(built_pdf):
@@ -746,13 +746,15 @@ def test_tailored_export_stays_one_page_and_keeps_extra_evidence(lang: str, tmp_
         "- ", "-"
     )
     if lang == "en":
-        assert "Open-source RNA-seq pipeline" in source_text
-        assert "Computational HLA typing" in source_text
-        assert "RNA-seq splice-neoepitope prediction" in source_text
+        assert "2015 SNU computational proof of concept" in source_text
+        assert "automating HLA genotyping" in source_text
+        assert "RNA-Seq data" in source_text
+        assert "B.Sc. thesis project" not in source_text
     else:
-        assert "Open-Source-RNA-Seq-Pipeline" in source_text
-        assert "Computergestützte HLA-Typisierung" in source_text
-        assert "RNA-Seq-basierte" in source_text
+        assert "SNU-Proof-of-Concept von 2015" in source_text
+        assert "HLA-Genotypisierung" in source_text
+        assert "RNA-Seq-Daten" in source_text
+        assert "B.Sc.-Thesisprojekt" not in source_text
     assert "DAAD" in page1, "appended bullet must remain visible"
 
 

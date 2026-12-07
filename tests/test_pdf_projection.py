@@ -38,8 +38,8 @@ def test_experience_coverage_is_identical_across_targets_and_languages(content_d
         },
         "neuefische": {"en": ("Coaching", "ML Development"), "de": ("Coaching", "ML-Entwicklung")},
         "research": {
-            "en": ("Genomics", "Biophysics", "Neurobiology"),
-            "de": ("Genomik", "Biophysik", "Neurobiologie"),
+            "en": ("Genomics", "Super-resolution & chromatin", "Neurobiology"),
+            "de": ("Genomik", "Super-Resolution & Chromatin", "Neurobiologie"),
         },
     }
     for lang in ("en", "de"):
@@ -384,7 +384,7 @@ def test_one_page_comp_bio_expands_grounded_research_evidence(content_dir):
     text = " ".join(research["bullets"])
 
     assert "NCT/DKFZ" in text
-    assert "super-resolution" in text
+    assert "super-resolution" in text.lower()
     assert "DNA-repair" in text
     assert "neural progenitor differentiation" in text
     assert "third-party funding" in text
@@ -436,6 +436,8 @@ def test_research_work_covers_the_full_project_lifecycle_in_both_languages(conte
                 item for item in layout["experience"] if item["source_ids"] == ["research"]
             )
             text = " ".join(research["bullets"])
+            prefix = {"en": "Super-resolution & chromatin:", "de": "Super-Resolution & Chromatin:"}
+            assert any(bullet.startswith(prefix[lang]) for bullet in research["bullets"])
             assert all(stage in text for stage in stages)
 
 

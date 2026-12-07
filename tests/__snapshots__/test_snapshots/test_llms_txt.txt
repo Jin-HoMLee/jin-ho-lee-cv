@@ -7,7 +7,7 @@ Worked across bioinformatics and experimental biophysics: NGS/RNA-Seq genomics p
 ## Selected Projects
 - [Anti-Financial Crime – Know Your Customer (KYC) Platform](https://jinholee.is-a.dev/projects/C1/): Developed a Google Cloud analytics environment for financial crime detection at an international bank, migrating SAS reporting workflows to Python pipelines and preparing a data model for Looker.
 - [SignMeUp – Real-Time American Sign Language (ASL) Recognition](https://jinholee.is-a.dev/projects/D1/): Built a real-time ASL recognition prototype: an end-to-end machine-learning pipeline that extracts hand landmarks, classifies temporal gestures, and gives sign-language learners immediate feedback.
-- [Splice Neoepitope Pipeline – Reproducible Snakemake Workflow](https://jinholee.is-a.dev/projects/L5/): Open-source Snakemake pipeline predicting splice neoepitope candidates from RNA-seq data: a modernised reimplementation of the 2015 SNU computational proof of concept, with optional structural modelling.
+- [Splice Neoepitope Pipeline – Reproducible Snakemake Workflow](https://jinholee.is-a.dev/projects/L5/): Modernised, open-source reimplementation of the 2015 SNU computational proof of concept for predicting splice neoepitope candidates from RNA-seq data as a reproducible Snakemake pipeline with optional structural modelling.
 
 ## Publications
 - [Super-Resolution Radiation Biology: From Bio-Dosimetry towards Nano-Studies of DNA Repair Mechanisms](https://doi.org/10.5772/intechopen.95597): DNA - Damages and Repair Mechanisms, 2021

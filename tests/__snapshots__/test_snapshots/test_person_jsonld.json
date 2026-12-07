@@ -763,7 +763,7 @@
       "@id": "https://jinholee.is-a.dev/projects/L2/",
       "name": "Personalized Immunotherapy – High-Throughput HLA Typing Pipeline",
       "url": "https://jinholee.is-a.dev/projects/L2/",
-      "description": "B.Sc. thesis project: Bioinformatics workflow for identifying patient-specific cancer targets and automating HLA genotyping from Next-Generation Sequencing (NGS) data.",
+      "description": "Bioinformatics workflow for identifying patient-specific cancer targets and automating HLA genotyping from Next-Generation Sequencing (NGS) data.",
       "dateCreated": "2014-04",
       "keywords": [
         "Python",
@@ -782,7 +782,7 @@
       "@id": "https://jinholee.is-a.dev/projects/L3/",
       "name": "Experimental Biophysics Portfolio — Chromatin Nano-Architecture & DNA Repair",
       "url": "https://jinholee.is-a.dev/projects/L3/",
-      "description": "Led concurrent super-resolution and chromatin research from study design and experiments through spatial analysis and publication, including collaboration and student supervision on DNA-repair projects.",
+      "description": "Super-resolution & chromatin: Led concurrent research from study design and experiments through spatial analysis and publication, including collaboration and student supervision on DNA-repair projects.",
       "dateCreated": "2017-02",
       "keywords": [
         "MATLAB",
@@ -822,7 +822,7 @@
       "@id": "https://jinholee.is-a.dev/projects/L5/",
       "name": "Splice Neoepitope Pipeline – Reproducible Snakemake Workflow",
       "url": "https://jinholee.is-a.dev/projects/L5/",
-      "description": "Open-source Snakemake pipeline predicting splice neoepitope candidates from RNA-seq data: a modernised reimplementation of the 2015 SNU computational proof of concept, with optional structural modelling.",
+      "description": "Modernised, open-source reimplementation of the 2015 SNU computational proof of concept for predicting splice neoepitope candidates from RNA-seq data as a reproducible Snakemake pipeline with optional structural modelling.",
       "dateCreated": "2026-03",
       "keywords": [
         "Snakemake 8.x",
