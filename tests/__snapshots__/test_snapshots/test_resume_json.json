@@ -543,7 +543,7 @@
     },
     {
       "name": "Experimental Biophysics Portfolio — Chromatin Nano-Architecture & DNA Repair",
-      "description": "Super-resolution & chromatin: Led concurrent research from study design and experiments through spatial analysis and publication, including collaboration and student supervision on DNA-repair projects.",
+      "description": "Super-resolution & chromatin: Led concurrent research from study design and experiments through data analysis and publication, including collaboration and student supervision across projects.",
       "highlights": [
         "Experimental Portfolio: Led study design and delivery across concurrent COMBO-FISH chromatin-mapping and single-molecule localization microscopy projects on DNA-damage repair.",
         "Quantitative Analysis: Built MATLAB, R, and Python workflows for imaging data, spatial point-pattern analysis, and nanoscale cluster detection (DBSCAN).",

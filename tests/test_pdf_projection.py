@@ -385,7 +385,7 @@ def test_one_page_comp_bio_expands_grounded_research_evidence(content_dir):
 
     assert "NCT/DKFZ" in text
     assert "super-resolution" in text.lower()
-    assert "DNA-repair" in text
+    assert "data analysis" in text
     assert "neural progenitor differentiation" in text
     assert "third-party funding" in text
     assert "10+ students" in text
@@ -438,7 +438,9 @@ def test_research_work_covers_the_full_project_lifecycle_in_both_languages(conte
             text = " ".join(research["bullets"])
             prefix = {"en": "Super-resolution & chromatin:", "de": "Super-Resolution & Chromatin:"}
             assert any(bullet.startswith(prefix[lang]) for bullet in research["bullets"])
-            assert all(stage in text for stage in stages)
+            assert all(stage.lower() in text.lower() for stage in stages)
+            if target == "comp-bio":
+                assert {"en": "data analysis", "de": "Datenanalyse"}[lang] in text
 
 
 def test_comp_bio_compact_proofs_preserve_both_grouped_sources(content_dir):
