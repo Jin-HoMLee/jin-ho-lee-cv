@@ -1,8 +1,8 @@
 id: L1
 category: life-science
 title: "Krebs-Neoantigen-Entdeckung – Transkriptomweite Splice-Analyse"
-summary: "Unveröffentlichte computergestützte Pipeline zur Vorhersage splice-junction-abgeleiteter Neoepitop-Kandidatenpeptide aus RNA-Seq-Daten."
-short_description: "Unveröffentlichte RNA-Seq-basierte Splice-Neoepitop-Vorhersage."
+summary: "Computergestützte Pipeline zur Vorhersage splice-junction-abgeleiteter Neoepitop-Kandidatenpeptide aus RNA-Seq-Daten."
+short_description: "RNA-Seq-basierte Splice-Neoepitop-Vorhersage."
 role: "Bioinformatik-Forschungspraktikant (Seoul National University)"
 period:
   start: "2015-08"
@@ -19,5 +19,5 @@ contributions:
   - "Vorhersage HLA-A*02:01-bindender Kandidaten-9-mere aus der Drei-Rahmen-Translation kurzer Junction-Contigs."
   - "Abgleich der Kandidaten-Junctions mit publizierten Transkript-/Isoform-Annotationen."
   - "Vergleich computergestützter mutations- und splice-abgeleiteter Neoepitop-Kandidatenmengen (kein experimenteller Co-Targeting-Anspruch)."
-outcome: "SNU-Praktikum 2015: unveröffentlichter computergestützter Machbarkeitsnachweis — neue Splice-Junctions in TCGA-BRCA/LUAD/LAML-RNA-Seq, Drei-Rahmen-Translation kurzer Junction-Contigs, von NetMHCpan vorhergesagte HLA-A*02:01-Kandidaten-9-mere. Keine experimentelle Validierung, klinische Nutzung, Publikation oder Patent."
+outcome: "SNU-Praktikum 2015: computergestützter Machbarkeitsnachweis — neue Splice-Junctions in TCGA-BRCA/LUAD/LAML-RNA-Seq, Drei-Rahmen-Translation kurzer Junction-Contigs, von NetMHCpan vorhergesagte HLA-A*02:01-Kandidaten-9-mere. Keine experimentelle Validierung, klinische Nutzung oder Patent."
 

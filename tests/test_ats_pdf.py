@@ -746,11 +746,18 @@ def test_tailored_export_stays_one_page_and_keeps_extra_evidence(lang: str, tmp_
         "- ", "-"
     )
     if lang == "en":
-        assert "Open-source workflow for predicting" in source_text
-        assert "Unpublished computational HLA typing" in source_text
-        assert "Unpublished RNA-seq splice-neoepitope prediction" in source_text
+        assert "Open-source RNA-seq pipeline" in source_text
+        assert "Computational HLA typing" in source_text
+        assert "RNA-seq splice-neoepitope prediction" in source_text
     else:
-        assert "Open-Source-Workflow zur Vorhersage" in source_text
-        assert "Unveröffentlichte computergestützte HLA-Typisierung" in source_text
-        assert "Unveröffentlichte RNA-Seq-basierte" in source_text
+        assert "Open-Source-RNA-Seq-Pipeline" in source_text
+        assert "Computergestützte HLA-Typisierung" in source_text
+        assert "RNA-Seq-basierte" in source_text
     assert "DAAD" in page1, "appended bullet must remain visible"
+
+
+def test_stock_cvs_omit_publication_status_labels(built_pdf):
+    _, _, _, _, poppler, pypdf_text = built_pdf
+    for text in (poppler, pypdf_text):
+        assert "unpublished" not in text.lower()
+        assert "unveröffentlicht" not in text.lower()

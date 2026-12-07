@@ -2,7 +2,7 @@
   "comp-bio": {
     "headline": "Computational Biologist · Bioinformatician",
     "tagline": "Computational biologist and bioinformatician (M.Sc. Molecular Biotechnology) with hands-on NGS workflows for HLA typing and predicted splice-derived MHC-I neoepitope candidates, plus production Python/cloud data engineering.",
-    "lead_paragraph": "Engineered in-silico pipelines for HLA typing and neoantigen candidate discovery from real-patient NGS and RNA-Seq data at NCT and SNU (unpublished computational project work), later packaged as reproducible Snakemake workflows. A coordinated experimental-biophysics portfolio at DKFZ, FZ Jülich, and KIP comprised multiple concurrent super-resolution, DNA-damage-repair, and chromatin-analysis projects and produced 12 peer-reviewed research publications — first- and shared-first author — not genomics papers.",
+    "lead_paragraph": "Engineered in-silico pipelines for HLA typing and neoantigen candidate discovery from real-patient NGS and RNA-Seq data at NCT and SNU (computational project work), later packaged as reproducible Snakemake workflows. A coordinated experimental-biophysics portfolio at DKFZ, FZ Jülich, and KIP comprised multiple concurrent super-resolution, DNA-damage-repair, and chromatin-analysis projects and produced 12 peer-reviewed research publications — first- and shared-first author — not genomics papers.",
     "second_paragraph": "Equally at home in production: migrated 1,000+ analytical processes to Google Cloud, built reproducible data pipelines, and taught Python, SQL & ML lifecycles to 100+ specialists across applied data-science cohorts — while securing third-party funding and supervising 10+ students.",
     "skills": {
       "categories": [
@@ -278,8 +278,8 @@
         },
         "bullets": [
           {
-            "en": "Genomics: unpublished NCT HLA/neoantigen NGS pipelines and SNU splice-candidate RNA-Seq; colorectal SNVs reference-sequenced at NCT/DKFZ (not SNU splice-candidate validation).",
-            "de": "Genomik: unveröffentlichte NCT-HLA-/Neoantigen-NGS-Pipelines und SNU-Splice-Kandidaten-RNA-Seq; kolorektale SNVs per Referenzsequenzierung am NCT/DKFZ (keine Validierung der SNU-Splice-Kandidaten).",
+            "en": "Genomics: NCT HLA/neoantigen NGS pipelines and SNU splice-candidate RNA-Seq; colorectal SNVs reference-sequenced at NCT/DKFZ (not SNU splice-candidate validation).",
+            "de": "Genomik: NCT-HLA-/Neoantigen-NGS-Pipelines und SNU-Splice-Kandidaten-RNA-Seq; kolorektale SNVs per Referenzsequenzierung am NCT/DKFZ (keine Validierung der SNU-Splice-Kandidaten).",
             "refs": [
               "L1",
               "L2"
@@ -546,8 +546,8 @@
         },
         "bullets": [
           {
-            "en": "Genomics: unpublished NCT HLA/neoantigen NGS pipelines and SNU splice-candidate RNA-Seq; colorectal SNVs reference-sequenced at NCT/DKFZ (not SNU splice-candidate validation).",
-            "de": "Genomik: unveröffentlichte NCT-HLA-/Neoantigen-NGS-Pipelines und SNU-Splice-Kandidaten-RNA-Seq; kolorektale SNVs per Referenzsequenzierung am NCT/DKFZ (keine Validierung der SNU-Splice-Kandidaten).",
+            "en": "Genomics: NCT HLA/neoantigen NGS pipelines and SNU splice-candidate RNA-Seq; colorectal SNVs reference-sequenced at NCT/DKFZ (not SNU splice-candidate validation).",
+            "de": "Genomik: NCT-HLA-/Neoantigen-NGS-Pipelines und SNU-Splice-Kandidaten-RNA-Seq; kolorektale SNVs per Referenzsequenzierung am NCT/DKFZ (keine Validierung der SNU-Splice-Kandidaten).",
             "refs": [
               "L1",
               "L2"

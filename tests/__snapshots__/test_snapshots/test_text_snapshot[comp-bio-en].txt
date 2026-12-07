@@ -6,8 +6,8 @@ jinho.michael.lee@gmail.com | https://jinholee.is-a.dev/ | https://linkedin.com/
 PROFILE
 ================================================================================
 Engineered in-silico pipelines for HLA typing and neoantigen candidate discovery
-from real-patient NGS and RNA-Seq data at NCT and SNU (unpublished computational
-project work), later packaged as reproducible Snakemake workflows. A coordinated
+from real-patient NGS and RNA-Seq data at NCT and SNU (computational project
+work), later packaged as reproducible Snakemake workflows. A coordinated
 experimental-biophysics portfolio at DKFZ, FZ Jülich, and KIP comprised multiple
 concurrent super-resolution, DNA-damage-repair, and chromatin-analysis projects
 and produced 12 peer-reviewed research publications — first- and shared-first
@@ -36,7 +36,7 @@ Data Science Trainee & Associate - neuefische GmbH    (2023-02 to 2024-04)
   - ML Development: Built a real-time ASL recognition prototype with LSTMs, MediaPipe, and TensorFlow.
 
 Science & Research - Forschungszentrum Jülich (FZ Jülich) / Institute of Molecular Pathology (IMP), Vienna BioCenter / Kirchhoff Institute for Physics (KIP) / German Cancer Research Center (DKFZ) / National Center for Tumor Diseases (NCT) / Seoul National University (SNU)    (2014-04 to 2022-07)
-  - Genomics: unpublished NCT HLA/neoantigen NGS pipelines and SNU splice-candidate RNA-Seq; colorectal SNVs reference-sequenced at NCT/DKFZ (not SNU splice-candidate validation).
+  - Genomics: NCT HLA/neoantigen NGS pipelines and SNU splice-candidate RNA-Seq; colorectal SNVs reference-sequenced at NCT/DKFZ (not SNU splice-candidate validation).
   - Biophysics: Coordinated concurrent super-resolution and spatial chromatin-analysis projects (MATLAB/Python).
   - Neurobiology: Studied radiation effects on 3D neural progenitor differentiation and extracellular vesicles.
 
@@ -46,9 +46,8 @@ SELECTED PROJECTS
 Splice Neoepitope Pipeline – Reproducible Snakemake Workflow    (2026-03 to present)
   Author and Maintainer (Open Source)
   Modernised, open-source reimplementation of the 2015 SNU computational proof
-  of concept for predicted splice-junction–derived neoepitope candidates as a
-  reproducible Snakemake pipeline with optional structural modelling. These
-  candidates arise from changes in how RNA segments are joined.
+  of concept for predicting splice neoepitope candidates from RNA-seq data, as a
+  reproducible Snakemake pipeline with optional structural modelling.
   Outcome: Open-source Snakemake 8 workflow (MIT): RNA-Seq → junction classes vs
   matched normal + GENCODE → OptiType HLA → MHCflurry MHC-I candidate ranking;
   optional TCR-pMHC modelling. Ran locally and on GCP; SLURM-portable by design
@@ -62,16 +61,16 @@ Personalized Immunotherapy – High-Throughput HLA Typing Pipeline    (2014-04 t
   cancer targets and automating HLA genotyping from Next-Generation Sequencing
   (NGS) data.
   Outcome: B.Sc. thesis, NCT Heidelberg: in-silico HLA typing from WES/NGS and
-  ANN-based MHC-I binding screens for missense-mutation candidates. Unpublished.
+  ANN-based MHC-I binding screens for missense-mutation candidates.
 
 Cancer Neoantigen Discovery – Transcriptome-Wide Splice Analysis    (2015-08 to 2015-11)
   Bioinformatics Research Intern (Seoul National University)
-  Unpublished computational pipeline predicting splice-junction–derived
-  neoepitope candidate peptides from RNA-Seq data.
-  Outcome: SNU internship 2015: unpublished computational proof of concept —
-  novel splice junctions in TCGA BRCA/LUAD/LAML RNA-seq, three-frame translation
-  of short junction contigs, NetMHCpan predicted HLA-A*02:01 candidate 9-mers.
-  No experimental validation, clinical use, publication, or patent.
+  Computational pipeline predicting splice-junction–derived neoepitope candidate
+  peptides from RNA-Seq data.
+  Outcome: SNU internship 2015: computational proof of concept — novel splice
+  junctions in TCGA BRCA/LUAD/LAML RNA-seq, three-frame translation of short
+  junction contigs, NetMHCpan predicted HLA-A*02:01 candidate 9-mers. No
+  experimental validation, clinical use or patent.
 
 ================================================================================
 EDUCATION

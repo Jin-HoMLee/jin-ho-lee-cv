@@ -289,7 +289,7 @@ def test_source_grounded_role_coaching_and_2015_claims(content_dir):
         for bullet in independent["bullets"]
     )
     assert "capstone" in neuefische["bullets"][0]["en"].lower()
-    assert "unpublished computational proof of concept" in l1["outcome"].lower()
+    assert "computational proof of concept" in l1["outcome"].lower()
     l1_text = " ".join(l1["contributions"] + [l1["outcome"]]).lower()
     assert "validated neoantigen" not in l1_text
     assert "tumor-specific" not in l1_text
@@ -322,9 +322,9 @@ def test_comp_bio_pdf_honesty_boundaries_for_application_export(content_dir):
     assert "NCT/DKFZ" in genomics
     assert "not SNU splice-candidate validation" in genomics
     assert [project["id"] for project in data["selected_projects"]] == ["L5", "L2", "L1"]
-    assert "unpublished" in data["selected_projects"][2]["outcome"].lower()
+    assert "computational" in data["selected_projects"][2]["outcome"].lower()
     assert "patent" in data["selected_projects"][2]["outcome"].lower()
-    assert "Unpublished" in data["selected_projects"][1]["outcome"]
+    assert "in-silico" in data["selected_projects"][1]["outcome"].lower()
     assert "not claimed as already run on SLURM" in data["selected_projects"][0]["outcome"]
     assert all(bullet.get("refs") != ["D4"] for bullet in independent["bullets"])
     assert "3 selected of 12 peer-reviewed" in data["publications_summary"]
@@ -424,16 +424,13 @@ def test_research_labels_match_the_approved_bilingual_stock_wording(content_dir)
 def test_comp_bio_compact_proofs_preserve_both_grouped_sources(content_dir):
     expected = {
         "en": (
-            "Open-source workflow for predicting splice-derived neoepitope candidates. "
-            "These candidates arise from changes in how RNA segments are joined.",
-            "Unpublished computational HLA typing from sequencing data. "
-            "Unpublished RNA-seq splice-neoepitope prediction.",
+            "Open-source RNA-seq pipeline for predicting splice neoepitope candidates.",
+            "Computational HLA typing from sequencing data. RNA-seq splice-neoepitope prediction.",
         ),
         "de": (
-            "Open-Source-Workflow zur Vorhersage splice-abgeleiteter Neoepitop-Kandidaten. "
-            "Diese Kandidaten entstehen durch Veränderungen bei der Verknüpfung von RNA-Abschnitten.",
-            "Unveröffentlichte computergestützte HLA-Typisierung aus Sequenzierungsdaten. "
-            "Unveröffentlichte RNA-Seq-basierte Splice-Neoepitop-Vorhersage.",
+            "Open-Source-RNA-Seq-Pipeline zur Vorhersage von Splice-Neoepitop-Kandidaten.",
+            "Computergestützte HLA-Typisierung aus Sequenzierungsdaten. "
+            "RNA-Seq-basierte Splice-Neoepitop-Vorhersage.",
         ),
     }
     for lang, descriptions in expected.items():
