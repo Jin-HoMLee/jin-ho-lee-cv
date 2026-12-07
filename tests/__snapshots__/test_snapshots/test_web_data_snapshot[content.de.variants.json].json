@@ -179,15 +179,15 @@
         },
         "bullets": [
           {
-            "en": "Bioinformatics: Rebuilt the 2015 SNU computational prototype in Snakemake to predict splice neoepitope candidates.",
-            "de": "Bioinformatik: SNU-Prototyp von 2015 in Snakemake für vorhergesagte Splice-Neoepitop-Kandidaten neu aufgebaut.",
+            "en": "Bioinformatics: Rebuilt the 2015 pipeline prototype in Snakemake to predict splice neoepitope candidates.",
+            "de": "Bioinformatik: Pipeline Prototyp von 2015 in Snakemake neu aufgebaut, um Splice-Neoepitop-Kandidaten vorherzusagen.",
             "refs": [
               "L5"
             ]
           },
           {
-            "en": "Computer Vision: Building an on-device Chrome extension for badminton analysis (TensorFlow.js, ONNX Runtime Web).",
-            "de": "Computer Vision: Client-seitige Chrome-Erweiterung zur Badminton-Analyse (TensorFlow.js, ONNX Runtime Web).",
+            "en": "Computer Vision: Building an on-device Chrome extension for badminton analysis.",
+            "de": "Computer Vision: Client-seitige Chrome-Erweiterung zur Badminton-Analyse.",
             "refs": [
               "D2"
             ]
@@ -221,7 +221,7 @@
             ]
           },
           {
-            "en": "Production ML: Developed BigQueryML models for anti-financial crime and KYC.",
+            "en": "ML in production: Developed BigQueryML models for anti-financial crime and KYC.",
             "de": "ML in der Produktion: Entwicklung von BigQueryML-Modellen für Anti-Financial Crime und KYC.",
             "refs": [
               "C1"
@@ -304,8 +304,8 @@
     ]
   },
   "ds-ml": {
-    "headline": "Data Scientist · Machine-Learning-Engineer",
-    "tagline": "Data Scientist und ML Engineer für produktives ML auf GCP, verankert in Bioinformatik und experimenteller Biophysik.",
+    "headline": "Data Scientist · ML/AI Engineer",
+    "tagline": "Data Scientist und ML/AI Engineer für ML in der Produktion auf GCP, verankert in Bioinformatik und experimenteller Biophysik.",
     "lead_paragraph": "Durchgängige Entwicklung und Produktivsetzung von Machine-Learning-Systemen — mit der experimentellen Sorgfalt eines Jahrzehnts Forschung in Bioinformatik und experimenteller Biophysik, die in jedes Modell und jede Pipeline einfließt.",
     "second_paragraph": "In der Industrie: Architektur der Migration von 1.000+ analytischen Prozessen in die Google Cloud, Entwicklung von BigQueryML-Modellen für Anti-Financial Crime & KYC sowie Unterricht von 100+ Fachkräften in Python, SQL und ML-Lebenszyklen im Rahmen praxisnaher Data-Science-Kohorten.",
     "skills": {
@@ -454,15 +454,15 @@
             ]
           },
           {
-            "en": "Computer Vision: Building an on-device Chrome extension for badminton analysis (TensorFlow.js, ONNX Runtime Web).",
-            "de": "Computer Vision: Client-seitige Chrome-Erweiterung zur Badminton-Analyse (TensorFlow.js, ONNX Runtime Web).",
+            "en": "Computer Vision: Building an on-device Chrome extension for badminton analysis.",
+            "de": "Computer Vision: Client-seitige Chrome-Erweiterung zur Badminton-Analyse.",
             "refs": [
               "D2"
             ]
           },
           {
-            "en": "Bioinformatics: Rebuilt the 2015 SNU computational prototype in Snakemake to predict splice neoepitope candidates.",
-            "de": "Bioinformatik: SNU-Prototyp von 2015 in Snakemake für vorhergesagte Splice-Neoepitop-Kandidaten neu aufgebaut.",
+            "en": "Bioinformatics: Rebuilt the 2015 pipeline prototype in Snakemake to predict splice neoepitope candidates.",
+            "de": "Bioinformatik: Pipeline Prototyp von 2015 in Snakemake neu aufgebaut, um Splice-Neoepitop-Kandidaten vorherzusagen.",
             "refs": [
               "L5"
             ]
@@ -482,7 +482,7 @@
         },
         "bullets": [
           {
-            "en": "Production ML: Developed BigQueryML models for anti-financial crime and KYC.",
+            "en": "ML in production: Developed BigQueryML models for anti-financial crime and KYC.",
             "de": "ML in der Produktion: Entwicklung von BigQueryML-Modellen für Anti-Financial Crime und KYC.",
             "refs": [
               "C1"

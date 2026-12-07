@@ -422,7 +422,7 @@ def build_one_page_layout(
 
     metric_labels = {
         "processes": _localized(
-            lang, "bank analytical processes → GCP", "Analytische Bankprozesse → GCP"
+            lang, "bank analytical processes → GCP", "Bank-Analyseprozesse → GCP"
         ),
         "publications": _localized(lang, "research publications", "Forschungspublikationen"),
         "research": _localized(lang, "research portfolio", "Forschungsportfolio"),
@@ -452,14 +452,18 @@ def build_one_page_layout(
             "title_lines": ["Data Scientist · Bioinformatician"],
             "subtitle": _localized(
                 lang,
-                "Production ML · cloud delivery · bioinformatics",
-                "Produktives ML · Cloud-Delivery · Bioinformatik",
+                "ML in production · cloud delivery · bioinformatics",
+                "ML in der Produktion · Cloud-Delivery · Bioinformatik",
             ),
         },
         "ds-ml": {
-            "title": "Data Scientist · ML Engineer",
-            "title_lines": ["Data Scientist · ML Engineer"],
-            "subtitle": "Production ML · GCP · BigQueryML",
+            "title": "Data Scientist · ML/AI Engineer",
+            "title_lines": ["Data Scientist · ML/AI Engineer"],
+            "subtitle": _localized(
+                lang,
+                "ML in production · GCP · BigQueryML",
+                "ML in der Produktion · GCP · BigQueryML",
+            ),
         },
         "comp-bio": {
             "title": _localized(

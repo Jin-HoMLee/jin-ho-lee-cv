@@ -1,6 +1,6 @@
-# Jin-Ho Lee — Data Scientist · ML Engineer
+# Jin-Ho Lee — Data Scientist · ML/AI Engineer
 
-> Data Scientist and ML Engineer with bioinformatics roots — production ML and cloud delivery on GCP.
+> Data Scientist and ML/AI Engineer with bioinformatics roots — ML in production and cloud delivery on GCP.
 
 ## Profile
 
@@ -28,11 +28,11 @@ As a Cintellic consultant for an international bank, architected the migration o
 ## Experience
 ### Bioinformatician & ML/AI Engineer — Independent / Self-Directed (2025-08–present)
 - Agentic AI: Built LLM agent systems with tool use, routing, multi-agent orchestration, and persistent memory.
-- Computer Vision: Building an on-device Chrome extension for badminton analysis (TensorFlow.js, ONNX Runtime Web).
-- Bioinformatics: Rebuilt the 2015 SNU computational prototype in Snakemake to predict splice neoepitope candidates.
+- Computer Vision: Building an on-device Chrome extension for badminton analysis.
+- Bioinformatics: Rebuilt the 2015 pipeline prototype in Snakemake to predict splice neoepitope candidates.
 ### Consultant, Lead Business Functional Analyst — Cintellic GmbH (2024-05–2025-07)
 - Cloud Migration: Architected the move of 1,000+ analytical processes for an international bank to GCP.
-- Production ML: Developed BigQueryML models for anti-financial crime and KYC.
+- ML in production: Developed BigQueryML models for anti-financial crime and KYC.
 - Stakeholder Lead: Translated high-stakes banking requirements into data-engineering delivery.
 ### Data Science Trainee & Associate — neuefische GmbH (2023-02–2024-04)
 - Coaching delivery: Taught Python, SQL, and ML lifecycles to 100+ specialists across applied data-science cohorts; supervised capstone projects.
@@ -56,11 +56,11 @@ Developed a Google Cloud analytics environment for financial crime detection at 
 - Supported AML risk analysis through ad-hoc investigations of customer relationships.
 ### SignMeUp – Real-Time American Sign Language (ASL) Recognition
 Built a real-time ASL recognition prototype: an end-to-end machine-learning pipeline that extracts hand landmarks, classifies temporal gestures, and gives sign-language learners immediate feedback.
-- Project Leadership: Defined project scope, managed team communication, and delivered stakeholder presentations.
+- Project Leadership: Managed team communication and delivered stakeholder presentations.
 - Model Development: Designed and optimized an LSTM neural network to classify temporal sequences of ASL gestures.
 - Data Engineering: Developed a pipeline for real-time landmark extraction, feature engineering, and data cleaning from video feeds.
 ### Splice Neoepitope Pipeline – Reproducible Snakemake Workflow
-Modernised, open-source reimplementation of the 2015 SNU computational proof of concept for predicting splice neoepitope candidates from RNA-seq data as a reproducible Snakemake pipeline with optional structural modelling.
+Modernised, open-source reimplementation of the 2015 computational pipeline prototype for predicting splice neoepitope candidates from RNA-seq data as a reproducible Snakemake pipeline with optional structural modelling.
 - Re-engineered the original SNU pipeline as a fully reproducible Snakemake 8.x workflow with per-rule Conda environments — installable without manual dependency management; run locally and on GCP GPU VMs, and executor-portable to a SLURM cluster by design (per-rule resources + Conda) — a config swap, not a rewrite.
 - Implemented tumor-vs-matched-normal junction filtering against GENCODE annotation, assigning computational junction classes (annotated, normal_shared, tumor_exclusive) without experimental tumor-specificity proof.
 - Integrated patient-specific HLA typing (OptiType) and MHC-I peptide presentation prediction (MHCflurry 2.x Class1PresentationPredictor) for end-to-end neoepitope candidate ranking.

@@ -1,5 +1,5 @@
 JIN-HO LEE
-Data Scientist · Machine-Learning-Engineer - Mannheim, GER
+Data Scientist · ML/AI Engineer - Mannheim, GER
 jinho.michael.lee@gmail.com | https://jinholee.is-a.dev/ | https://linkedin.com/in/jin-holee | https://github.com/Jin-HoMLee | https://researchgate.net/profile/Jin-Ho-Lee-8 | https://orcid.org/0009-0001-8784-1771 | https://scholar.google.com/citations?user=QPyM-WoAAAAJ | https://www.wikidata.org/wiki/Q140644861
 
 ================================================================================
@@ -19,8 +19,8 @@ BERUFSERFAHRUNG
 ================================================================================
 Bioinformatiker & ML/AI-Engineer - Independent / Self-Directed    (2025-08 bis heute)
   - Agenten-KI: LLM-Agenten mit Tools, Routing, Multi-Agenten-Orchestrierung und persistentem Gedächtnis.
-  - Computer Vision: Client-seitige Chrome-Erweiterung zur Badminton-Analyse (TensorFlow.js, ONNX Runtime Web).
-  - Bioinformatik: SNU-Prototyp von 2015 in Snakemake für vorhergesagte Splice-Neoepitop-Kandidaten neu aufgebaut.
+  - Computer Vision: Client-seitige Chrome-Erweiterung zur Badminton-Analyse.
+  - Bioinformatik: Pipeline Prototyp von 2015 in Snakemake neu aufgebaut, um Splice-Neoepitop-Kandidaten vorherzusagen.
 
 Berater, Lead Business Functional Analyst - Cintellic GmbH    (2024-05 bis 2025-07)
   - ML in der Produktion: Entwicklung von BigQueryML-Modellen für Anti-Financial Crime und KYC.

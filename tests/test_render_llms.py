@@ -19,7 +19,7 @@ def _content():
 
 
 def test_h1_has_name_and_headline():
-    assert render().startswith("# Jin-Ho Lee — Data Scientist · ML Engineer\n")
+    assert render().startswith("# Jin-Ho Lee — Data Scientist · ML/AI Engineer\n")
 
 
 def test_blockquote_summary_present():

@@ -44,12 +44,12 @@ def test_website_default_headline_and_target_headlines(rendered):
     expected = {
         "en": {
             "bridge": "Data Scientist · Bioinformatician",
-            "ds-ml": "Data Scientist · ML Engineer",
+            "ds-ml": "Data Scientist · ML/AI Engineer",
             "comp-bio": "Computational Biologist · Bioinformatician",
         },
         "de": {
             "bridge": "Data Scientist · Bioinformatiker",
-            "ds-ml": "Data Scientist · Machine-Learning-Engineer",
+            "ds-ml": "Data Scientist · ML/AI Engineer",
             "comp-bio": "Computational Biologe · Bioinformatiker",
         },
     }

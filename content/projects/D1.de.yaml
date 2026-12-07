@@ -17,7 +17,7 @@ technologies:
   - "Scikit-Learn"
   - "MLflow"
 contributions:
-  - "Projektleitung: Definition des Projektumfangs, Steuerung der Team-Kommunikation und Durchführung von Stakeholder-Präsentationen."
+  - "Projektleitung: Steuerung der Team-Kommunikation und Durchführung von Stakeholder-Präsentationen."
   - "Modellentwicklung: Konzeption und Optimierung eines LSTM-Neuronennetzes zur Klassifikation zeitlicher Sequenzen von ASL-Gesten."
   - "Data Engineering: Entwicklung einer Pipeline zur Echtzeit-Landmark-Extraktion, Feature-Engineering und Datenbereinigung aus Video-Streams."
 outcome: "Lieferung eines funktionsfähigen Prototyps für Echtzeit-Inferenz, der unmittelbares Feedback für Lernende der Gebärdensprache ermöglicht."

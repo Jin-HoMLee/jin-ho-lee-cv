@@ -12,11 +12,11 @@
     - en: "Agentic AI: Built LLM agent systems with tool use, routing, multi-agent orchestration, and persistent memory."
       de: "Agenten-KI: LLM-Agenten mit Tools, Routing, Multi-Agenten-Orchestrierung und persistentem Gedächtnis."
       refs: [D4]
-    - en: "Computer Vision: Building an on-device Chrome extension for badminton analysis (TensorFlow.js, ONNX Runtime Web)."
-      de: "Computer Vision: Client-seitige Chrome-Erweiterung zur Badminton-Analyse (TensorFlow.js, ONNX Runtime Web)."
+    - en: "Computer Vision: Building an on-device Chrome extension for badminton analysis."
+      de: "Computer Vision: Client-seitige Chrome-Erweiterung zur Badminton-Analyse."
       refs: [D2]
-    - en: "Bioinformatics: Rebuilt the 2015 SNU computational prototype in Snakemake to predict splice neoepitope candidates."
-      de: "Bioinformatik: SNU-Prototyp von 2015 in Snakemake für vorhergesagte Splice-Neoepitop-Kandidaten neu aufgebaut."
+    - en: "Bioinformatics: Rebuilt the 2015 pipeline prototype in Snakemake to predict splice neoepitope candidates."
+      de: "Bioinformatik: Pipeline Prototyp von 2015 in Snakemake neu aufgebaut, um Splice-Neoepitop-Kandidaten vorherzusagen."
       refs: [L5]
 
 - id: cintellic
@@ -33,7 +33,7 @@
     - en: "Cloud Migration: Architected the move of 1,000+ analytical processes for an international bank to GCP."
       de: "Cloud-Migration: Architektur der GCP-Migration von 1.000+ analytischen Prozessen einer internationalen Bank."
       refs: [C2]
-    - en: "Production ML: Developed BigQueryML models for anti-financial crime and KYC."
+    - en: "ML in production: Developed BigQueryML models for anti-financial crime and KYC."
       de: "ML in der Produktion: Entwicklung von BigQueryML-Modellen für Anti-Financial Crime und KYC."
       refs: [C1]
     - en: "Stakeholder Lead: Translated high-stakes banking requirements into data-engineering delivery."

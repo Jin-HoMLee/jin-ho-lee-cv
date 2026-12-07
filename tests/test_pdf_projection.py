@@ -33,7 +33,7 @@ def test_experience_coverage_is_identical_across_targets_and_languages(content_d
             "de": ("Agenten-KI", "Computer Vision", "Bioinformatik"),
         },
         "cintellic": {
-            "en": ("Cloud Migration", "Production ML", "Stakeholder Lead"),
+            "en": ("Cloud Migration", "ML in production", "Stakeholder Lead"),
             "de": ("Cloud-Migration", "ML in der Produktion", "Stakeholder Lead"),
         },
         "neuefische": {"en": ("Coaching", "ML Development"), "de": ("Coaching", "ML-Entwicklung")},
@@ -184,15 +184,15 @@ def test_experience_bullet_order_leads_each_target_focus(content_dir):
 def test_general_profile_is_broad_and_balanced(content_dir):
     data = prepare_data(content_dir, private_path=None, lang="en", target="bridge")
     tagline = data["profile"]["tagline"].lower()
-    assert "data scientist and ml engineer with bioinformatics roots" in tagline
-    assert "production ml" in tagline
+    assert "data scientist and ml/ai engineer with bioinformatics roots" in tagline
+    assert "ml in production" in tagline
     assert "100+" not in tagline
     # The tagline stays role-first while the projection carries contextual evidence.
     assert all(term not in tagline for term in ("hla", "neoantigen", "neoepitope"))
     independent = _entry(data, "independent")
     assert [bullet["refs"] for bullet in independent["bullets"]] == [["D4"], ["D2"], ["L5"]]
     assert "on-device Chrome extension" in independent["bullets"][1]["en"]
-    assert "2015 SNU computational prototype" in independent["bullets"][2]["en"]
+    assert "2015 pipeline prototype" in independent["bullets"][2]["en"]
     assert "predict splice neoepitope candidates" in independent["bullets"][2]["en"]
     assert [bullet["refs"] for bullet in _entry(data, "cintellic")["bullets"]] == [
         ["C2"],
@@ -338,7 +338,7 @@ def test_comp_bio_pdf_honesty_boundaries_for_application_export(content_dir):
 def test_one_page_layout_uses_distinct_role_first_focus_panels(content_dir):
     expected = {
         "bridge": "Data Scientist · Bioinformatician",
-        "ds-ml": "Data Scientist · ML Engineer",
+        "ds-ml": "Data Scientist · ML/AI Engineer",
         "comp-bio": "Computational Biologist · Bioinformatician",
     }
     for lang in ("en", "de"):

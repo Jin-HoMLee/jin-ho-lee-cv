@@ -609,8 +609,8 @@ def test_comp_bio_headline_en_de(content_dir):
 def test_ds_ml_headline_en_de(content_dir):
     en = _resolved(content_dir, "en", "ds-ml")["personal"]["headline"]
     de = _resolved(content_dir, "de", "ds-ml")["personal"]["headline"]
-    assert en == "Data Scientist · Machine Learning Engineer"
-    assert de == "Data Scientist · Machine-Learning-Engineer"
+    assert en == "Data Scientist · ML/AI Engineer"
+    assert de == "Data Scientist · ML/AI Engineer"
 
 
 def test_comp_bio_tagline_and_lead_paragraph(content_dir):
@@ -622,7 +622,9 @@ def test_comp_bio_tagline_and_lead_paragraph(content_dir):
 
 def test_ds_ml_tagline_and_lead_paragraph(content_dir):
     profile = _resolved(content_dir, "en", "ds-ml")["profile"]
-    assert profile["tagline"].startswith("Data Scientist and ML Engineer shipping")
+    assert profile["tagline"].startswith(
+        "Data Scientist and ML/AI Engineer delivering ML in production"
+    )
 
 
 def test_second_paragraph_varies_by_target(content_dir):

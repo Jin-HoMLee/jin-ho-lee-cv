@@ -348,7 +348,7 @@ def test_all_variants_are_one_page_flat_text_in_one_order(built_pdf):
 
         expected_titles = {
             "bridge": "Data Scientist · Bioinformatician",
-            "ds-ml": "Data Scientist · ML Engineer",
+            "ds-ml": "Data Scientist · ML/AI Engineer",
             "comp-bio": "Computational Biologist · Bioinformatician",
         }
         title = expected_titles[target]
@@ -746,12 +746,12 @@ def test_tailored_export_stays_one_page_and_keeps_extra_evidence(lang: str, tmp_
         "- ", "-"
     )
     if lang == "en":
-        assert "2015 SNU computational proof of concept" in source_text
+        assert "2015 computational pipeline prototype" in source_text
         assert "automating HLA genotyping" in source_text
         assert "RNA-Seq data" in source_text
         assert "B.Sc. thesis project" not in source_text
     else:
-        assert "SNU-Proof-of-Concept von 2015" in source_text
+        assert "Pipeline Prototyps von 2015" in source_text
         assert "HLA-Genotypisierung" in source_text
         assert "RNA-Seq-Daten" in source_text
         assert "B.Sc.-Thesisprojekt" not in source_text

@@ -152,7 +152,9 @@ def _is_allowed_identical(path: str, value: str) -> bool:
     if any(s in path for s in _INVARIANT_PATH_SUBSTRINGS):
         return True
     # Exact path allow-list for known same-value fields (see _INVARIANT_EXACT for rationale)
-    return path in _INVARIANT_EXACT
+    return path in _INVARIANT_EXACT or (
+        path == ".personal.headline" and value == "Data Scientist · ML/AI Engineer"
+    )
 
 
 def test_de_resolves_distinctly_from_en():
