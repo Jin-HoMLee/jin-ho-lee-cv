@@ -17,7 +17,7 @@ technologies:
   - "Scikit-Learn"
   - "MLflow"
 contributions:
-  - "Project Leadership: Managed team communication and delivered stakeholder presentations."
+  - "Project Leadership: Defined project scope, managed team communication, and delivered stakeholder presentations."
   - "Model Development: Designed and optimized an LSTM neural network to classify temporal sequences of ASL gestures."
   - "Data Engineering: Developed a pipeline for real-time landmark extraction, feature engineering, and data cleaning from video feeds."
 outcome: "Delivered a functional prototype for real-time inference, enabling instant feedback for sign language learners."

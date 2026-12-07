@@ -47,7 +47,7 @@
     ]
   },
   "profile": {
-    "answer_block": "Data Scientist and ML/AI Engineer delivering ML in production on GCP, with roots in bioinformatics and experimental biophysics: reproducible systems, practical models and informed decisions.",
+    "answer_block": "Data Scientist and ML/AI Engineer for ML in production on GCP, rooted in bioinformatics and experimental biophysics: reproducible systems, practical models and informed decisions.",
     "tagline": "Data Scientist and ML/AI Engineer with bioinformatics roots — ML in production and cloud delivery on GCP.",
     "paragraphs": [
       "Worked across bioinformatics and experimental biophysics: NGS/RNA-Seq genomics project work (HLA typing and splice-derived neoepitope candidate pipelines) at the National Center for Tumor Diseases (NCT) and Seoul National University (SNU), plus quantitative bioimage analysis and wet-lab research at the German Cancer Research Center (DKFZ), Forschungszentrum Jülich (FZ Jülich), and Kirchhoff Institute for Physics (KIP). The experimental-biophysics line comprised a coordinated portfolio of multiple concurrent imaging, DNA-repair, chromatin, and radiation-biology projects and produced 12 peer-reviewed research publications — first- and shared-first author — not genomics papers.",
@@ -444,7 +444,7 @@
         "MLflow"
       ],
       "contributions": [
-        "Project Leadership: Managed team communication and delivered stakeholder presentations.",
+        "Project Leadership: Defined project scope, managed team communication, and delivered stakeholder presentations.",
         "Model Development: Designed and optimized an LSTM neural network to classify temporal sequences of ASL gestures.",
         "Data Engineering: Developed a pipeline for real-time landmark extraction, feature engineering, and data cleaning from video feeds."
       ],
@@ -726,7 +726,7 @@
         "MLflow"
       ],
       "contributions": [
-        "Project Leadership: Managed team communication and delivered stakeholder presentations.",
+        "Project Leadership: Defined project scope, managed team communication, and delivered stakeholder presentations.",
         "Model Development: Designed and optimized an LSTM neural network to classify temporal sequences of ASL gestures.",
         "Data Engineering: Developed a pipeline for real-time landmark extraction, feature engineering, and data cleaning from video feeds."
       ],

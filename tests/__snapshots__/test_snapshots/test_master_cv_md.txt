@@ -56,7 +56,7 @@ Developed a Google Cloud analytics environment for financial crime detection at 
 - Supported AML risk analysis through ad-hoc investigations of customer relationships.
 ### SignMeUp – Real-Time American Sign Language (ASL) Recognition
 Built a real-time ASL recognition prototype: an end-to-end machine-learning pipeline that extracts hand landmarks, classifies temporal gestures, and gives sign-language learners immediate feedback.
-- Project Leadership: Managed team communication and delivered stakeholder presentations.
+- Project Leadership: Defined project scope, managed team communication, and delivered stakeholder presentations.
 - Model Development: Designed and optimized an LSTM neural network to classify temporal sequences of ASL gestures.
 - Data Engineering: Developed a pipeline for real-time landmark extraction, feature engineering, and data cleaning from video feeds.
 ### Splice Neoepitope Pipeline – Reproducible Snakemake Workflow
