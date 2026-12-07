@@ -210,11 +210,12 @@
       ]
     },
   )
-  if tailored and layout.target == "comp-bio" {
-    title
+  let description = if tailored and layout.target == "comp-bio" {
+    proof.short_text
   } else {
-    siblings((title, text(size: 7.8pt, fill: muted)[#proof.text]), rhythm.attachment)
+    proof.text
   }
+  siblings((title, text(size: 7.8pt, fill: muted)[#description]), rhythm.attachment)
 })
 
 #let proof-card(proof, height) = block(
@@ -260,6 +261,11 @@
     measure(proof-card-content(proof), width: card-width - 7mm).height + 7mm
   )
   let proof-height = calc.max(card-heights.at(0), card-heights.at(1))
+  // Keep Poppler's reading order when the shorter German role removes a line.
+  let rhythm = rhythm
+  if not tailored and lang == "de" and layout.target == "comp-bio" {
+    rhythm.entry += 5pt
+  }
 
   grid(
     columns: (1.62fr, 1fr),

@@ -2,6 +2,7 @@ id: L1
 category: life-science
 title: "Krebs-Neoantigen-Entdeckung – Transkriptomweite Splice-Analyse"
 summary: "Unveröffentlichte computergestützte Pipeline zur Vorhersage splice-junction-abgeleiteter Neoepitop-Kandidatenpeptide aus RNA-Seq-Daten."
+short_description: "Unveröffentlichte RNA-Seq-basierte Splice-Neoepitop-Vorhersage."
 role: "Bioinformatik-Forschungspraktikant (Seoul National University)"
 period:
   start: "2015-08"

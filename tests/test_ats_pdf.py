@@ -742,4 +742,15 @@ def test_tailored_export_stays_one_page_and_keeps_extra_evidence(lang: str, tmp_
     assert labels["experience"] in page1
     assert labels["projects"] in page1
     assert "Splice" in page1 and "HLA" in page1
+    source_text = " ".join((PdfReader(pdf).pages[0].extract_text() or "").split()).replace(
+        "- ", "-"
+    )
+    if lang == "en":
+        assert "Open-source workflow for predicting" in source_text
+        assert "Unpublished computational HLA typing" in source_text
+        assert "Unpublished RNA-seq splice-neoepitope prediction" in source_text
+    else:
+        assert "Open-Source-Workflow zur Vorhersage" in source_text
+        assert "Unveröffentlichte computergestützte HLA-Typisierung" in source_text
+        assert "Unveröffentlichte RNA-Seq-basierte" in source_text
     assert "DAAD" in page1, "appended bullet must remain visible"

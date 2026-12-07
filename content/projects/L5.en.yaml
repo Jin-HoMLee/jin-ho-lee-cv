@@ -3,6 +3,7 @@ category: life-science
 open_source: true
 title: "Splice Neoepitope Pipeline – Reproducible Snakemake Workflow"
 summary: "Modernised, open-source reimplementation of the 2015 SNU computational proof of concept for predicted splice-junction–derived neoepitope candidates as a reproducible Snakemake pipeline with optional structural modelling."
+short_description: "Open-source workflow for predicting splice-derived neoepitope candidates."
 role: "Author and Maintainer (Open Source)"
 period:
   start: "2026-03"

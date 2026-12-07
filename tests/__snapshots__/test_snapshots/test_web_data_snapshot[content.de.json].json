@@ -339,7 +339,7 @@
         "name": "Forschungszentrum Jülich (FZ Jülich) / Institute of Molecular Pathology (IMP), Vienna BioCenter / Kirchhoff Institute for Physics (KIP) / German Cancer Research Center (DKFZ) / National Center for Tumor Diseases (NCT) / Seoul National University (SNU)",
         "url": null
       },
-      "role": "Doktorand & postgradualer Forscher (Promotion nicht abgeschlossen)",
+      "role": "Wissenschaftliche Forschung",
       "period": {
         "start": "2014-04",
         "end": "2022-07"
@@ -376,6 +376,7 @@
       "category": "consulting",
       "title": "Anti-Financial Crime – Know-Your-Customer-Plattform (KYC)",
       "summary": "Cloud-Migration und Entwicklung einer Analyse-Umgebung zur Erkennung von Finanzkriminalität bei einer großen internationalen Bank.",
+      "short_description": "Cloud-Migration und Analytik zur Erkennung von Finanzkriminalität.",
       "role": "Lead Business Functional Analyst (Cintellic GmbH)",
       "period": {
         "start": "2024-08",
@@ -402,6 +403,7 @@
       "category": "consulting",
       "title": "Hyperpersonalisierte digitale Kundenplattform",
       "summary": "Entwicklung eines Datenmodells zur Unterstützung hyperpersonalisierter Kundenkommunikation im Rahmen der Migration der Kundendaten-Infrastruktur auf Google Cloud.",
+      "short_description": "Kundendatenmodell für personalisierte Kommunikation auf Google Cloud.",
       "role": "Lead Business Functional Analyst (Cintellic GmbH)",
       "period": {
         "start": "2024-05",
@@ -425,6 +427,7 @@
       "category": "data-science",
       "title": "SignMeUp – Echtzeit-Erkennung der American Sign Language (ASL)",
       "summary": "Entwicklung eines Echtzeit-Prototyps zur ASL-Erkennung: eine durchgängige Machine-Learning-Pipeline, die Hand-Landmarks extrahiert, zeitliche Gesten klassifiziert und Lernenden direktes Feedback gibt.",
+      "short_description": "Echtzeit-Prototyp zur Erkennung der American Sign Language.",
       "role": "Projektmanager / Data Scientist (neuefische GmbH)",
       "period": {
         "start": "2023-09",
@@ -453,6 +456,7 @@
       "open_source": true,
       "title": "badminton-vision – Echtzeit-Computer-Vision für Badminton, direkt im Browser",
       "summary": "Vollständig geräteseitige Chrome-MV3-Erweiterung zur Echtzeit-Analyse von Badmintonspielen mit browserbasierter Pose-, Schläger- und Shuttle-Erkennung; aktiv auf dem Weg zum ersten stabilen Release.",
+      "short_description": "Geräteseitige Browser-Erweiterung zur Analyse von Badmintonspielen.",
       "role": "Unabhängiger Entwickler",
       "period": {
         "start": "2025-06",
@@ -479,6 +483,7 @@
       "category": "data-science",
       "title": "Data-Science-Bootcamp-Programm",
       "summary": "Begleitung mehrerer Kohorten in einem praxisnahen Data-Science-Programm mit Python, SQL, Machine Learning, Visualisierung und Capstone-Projekten durch technisches Mentoring.",
+      "short_description": "Praxisnahes Data-Science-Coaching und Capstone-Mentoring.",
       "role": "Data Science Coach (neuefische GmbH)",
       "period": {
         "start": "2023-09",
@@ -509,6 +514,7 @@
       "open_source": true,
       "title": "claude-personas – Multi-Persona-Framework für Claude Code",
       "summary": "Framework zum parallelen Betrieb mehrerer spezialisierter Claude-Code-Personas, jede mit eigenem, isoliertem und rollenspezifischem persistentem Gedächtnis, damit eine Einzelperson mehrere Rollen in einem Projekt abdecken kann.",
+      "short_description": "Framework für parallele Claude-Code-Personas mit isoliertem Gedächtnis.",
       "role": "Autor und Maintainer (Open Source)",
       "period": {
         "start": "2026-05",
@@ -533,6 +539,7 @@
       "category": "life-science",
       "title": "Krebs-Neoantigen-Entdeckung – Transkriptomweite Splice-Analyse",
       "summary": "Unveröffentlichte computergestützte Pipeline zur Vorhersage splice-junction-abgeleiteter Neoepitop-Kandidatenpeptide aus RNA-Seq-Daten.",
+      "short_description": "Unveröffentlichte RNA-Seq-basierte Splice-Neoepitop-Vorhersage.",
       "role": "Bioinformatik-Forschungspraktikant (Seoul National University)",
       "period": {
         "start": "2015-08",
@@ -559,6 +566,7 @@
       "category": "life-science",
       "title": "Personalisierte Immuntherapie – Hochdurchsatz-HLA-Typisierungs-Pipeline",
       "summary": "B.Sc.-Thesisprojekt: Bioinformatischer Workflow zur Identifizierung patientenspezifischer Krebs-Targets und Automatisierung der HLA-Genotypisierung aus Next-Generation-Sequencing-Daten (NGS).",
+      "short_description": "Unveröffentlichte computergestützte HLA-Typisierung aus Sequenzierungsdaten.",
       "role": "Bioinformatik-Bachelorand (NCT Heidelberg)",
       "period": {
         "start": "2014-04",
@@ -585,6 +593,7 @@
       "category": "life-science",
       "title": "Forschungsportfolio zur experimentellen Biophysik — Chromatin-Nano-Architektur & DNA-Reparatur",
       "summary": "Koordination mehrerer paralleler Forschungsstränge, die Super-Resolution-Mikroskopie mit computergestützter räumlicher Analyse von Chromatin-Nano-Architektur und DNA-Reparaturkomplexen verbanden.",
+      "short_description": "Super-Resolution-Mikroskopie und räumliche Chromatinanalyse.",
       "role": "Wissenschaftlicher Mitarbeiter / Masterand",
       "period": {
         "start": "2017-02",
@@ -611,6 +620,7 @@
       "category": "life-science",
       "title": "Neurale Stammzellforschung – Strahlungseffekte auf 3D-Differenzierung",
       "summary": "Wissenschaftliches Forschungsprojekt zur Untersuchung der Auswirkungen ionisierender Strahlung und extrazellulärer Vesikel auf die Differenzierung humaner neuronaler Vorläuferzellen.",
+      "short_description": "Strahlung und extrazelluläre Vesikel bei der Differenzierung neuronaler Vorläuferzellen.",
       "role": "Promotionsforscher (RWTH Aachen, Forschungszentrum Jülich)",
       "period": {
         "start": "2018-09",
@@ -638,6 +648,7 @@
       "open_source": true,
       "title": "Splice-Neoepitop-Pipeline – Reproduzierbarer Snakemake-Workflow",
       "summary": "Modernisierte Open-Source-Neuimplementierung des computergestützten SNU-Proof-of-Concept von 2015 für vorhergesagte splice-junction-abgeleitete Neoepitop-Kandidaten als reproduzierbare Snakemake-Pipeline mit optionaler Strukturmodellierung.",
+      "short_description": "Open-Source-Workflow zur Vorhersage splice-abgeleiteter Neoepitop-Kandidaten.",
       "role": "Autor und Maintainer (Open Source)",
       "period": {
         "start": "2026-03",
@@ -671,6 +682,7 @@
       "category": "consulting",
       "title": "Anti-Financial Crime – Know-Your-Customer-Plattform (KYC)",
       "summary": "Cloud-Migration und Entwicklung einer Analyse-Umgebung zur Erkennung von Finanzkriminalität bei einer großen internationalen Bank.",
+      "short_description": "Cloud-Migration und Analytik zur Erkennung von Finanzkriminalität.",
       "role": "Lead Business Functional Analyst (Cintellic GmbH)",
       "period": {
         "start": "2024-08",
@@ -697,6 +709,7 @@
       "category": "data-science",
       "title": "SignMeUp – Echtzeit-Erkennung der American Sign Language (ASL)",
       "summary": "Entwicklung eines Echtzeit-Prototyps zur ASL-Erkennung: eine durchgängige Machine-Learning-Pipeline, die Hand-Landmarks extrahiert, zeitliche Gesten klassifiziert und Lernenden direktes Feedback gibt.",
+      "short_description": "Echtzeit-Prototyp zur Erkennung der American Sign Language.",
       "role": "Projektmanager / Data Scientist (neuefische GmbH)",
       "period": {
         "start": "2023-09",
@@ -725,6 +738,7 @@
       "open_source": true,
       "title": "Splice-Neoepitop-Pipeline – Reproduzierbarer Snakemake-Workflow",
       "summary": "Modernisierte Open-Source-Neuimplementierung des computergestützten SNU-Proof-of-Concept von 2015 für vorhergesagte splice-junction-abgeleitete Neoepitop-Kandidaten als reproduzierbare Snakemake-Pipeline mit optionaler Strukturmodellierung.",
+      "short_description": "Open-Source-Workflow zur Vorhersage splice-abgeleiteter Neoepitop-Kandidaten.",
       "role": "Autor und Maintainer (Open Source)",
       "period": {
         "start": "2026-03",
