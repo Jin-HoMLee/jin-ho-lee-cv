@@ -47,8 +47,8 @@
     ]
   },
   "profile": {
-    "answer_block": "Data Scientist und ML Engineer für produktives ML auf GCP, verankert in Bioinformatik und experimenteller Biophysik — komplexe Daten werden zu reproduzierbaren Systemen, praxistauglichen Modellen und fundierten Entscheidungen.",
-    "tagline": "Data Scientist und ML Engineer mit Wurzeln in der Bioinformatik — produktives ML und Cloud-Delivery auf GCP.",
+    "answer_block": "Data Scientist und ML/AI Engineer für ML in der Produktion auf GCP mit Wurzeln in Bioinformatik und experimenteller Biophysik: reproduzierbare Systeme, praxistaugliche Modelle und fundierte Entscheidungen.",
+    "tagline": "Data Scientist und ML/AI Engineer mit Wurzeln in der Bioinformatik — ML in der Produktion und Cloud-Delivery auf GCP.",
     "paragraphs": [
       "Arbeit in Bioinformatik und experimenteller Biophysik: NGS/RNA-Seq-Genomik-Projektarbeit (HLA-Typisierung und Pipelines für splice-abgeleitete Neoepitop-Kandidaten) am Nationalen Centrum für Tumorerkrankungen (NCT) und an der Seoul National University (SNU), plus quantitative Biobildanalyse und Wet-Lab-Forschung am Deutschen Krebsforschungszentrum (DKFZ), am Forschungszentrum Jülich und am Kirchhoff-Institut für Physik (KIP). Die experimentell-biophysikalische Linie umfasste ein koordiniertes Forschungsportfolio aus mehreren parallelen Projekten zu Bildgebung, DNA-Reparatur, Chromatin und Strahlenbiologie und brachte 12 peer-reviewed Forschungspublikationen — als Erstautor sowie mit geteilter Erstautorschaft — hervor, keine Genomik-Publikationen.",
       "Als Cintellic-Berater für eine internationale Bank Architektur der Migration von 1.000+ analytischen Prozessen in die Google Cloud und Entwicklung von BigQueryML-Modellen für Anti-Financial Crime & KYC. Bei neuefische: Unterricht von 100+ Fachkräften in Python, SQL und ML-Lebenszyklen im Rahmen praxisnaher Data-Science-Kohorten; in der Forschung Einwerbung von Drittmitteln und Betreuung von 10+ Studierenden."
@@ -254,15 +254,15 @@
           ]
         },
         {
-          "en": "Computer Vision: Building an on-device Chrome extension for badminton analysis (TensorFlow.js, ONNX Runtime Web).",
-          "de": "Computer Vision: Client-seitige Chrome-Erweiterung zur Badminton-Analyse (TensorFlow.js, ONNX Runtime Web).",
+          "en": "Computer Vision: Building an on-device Chrome extension for badminton analysis.",
+          "de": "Computer Vision: Client-seitige Chrome-Erweiterung zur Badminton-Analyse.",
           "refs": [
             "D2"
           ]
         },
         {
-          "en": "Bioinformatics: Rebuilt the 2015 SNU computational prototype in Snakemake to predict splice neoepitope candidates.",
-          "de": "Bioinformatik: SNU-Prototyp von 2015 in Snakemake für vorhergesagte Splice-Neoepitop-Kandidaten neu aufgebaut.",
+          "en": "Bioinformatics: Rebuilt the 2015 pipeline prototype in Snakemake to predict splice neoepitope candidates.",
+          "de": "Bioinformatik: Pipeline Prototyp von 2015 in Snakemake neu aufgebaut, um Splice-Neoepitop-Kandidaten vorherzusagen.",
           "refs": [
             "L5"
           ]
@@ -289,7 +289,7 @@
           ]
         },
         {
-          "en": "Production ML: Developed BigQueryML models for anti-financial crime and KYC.",
+          "en": "ML in production: Developed BigQueryML models for anti-financial crime and KYC.",
           "de": "ML in der Produktion: Entwicklung von BigQueryML-Modellen für Anti-Financial Crime und KYC.",
           "refs": [
             "C1"
@@ -647,7 +647,7 @@
       "category": "life-science",
       "open_source": true,
       "title": "Splice-Neoepitop-Pipeline – Reproduzierbarer Snakemake-Workflow",
-      "summary": "Modernisierte Open-Source-Neuimplementierung des computergestützten SNU-Proof-of-Concept von 2015 zur Vorhersage von Splice-Neoepitop-Kandidaten aus RNA-Seq-Daten als reproduzierbare Snakemake-Pipeline mit optionaler Strukturmodellierung.",
+      "summary": "Modernisierte Open-Source-Neuimplementierung des computergestützten Pipeline Prototyps von 2015 zur Vorhersage von Splice-Neoepitop-Kandidaten aus RNA-Seq-Daten als reproduzierbare Snakemake-Pipeline mit optionaler Strukturmodellierung.",
       "short_description": "Open-Source-RNA-Seq-Pipeline zur Vorhersage von Splice-Neoepitop-Kandidaten mit reproduzierbaren Snakemake-Workflows und optionaler Strukturmodellierung.",
       "role": "Autor und Maintainer (Open Source)",
       "period": {
@@ -737,7 +737,7 @@
       "category": "life-science",
       "open_source": true,
       "title": "Splice-Neoepitop-Pipeline – Reproduzierbarer Snakemake-Workflow",
-      "summary": "Modernisierte Open-Source-Neuimplementierung des computergestützten SNU-Proof-of-Concept von 2015 zur Vorhersage von Splice-Neoepitop-Kandidaten aus RNA-Seq-Daten als reproduzierbare Snakemake-Pipeline mit optionaler Strukturmodellierung.",
+      "summary": "Modernisierte Open-Source-Neuimplementierung des computergestützten Pipeline Prototyps von 2015 zur Vorhersage von Splice-Neoepitop-Kandidaten aus RNA-Seq-Daten als reproduzierbare Snakemake-Pipeline mit optionaler Strukturmodellierung.",
       "short_description": "Open-Source-RNA-Seq-Pipeline zur Vorhersage von Splice-Neoepitop-Kandidaten mit reproduzierbaren Snakemake-Workflows und optionaler Strukturmodellierung.",
       "role": "Autor und Maintainer (Open Source)",
       "period": {

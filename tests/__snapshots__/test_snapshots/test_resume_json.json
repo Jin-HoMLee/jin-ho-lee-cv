@@ -2,7 +2,7 @@
   "$schema": "https://jsonresume.org/schema/0.0.0/resume.json",
   "basics": {
     "name": "Jin-Ho Lee",
-    "label": "Data Scientist · ML Engineer",
+    "label": "Data Scientist · ML/AI Engineer",
     "email": "jinho.michael.lee@gmail.com",
     "url": "https://jinholee.is-a.dev/",
     "summary": "Worked across bioinformatics and experimental biophysics: NGS/RNA-Seq genomics project work (HLA typing and splice-derived neoepitope candidate pipelines) at the National Center for Tumor Diseases (NCT) and Seoul National University (SNU), plus quantitative bioimage analysis and wet-lab research at the German Cancer Research Center (DKFZ), Forschungszentrum Jülich (FZ Jülich), and Kirchhoff Institute for Physics (KIP). The experimental-biophysics line comprised a coordinated portfolio of multiple concurrent imaging, DNA-repair, chromatin, and radiation-biology projects and produced 12 peer-reviewed research publications — first- and shared-first author — not genomics papers.\n\nAs a Cintellic consultant for an international bank, architected the migration of 1,000+ analytical processes to Google Cloud and shipped BigQueryML models for anti-financial-crime & KYC. At neuefische, taught Python, SQL, and ML lifecycles to 100+ specialists across applied data-science cohorts; in research, secured third-party funding and supervised 10+ students.",
@@ -48,8 +48,8 @@
       "startDate": "2025-08-01",
       "highlights": [
         "Agentic AI: Built LLM agent systems with tool use, routing, multi-agent orchestration, and persistent memory.",
-        "Computer Vision: Building an on-device Chrome extension for badminton analysis (TensorFlow.js, ONNX Runtime Web).",
-        "Bioinformatics: Rebuilt the 2015 SNU computational prototype in Snakemake to predict splice neoepitope candidates."
+        "Computer Vision: Building an on-device Chrome extension for badminton analysis.",
+        "Bioinformatics: Rebuilt the 2015 pipeline prototype in Snakemake to predict splice neoepitope candidates."
       ]
     },
     {
@@ -59,7 +59,7 @@
       "endDate": "2025-07-28",
       "highlights": [
         "Cloud Migration: Architected the move of 1,000+ analytical processes for an international bank to GCP.",
-        "Production ML: Developed BigQueryML models for anti-financial crime and KYC.",
+        "ML in production: Developed BigQueryML models for anti-financial crime and KYC.",
         "Stakeholder Lead: Translated high-stakes banking requirements into data-engineering delivery."
       ]
     },
@@ -589,7 +589,7 @@
     },
     {
       "name": "Splice Neoepitope Pipeline – Reproducible Snakemake Workflow",
-      "description": "Modernised, open-source reimplementation of the 2015 SNU computational proof of concept for predicting splice neoepitope candidates from RNA-seq data as a reproducible Snakemake pipeline with optional structural modelling.",
+      "description": "Modernised, open-source reimplementation of the 2015 computational pipeline prototype for predicting splice neoepitope candidates from RNA-seq data as a reproducible Snakemake pipeline with optional structural modelling.",
       "highlights": [
         "Re-engineered the original SNU pipeline as a fully reproducible Snakemake 8.x workflow with per-rule Conda environments — installable without manual dependency management; run locally and on GCP GPU VMs, and executor-portable to a SLURM cluster by design (per-rule resources + Conda) — a config swap, not a rewrite.",
         "Implemented tumor-vs-matched-normal junction filtering against GENCODE annotation, assigning computational junction classes (annotated, normal_shared, tumor_exclusive) without experimental tumor-specificity proof.",

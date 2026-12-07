@@ -44,5 +44,5 @@ def test_de_profile_body_is_two_paragraphs_led_by_differentiator(content_dir):
 
 def test_headline_leads_with_the_role_sought(content_dir):
     headline = load_content(content_dir)["personal"]["headline"]
-    assert headline["en"] == "Data Scientist · ML Engineer"
-    assert headline["de"] == "Data Scientist · ML-Engineer"
+    assert headline["en"] == "Data Scientist · ML/AI Engineer"
+    assert headline["de"] == "Data Scientist · ML/AI Engineer"

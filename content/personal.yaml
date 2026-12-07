@@ -2,8 +2,8 @@ name:
   given: "Jin-Ho"
   family: "Lee"
 headline:
-  en: "Data Scientist · ML Engineer"
-  de: "Data Scientist · ML-Engineer"
+  en: "Data Scientist · ML/AI Engineer"
+  de: "Data Scientist · ML/AI Engineer"
 email: "jinho.michael.lee@gmail.com"
 location:
   city: "Mannheim"
@@ -51,5 +51,5 @@ variants:
       de: "Computational Biologe · Bioinformatiker"
   ds-ml:
     headline:
-      en: "Data Scientist · Machine Learning Engineer"
-      de: "Data Scientist · Machine-Learning-Engineer"
+      en: "Data Scientist · ML/AI Engineer"
+      de: "Data Scientist · ML/AI Engineer"

@@ -8,7 +8,7 @@
       "url": "https://jinholee.is-a.dev/",
       "image": "https://jinholee.is-a.dev/photo.jpg",
       "email": "mailto:jinho.michael.lee@gmail.com",
-      "jobTitle": "Data Scientist · ML Engineer",
+      "jobTitle": "Data Scientist · ML/AI Engineer",
       "description": "Worked across bioinformatics and experimental biophysics: NGS/RNA-Seq genomics project work (HLA typing and splice-derived neoepitope candidate pipelines) at the National Center for Tumor Diseases (NCT) and Seoul National University (SNU), plus quantitative bioimage analysis and wet-lab research at the German Cancer Research Center (DKFZ), Forschungszentrum Jülich (FZ Jülich), and Kirchhoff Institute for Physics (KIP). The experimental-biophysics line comprised a coordinated portfolio of multiple concurrent imaging, DNA-repair, chromatin, and radiation-biology projects and produced 12 peer-reviewed research publications — first- and shared-first author — not genomics papers.",
       "address": {
         "@type": "PostalAddress",
@@ -58,7 +58,7 @@
         },
         {
           "@type": "Occupation",
-          "name": "ML Engineer"
+          "name": "ML/AI Engineer"
         }
       ],
       "worksFor": {
@@ -822,7 +822,7 @@
       "@id": "https://jinholee.is-a.dev/projects/L5/",
       "name": "Splice Neoepitope Pipeline – Reproducible Snakemake Workflow",
       "url": "https://jinholee.is-a.dev/projects/L5/",
-      "description": "Modernised, open-source reimplementation of the 2015 SNU computational proof of concept for predicting splice neoepitope candidates from RNA-seq data as a reproducible Snakemake pipeline with optional structural modelling.",
+      "description": "Modernised, open-source reimplementation of the 2015 computational pipeline prototype for predicting splice neoepitope candidates from RNA-seq data as a reproducible Snakemake pipeline with optional structural modelling.",
       "dateCreated": "2026-03",
       "keywords": [
         "Snakemake 8.x",
