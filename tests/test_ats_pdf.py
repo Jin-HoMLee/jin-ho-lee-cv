@@ -64,7 +64,7 @@ SKILL_CATEGORY_LABELS = {
     "de": {
         "bridge": ["AI / ML", "Daten & Cloud", "Bioinformatik"],
         "comp-bio": ["Genomik", "Bioinformatik-Workflows", "Immunoinformatik"],
-        "ds-ml": ["Maschinelles Lernen", "Engineering", "ML im Browser"],
+        "ds-ml": ["Machine Learning", "Engineering", "ML im Browser"],
     },
 }
 
@@ -362,6 +362,10 @@ def test_all_variants_are_one_page_flat_text_in_one_order(built_pdf):
         labels = SECTION_LABELS[lang]
         skill_region = text.split(labels["skills"], 1)[1].split(labels["education"], 1)[0]
         category_labels = SKILL_CATEGORY_LABELS[lang][target]
+        # The German DS/ML wording request retains the English heading verbatim.
+        if target == "ds-ml":
+            assert skill_region.count("Machine Learning") == 1, extractor
+            assert "Maschinelles Lernen" not in skill_region, extractor
         positions = [skill_region.index(label) for label in category_labels]
         if not (target == "ds-ml" and extractor == "poppler"):
             assert positions == sorted(positions), (

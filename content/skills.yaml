@@ -21,7 +21,7 @@ categories:
       en: "AI/ML & Developer Tools"
       de: "KI/ML & Entwicklerwerkzeuge"
     groups:
-      - label: { en: "Machine Learning", de: "Maschinelles Lernen" }
+      - label: { en: "Machine Learning", de: "Machine Learning" }
         items: ["TensorFlow", "Keras", "LSTMs", "OpenCV", "MLflow", "BigQueryML"]
       - label: { en: "Computational Modelling", de: "Computergestützte Modellierung" }
         items: ["MHCflurry", "TCRdock", "AlphaFold v2", "Mol*"]
