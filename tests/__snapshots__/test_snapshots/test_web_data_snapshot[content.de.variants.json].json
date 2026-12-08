@@ -51,7 +51,7 @@
           "name": "KI/ML & Entwicklerwerkzeuge",
           "groups": [
             {
-              "label": "Maschinelles Lernen",
+              "label": "Machine Learning",
               "items": [
                 "TensorFlow",
                 "Keras",
@@ -314,7 +314,7 @@
           "name": "KI/ML & Entwicklerwerkzeuge",
           "groups": [
             {
-              "label": "Maschinelles Lernen",
+              "label": "Machine Learning",
               "items": [
                 "TensorFlow",
                 "Keras",

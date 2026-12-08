@@ -54,7 +54,7 @@ def _to_jsonable(obj: Any) -> Any:
 # stays stable regardless of category reordering.
 _HERO_GROUPS = (
     {"Genomics", "Genomik"},
-    {"Machine Learning", "Maschinelles Lernen"},
+    {"Machine Learning"},
     {"Programming & Data", "Programmierung & Daten"},
     {"Cloud & Analytics", "Cloud & Analytik"},
 )

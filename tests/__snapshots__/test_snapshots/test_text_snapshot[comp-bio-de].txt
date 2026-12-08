@@ -94,7 +94,7 @@ Bioinformatik
   Immunoinformatik: HLA Typing, MHC-I Prediction, Neoepitope Candidate Prediction
   Quantitative Biobildgebung: Spatial Point-Pattern, Cluster Analysis (DBSCAN)
 KI/ML & Entwicklerwerkzeuge
-  Maschinelles Lernen: TensorFlow, Keras, LSTMs, OpenCV, MLflow, BigQueryML
+  Machine Learning: TensorFlow, Keras, LSTMs, OpenCV, MLflow, BigQueryML
   Computergestützte Modellierung: MHCflurry, TCRdock, AlphaFold v2, Mol*
   KI-Agenten: Claude Code, Codex, OpenCode, Pi, Grok, Cursor, Kimi
   ML im Browser: TensorFlow.js, ONNX Runtime Web, Chrome Extension (Manifest V3)

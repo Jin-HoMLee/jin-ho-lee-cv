@@ -113,7 +113,7 @@ def _skill_sources(data: dict[str, Any], lang: str) -> dict[str, dict[str, Any]]
         "data": _localized(lang, "Data & Cloud Engineering", "Daten- & Cloud-Engineering"),
     }
     group_labels = {
-        "ml": _localized(lang, "Machine Learning", "Maschinelles Lernen"),
+        "ml": "Machine Learning",
         "browser": _localized(lang, "Browser ML Delivery", "ML im Browser"),
         "dev": _localized(lang, "Developer Environments", "Entwicklungsumgebungen"),
         "genomics": _localized(lang, "Genomics", "Genomik"),

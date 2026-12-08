@@ -353,7 +353,7 @@ def test_comp_bio_keeps_full_ai_ml_section_identical_to_bridge(content_dir):
             == ("AI/ML & Developer Tools" if lang == "en" else "KI/ML & Entwicklerwerkzeuge")
         )
         assert [group["label"] for group in ai["groups"]] == [
-            "Machine Learning" if lang == "en" else "Maschinelles Lernen",
+            "Machine Learning",  # The German skills wording request uses the English term.
             "Computational Modelling" if lang == "en" else "Computergestützte Modellierung",
             "AI Agents" if lang == "en" else "KI-Agenten",
             "Browser ML Delivery" if lang == "en" else "ML im Browser",
