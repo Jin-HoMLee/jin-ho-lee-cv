@@ -13,10 +13,11 @@ concurrent super-resolution, DNA-damage-repair, and chromatin-analysis projects
 and produced 12 peer-reviewed research publications — first- and shared-first
 author — not genomics papers.
 
-Equally at home in production: migrated 1,000+ analytical processes to Google
-Cloud, built reproducible data pipelines, and taught Python, SQL & ML lifecycles
-to 100+ specialists across applied data-science cohorts — while securing third-
-party funding and supervising 10+ students.
+Equally at home in production: supported integration of more than 1,000
+analytical processes into Google Cloud, built reproducible data pipelines, and
+taught Python, SQL & ML lifecycles to 100+ specialists across applied data-
+science cohorts — while securing third-party funding and supervising 10+
+students.
 
 ================================================================================
 EXPERIENCE

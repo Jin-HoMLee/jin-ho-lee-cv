@@ -17,12 +17,12 @@ Strahlenbiologie und brachte 12 peer-reviewed Forschungspublikationen — als
 Erstautor sowie mit geteilter Erstautorschaft — hervor, keine Genomik-
 Publikationen.
 
-Als Cintellic-Berater für eine internationale Bank Architektur der Migration von
-1.000+ analytischen Prozessen in die Google Cloud und Entwicklung von
-BigQueryML-Modellen für Anti-Financial Crime & KYC. Bei neuefische: Unterricht
-von 100+ Fachkräften in Python, SQL und ML-Lebenszyklen im Rahmen praxisnaher
-Data-Science-Kohorten; in der Forschung Einwerbung von Drittmitteln und
-Betreuung von 10+ Studierenden.
+Als Cintellic-Berater für eine internationale Bank: Unterstützung bei der
+Integration von über 1.000 analytischen Prozessen in Google Cloud und
+Entwicklung von BigQueryML-Modellen für Anti-Financial Crime & KYC. Bei
+neuefische: Unterricht von 100+ Fachkräften in Python, SQL und ML-Lebenszyklen
+im Rahmen praxisnaher Data-Science-Kohorten; in der Forschung Einwerbung von
+Drittmitteln und Betreuung von 10+ Studierenden.
 
 ================================================================================
 BERUFSERFAHRUNG
