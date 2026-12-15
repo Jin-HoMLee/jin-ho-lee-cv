@@ -9,10 +9,10 @@ Builds and ships machine-learning systems end to end, bringing the experimental
 rigor of a research decade across bioinformatics and experimental biophysics to
 every model and pipeline.
 
-In industry: architected the migration of 1,000+ analytical processes to Google
-Cloud, shipped BigQueryML models for anti-financial-crime & KYC, and taught
-Python, SQL & ML lifecycles to 100+ specialists across applied data-science
-cohorts.
+In industry: supported integration of more than 1,000 analytical processes into
+Google Cloud, shipped BigQueryML models for anti-financial-crime & KYC, and
+taught Python, SQL & ML lifecycles to 100+ specialists across applied data-
+science cohorts.
 
 ================================================================================
 EXPERIENCE

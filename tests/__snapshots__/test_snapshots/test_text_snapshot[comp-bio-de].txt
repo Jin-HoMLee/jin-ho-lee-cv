@@ -14,11 +14,11 @@ laufende Projekte zu Super-Resolution, DNA-Schadensreparatur und
 Chromatinanalyse und brachte 12 peer-reviewed Forschungspublikationen — als
 Erst- bzw. geteilter Erstautor — hervor, keine Genomik-Publikationen.
 
-Ebenso zu Hause in der Produktion: Migration von 1.000+ analytischen Prozessen
-in die Google Cloud, Aufbau reproduzierbarer Daten-Pipelines und Unterricht von
-100+ Fachkräften in Python, SQL und ML-Lebenszyklen im Rahmen praxisnaher Data-
-Science-Kohorten — bei gleichzeitiger Einwerbung von Drittmitteln und Betreuung
-von 10+ Studierenden.
+Ebenso zu Hause in der Produktion: Unterstützung bei der Integration von über
+1.000 analytischen Prozessen in Google Cloud, Aufbau reproduzierbarer Daten-
+Pipelines und Unterricht von 100+ Fachkräften in Python, SQL und ML-Lebenszyklen
+im Rahmen praxisnaher Data-Science-Kohorten — bei gleichzeitiger Einwerbung von
+Drittmitteln und Betreuung von 10+ Studierenden.
 
 ================================================================================
 BERUFSERFAHRUNG

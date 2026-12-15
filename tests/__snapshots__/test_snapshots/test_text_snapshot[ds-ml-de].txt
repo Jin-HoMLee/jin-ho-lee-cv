@@ -9,10 +9,10 @@ Durchgängige Entwicklung und Produktivsetzung von Machine-Learning-Systemen —
 mit der experimentellen Sorgfalt eines Jahrzehnts Forschung in Bioinformatik und
 experimenteller Biophysik, die in jedes Modell und jede Pipeline einfließt.
 
-In der Industrie: Architektur der Migration von 1.000+ analytischen Prozessen in
-die Google Cloud, Entwicklung von BigQueryML-Modellen für Anti-Financial Crime &
-KYC sowie Unterricht von 100+ Fachkräften in Python, SQL und ML-Lebenszyklen im
-Rahmen praxisnaher Data-Science-Kohorten.
+In der Industrie: Unterstützung bei der Integration von über 1.000 analytischen
+Prozessen in Google Cloud, Entwicklung von BigQueryML-Modellen für Anti-
+Financial Crime & KYC sowie Unterricht von 100+ Fachkräften in Python, SQL und
+ML-Lebenszyklen im Rahmen praxisnaher Data-Science-Kohorten.
 
 ================================================================================
 BERUFSERFAHRUNG
