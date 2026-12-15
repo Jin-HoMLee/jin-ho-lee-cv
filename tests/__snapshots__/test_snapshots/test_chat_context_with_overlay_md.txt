@@ -31,7 +31,7 @@ As a Cintellic consultant for an international bank, architected the migration o
 - Computer Vision: Building an on-device Chrome extension for badminton analysis.
 - Bioinformatics: Rebuilt the 2015 pipeline prototype in Snakemake to predict splice neoepitope candidates.
 ### Consultant, Lead Business Functional Analyst — Cintellic GmbH (2024-05–2025-07)
-- Cloud Migration: Architected the move of 1,000+ analytical processes for an international bank to GCP.
+- Cloud Migration: Supported integration of more than 1,000 analytical processes into Google Cloud.
 - ML in production: Developed BigQueryML models for anti-financial crime and KYC.
 - Stakeholder Lead: Translated high-stakes banking requirements into data-engineering delivery.
 ### Data Science Trainee & Associate — neuefische GmbH (2023-02–2024-04)

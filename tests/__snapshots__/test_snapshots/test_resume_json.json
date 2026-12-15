@@ -58,7 +58,7 @@
       "startDate": "2024-05-01",
       "endDate": "2025-07-28",
       "highlights": [
-        "Cloud Migration: Architected the move of 1,000+ analytical processes for an international bank to GCP.",
+        "Cloud Migration: Supported integration of more than 1,000 analytical processes into Google Cloud.",
         "ML in production: Developed BigQueryML models for anti-financial crime and KYC.",
         "Stakeholder Lead: Translated high-stakes banking requirements into data-engineering delivery."
       ]

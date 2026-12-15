@@ -33,7 +33,7 @@ Bioinformatiker & ML/AI-Engineer - Independent / Self-Directed    (2025-08 bis h
   - Bioinformatik: Pipeline Prototyp von 2015 in Snakemake neu aufgebaut, um Splice-Neoepitop-Kandidaten vorherzusagen.
 
 Berater, Lead Business Functional Analyst - Cintellic GmbH    (2024-05 bis 2025-07)
-  - Cloud-Migration: Architektur der GCP-Migration von 1.000+ analytischen Prozessen einer internationalen Bank.
+  - Cloud-Migration: Unterstützung bei der Integration von über 1.000 analytischen Prozessen in Google Cloud.
   - ML in der Produktion: Entwicklung von BigQueryML-Modellen für Anti-Financial Crime und KYC.
   - Stakeholder Lead: Umsetzung regulatorischer Bankanforderungen in Data-Engineering-Lösungen.
 
