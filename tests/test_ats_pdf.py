@@ -138,6 +138,22 @@ def built_pdf(request):
     return lang, target, out, reader, poppler, pypdf_text
 
 
+def test_stock_cvs_use_supported_cloud_migration_wording(built_pdf):
+    # The approved C2 correction retains integration support, not architecture ownership.
+    lang, _, _, _, _, pypdf_text = built_pdf
+    expected = {
+        "en": "Cloud Migration: Supported integration of more than 1,000 analytical processes into Google Cloud.",
+        "de": "Cloud-Migration: Unterstützung bei der Integration von über 1.000 analytischen Prozessen in Google Cloud.",
+    }
+    old_claim = {
+        "en": "Architected the move of 1,000+ analytical processes",
+        "de": "Architektur der GCP-Migration",
+    }
+    text = " ".join(pypdf_text.split())
+    assert expected[lang] in text
+    assert old_claim[lang] not in text
+
+
 def _expected_headings(lang: str, target: str) -> list[str]:
     del target
     labels = SECTION_LABELS[lang]

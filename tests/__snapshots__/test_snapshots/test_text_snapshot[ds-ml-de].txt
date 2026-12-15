@@ -24,7 +24,7 @@ Bioinformatiker & ML/AI-Engineer - Independent / Self-Directed    (2025-08 bis h
 
 Berater, Lead Business Functional Analyst - Cintellic GmbH    (2024-05 bis 2025-07)
   - ML in der Produktion: Entwicklung von BigQueryML-Modellen für Anti-Financial Crime und KYC.
-  - Cloud-Migration: Architektur der GCP-Migration von 1.000+ analytischen Prozessen einer internationalen Bank.
+  - Cloud-Migration: Unterstützung bei der Integration von über 1.000 analytischen Prozessen in Google Cloud.
   - Stakeholder Lead: Umsetzung regulatorischer Bankanforderungen in Data-Engineering-Lösungen.
 
 Data Science Trainee & Associate - neuefische GmbH    (2023-02 bis 2024-04)

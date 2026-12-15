@@ -88,7 +88,7 @@ def test_comp_bio_projection_keeps_relevant_quantified_evidence(content_dir):
     assert "M.Sc." in data["profile"]["tagline"]
     assert len(_entry(data, "independent")["bullets"]) == 2
     assert "Snakemake" in _entry(data, "independent")["bullets"][0]["en"]
-    assert "1,000+" in _entry(data, "cintellic")["bullets"][0]["en"]
+    assert "more than 1,000" in _entry(data, "cintellic")["bullets"][0]["en"]
     assert "100+" in _entry(data, "neuefische")["bullets"][0]["en"]
     assert len(_entry(data, "research")["bullets"]) == 3
     assert "NCT/DKFZ" in _entry(data, "research")["bullets"][0]["en"]
