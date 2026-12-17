@@ -31,6 +31,9 @@
   #attachment-subject(letter.subject)
   #v(8pt)
 
+  #letter.salutation
+  #v(8pt)
+
   // Body blocks: paragraphs (with **bold** spans) and accent-bullet lists.
   // Parsing lives in scripts/cover_letter_core.py so PDF + text never diverge.
   #let render-spans(spans) = {

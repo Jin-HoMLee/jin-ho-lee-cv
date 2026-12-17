@@ -169,8 +169,8 @@ jobs:
       - name: Install pdftotext (poppler)
         run: sudo apt-get install -y poppler-utils
 
-      - name: Run ATS text-layer guard
-        run: uv run pytest tests/test_ats_pdf.py -v
+      - name: Run ATS and cover-letter text-layer checks
+        run: uv run pytest tests/test_ats_pdf.py tests/test_letter_pdf_salutation.py -v
 
   web-guard:
     needs: validate
