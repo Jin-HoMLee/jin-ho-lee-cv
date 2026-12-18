@@ -15,12 +15,25 @@
 )[
   // The formal letterhead intentionally omits the sender street address. The
   // phone remains an explicit per-letter opt-in from application.yaml.
-  #attachment-masthead(
-    data.personal,
-    document-label,
-    date: letter.date_display,
-    show-phone: letter.include_phone,
+  #grid(
+    columns: (1fr, auto),
+    column-gutter: 5mm,
+    align: (left + horizon, right + horizon),
+    [
+      #text(size: 19pt, weight: 700, fill: attachment-ink)[#author]
+      #linebreak()
+      #text(size: 9pt, weight: 500, fill: attachment-blue)[#data.personal.headline]
+      #v(2.5pt)
+      #_attachment-contact(data.personal, show-phone: letter.include_phone)
+    ],
+    [
+      #text(size: 6.8pt, weight: 700, fill: attachment-gold)[#upper(document-label)]
+      #linebreak()
+      #text(size: attachment-small-size, fill: attachment-muted)[#letter.date_display]
+    ],
   )
+  #v(7pt)
+  #line(length: 100%, stroke: 0.7pt + attachment-rule)
   #v(8pt)
 
   #if letter.recipient != none {

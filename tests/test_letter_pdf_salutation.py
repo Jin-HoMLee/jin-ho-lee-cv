@@ -1,4 +1,4 @@
-"""The cover-letter PDF puts the resolved greeting between the subject and body."""
+"""Render the cover letter with its resolved greeting and without a monogram."""
 
 import json
 import shutil
@@ -34,10 +34,11 @@ TEMPLATES = Path(__file__).resolve().parents[1] / "pdf" / "templates"
     ],
     ids=["named-en", "generic-de"],
 )
-def test_cover_letter_pdf_places_resolved_salutation_before_body(
+def test_cover_letter_pdf_shows_greeting_without_a_monogram(
     tmp_path, lang, recipient, subject, salutation, body, closing
 ):
-    """The cover-letter skill promises a greeting in the rendered business letter."""
+    """Render the greeting promised by the skill, but omit the badge as requested."""
+    monogram = "AL"
     templates = tmp_path / "templates"
     templates.mkdir()
     for name in ("cover-letter.typ", "attachment.typ"):
@@ -49,7 +50,7 @@ def test_cover_letter_pdf_places_resolved_salutation_before_body(
             {
                 "personal": {
                     "name": {"given": "Alex", "family": "Linden"},
-                    "monogram": "AL",
+                    "monogram": monogram,
                     "headline": "Data Analyst" if lang == "en" else "Datenanalystin",
                     "email": "alex.linden@example.org",
                     "links": {},
@@ -97,3 +98,4 @@ def test_cover_letter_pdf_places_resolved_salutation_before_body(
     ]
     start = lines.index(subject)
     assert lines[start : start + 3] == [subject, salutation, body]
+    assert all(monogram not in line.split() for line in lines), lines
