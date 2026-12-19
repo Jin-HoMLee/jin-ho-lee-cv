@@ -11,12 +11,11 @@ technologies:
   - "MATLAB"
   - "Linux"
   - "R"
-  - "Python"
   - "COMBO-FISH"
   - "SPDM"
   - "DBSCAN"
 contributions:
   - "Experimental Portfolio: Led study design and delivery across concurrent COMBO-FISH chromatin-mapping and single-molecule localization microscopy projects on DNA-damage repair."
-  - "Quantitative Analysis: Built MATLAB, R, and Python workflows for imaging data, spatial point-pattern analysis, and nanoscale cluster detection (DBSCAN)."
+  - "Quantitative Analysis: Built MATLAB workflows for imaging data, spatial point-pattern analysis, and nanoscale cluster detection (DBSCAN)."
   - "Research Coordination & Mentoring: Coordinated international collaborations and supervised Bachelor’s and Master’s students across project lifecycles."
 outcome: "Published findings from the portfolio in multiple peer-reviewed outlets and secured third-party funding for continued research."
