@@ -1,7 +1,7 @@
 id: C1
 category: consulting
 title: "Anti-Financial Crime – Know Your Customer (KYC) Platform"
-summary: "Developed a Google Cloud analytics environment for financial crime detection at an international bank, migrating SAS reporting workflows to Python pipelines and preparing a data model for Looker."
+summary: "Expanded an international bank’s Google Cloud analytics environment for financial crime detection. Migrated SAS reporting to Python pipelines, prepared a Looker data model and supported anti-money-laundering investigations."
 short_description: "Cloud migration and analytics for financial crime detection."
 role: "Lead Business Functional Analyst (Cintellic GmbH)"
 period:

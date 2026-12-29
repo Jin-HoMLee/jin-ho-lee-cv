@@ -631,7 +631,7 @@
       "@id": "https://jinholee.is-a.dev/projects/C1/",
       "name": "Anti-Financial Crime – Know Your Customer (KYC) Platform",
       "url": "https://jinholee.is-a.dev/projects/C1/",
-      "description": "Developed a Google Cloud analytics environment for financial crime detection at an international bank, migrating SAS reporting workflows to Python pipelines and preparing a data model for Looker.",
+      "description": "Expanded an international bank’s Google Cloud analytics environment for financial crime detection. Migrated SAS reporting to Python pipelines, prepared a Looker data model and supported anti-money-laundering investigations.",
       "dateCreated": "2024-08",
       "keywords": [
         "Google Cloud Platform",
@@ -666,7 +666,7 @@
       "@id": "https://jinholee.is-a.dev/projects/D1/",
       "name": "SignMeUp – Real-Time American Sign Language (ASL) Recognition",
       "url": "https://jinholee.is-a.dev/projects/D1/",
-      "description": "Built a real-time ASL recognition prototype: an end-to-end machine-learning pipeline that extracts hand landmarks, classifies temporal gestures, and gives sign-language learners immediate feedback.",
+      "description": "Defined the project scope and presented to stakeholders. Designed an LSTM classifier for a real-time prototype that tracked hand movements on video, recognized American Sign Language gestures and gave learners immediate feedback.",
       "dateCreated": "2023-09",
       "keywords": [
         "Python",
@@ -744,7 +744,7 @@
       "@id": "https://jinholee.is-a.dev/projects/L1/",
       "name": "Cancer Neoantigen Discovery – Transcriptome-Wide Splice Analysis",
       "url": "https://jinholee.is-a.dev/projects/L1/",
-      "description": "Computational pipeline predicting splice-junction–derived neoepitope candidate peptides from RNA-Seq data.",
+      "description": "At SNU, built a prototype to predict splice-derived neoepitope candidates from RNA-Seq data.",
       "dateCreated": "2015-08",
       "keywords": [
         "Python",
@@ -763,7 +763,7 @@
       "@id": "https://jinholee.is-a.dev/projects/L2/",
       "name": "Personalized Immunotherapy – High-Throughput HLA Typing Pipeline",
       "url": "https://jinholee.is-a.dev/projects/L2/",
-      "description": "Bioinformatics workflow for identifying patient-specific cancer targets and automating HLA genotyping from Next-Generation Sequencing (NGS) data.",
+      "description": "At NCT Heidelberg, compared three HLA typing tools on whole-exome data and examined predicted peptide binding when allele calls disagreed.",
       "dateCreated": "2014-04",
       "keywords": [
         "Python",
@@ -782,7 +782,7 @@
       "@id": "https://jinholee.is-a.dev/projects/L3/",
       "name": "Experimental Biophysics Portfolio — Chromatin Nano-Architecture & DNA Repair",
       "url": "https://jinholee.is-a.dev/projects/L3/",
-      "description": "Super-resolution & chromatin: Led concurrent research from study design and experiments through data analysis and publication, including collaboration and student supervision across projects.",
+      "description": "Super-resolution & chromatin: Led concurrent projects from study design and experiments through data analysis and publication. Built MATLAB workflows to detect nanoscale clusters with DBSCAN.",
       "dateCreated": "2017-02",
       "keywords": [
         "MATLAB",
@@ -821,7 +821,7 @@
       "@id": "https://jinholee.is-a.dev/projects/L5/",
       "name": "Splice Neoepitope Pipeline – Reproducible Snakemake Workflow",
       "url": "https://jinholee.is-a.dev/projects/L5/",
-      "description": "Modernised, open-source reimplementation of the 2015 computational pipeline prototype for predicting splice neoepitope candidates from RNA-seq data as a reproducible Snakemake pipeline with optional structural modelling.",
+      "description": "Rebuilt the 2015 prototype in 2026 as a reproducible, open-source Snakemake workflow. It ranked predicted splice neoepitope candidates from RNA-seq data, ran locally and on Google Cloud, and supported optional 3D modelling.",
       "dateCreated": "2026-03",
       "keywords": [
         "Snakemake 8.x",

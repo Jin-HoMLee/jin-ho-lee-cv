@@ -333,6 +333,21 @@ def test_project_cards_are_equal_height_and_naturally_padded(built_pdf):
         assert cards[0][3] < 56 * 72 / 25.4
 
 
+def test_stock_project_descriptions_fill_both_cards_evenly(built_pdf):
+    """The bilingual stock review asks for similar text fill, not just equal backgrounds."""
+    lang, target, pdf, _, _, _ = built_pdf
+    width, height, lines = _bbox_lines(pdf, native_lines=True)
+    heading = _section_geometry(lang, width, height, lines)[SECTION_LABELS[lang]["projects"]]
+    left, right = _body_columns(width)[0]
+    middle = (left + right) / 2
+    counts = [0, 0]
+    for _, (x, y, _, bottom) in lines:
+        # Only the description uses 7.8 pt here; exclude titles, source links and footer.
+        if y > heading[3] and x < right and abs(bottom - y - 7.8) < GEOMETRY_TOLERANCE_PT:
+            counts[int(x > middle)] += 1
+    assert min(counts) > 0 and abs(counts[0] - counts[1]) <= 1, (lang, target, counts)
+
+
 def test_experience_and_projects_have_a_consistent_boundary_gap(built_pdf):
     """S owns one 28pt component gap, not a fixed glyph-to-glyph distance."""
     lang, _, pdf, reader, _, _ = built_pdf
@@ -766,13 +781,13 @@ def test_tailored_export_stays_one_page_and_keeps_extra_evidence(lang: str, tmp_
         "- ", "-"
     )
     if lang == "en":
-        assert "2015 computational pipeline prototype" in source_text
-        assert "automating HLA genotyping" in source_text
+        assert "2015 prototype" in source_text
+        assert "three HLA typing tools" in source_text
         assert "RNA-Seq data" in source_text
         assert "B.Sc. thesis project" not in source_text
     else:
-        assert "Pipeline Prototyps von 2015" in source_text
-        assert "HLA-Genotypisierung" in source_text
+        assert "Prototyp von 2015" in source_text
+        assert "drei HLA-Typisierungsprogramme" in source_text
         assert "RNA-Seq-Daten" in source_text
         assert "B.Sc.-Thesisprojekt" not in source_text
     assert "DAAD" in page1, "appended bullet must remain visible"

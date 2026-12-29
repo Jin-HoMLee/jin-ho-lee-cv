@@ -1,7 +1,7 @@
 id: L2
 category: life-science
 title: "Personalized Immunotherapy – High-Throughput HLA Typing Pipeline"
-summary: "Bioinformatics workflow for identifying patient-specific cancer targets and automating HLA genotyping from Next-Generation Sequencing (NGS) data."
+summary: "At NCT Heidelberg, compared three HLA typing tools on whole-exome data and examined predicted peptide binding when allele calls disagreed."
 short_description: "Computational HLA typing and MHC-I binding screens from sequencing data."
 role: "Bioinformatics Bachelor Thesis Student (NCT Heidelberg)"
 period:

@@ -65,7 +65,7 @@
     },
     {
       "name": "neuefische GmbH",
-      "position": "Data Science Trainee & Associate",
+      "position": "Data Science Trainee & Associate & Coach",
       "startDate": "2023-02-01",
       "endDate": "2024-04-28",
       "highlights": [
@@ -80,7 +80,7 @@
       "endDate": "2022-07-28",
       "highlights": [
         "Genomics: NCT HLA/neoantigen NGS pipelines and SNU splice-candidate RNA-Seq; colorectal SNVs reference-sequenced at NCT/DKFZ (not SNU splice-candidate validation).",
-        "Super-resolution & chromatin: Led concurrent research from study design and experiments to analysis and publication (MATLAB).",
+        "Super-resolution & chromatin: Led concurrent research from study design and experiments to analysis and publication. Detected nanoscale clusters with DBSCAN in MATLAB.",
         "Neurobiology: Studied radiation effects on 3D neural progenitor differentiation and extracellular vesicles."
       ]
     }
@@ -362,7 +362,7 @@
   "projects": [
     {
       "name": "Anti-Financial Crime – Know Your Customer (KYC) Platform",
-      "description": "Developed a Google Cloud analytics environment for financial crime detection at an international bank, migrating SAS reporting workflows to Python pipelines and preparing a data model for Looker.",
+      "description": "Expanded an international bank’s Google Cloud analytics environment for financial crime detection. Migrated SAS reporting to Python pipelines, prepared a Looker data model and supported anti-money-laundering investigations.",
       "highlights": [
         "Expanded the Python-based analytics environment in Google Cloud.",
         "Migrated legacy SAS reporting workflows to Python-based pipelines.",
@@ -405,7 +405,7 @@
     },
     {
       "name": "SignMeUp – Real-Time American Sign Language (ASL) Recognition",
-      "description": "Built a real-time ASL recognition prototype: an end-to-end machine-learning pipeline that extracts hand landmarks, classifies temporal gestures, and gives sign-language learners immediate feedback.",
+      "description": "Defined the project scope and presented to stakeholders. Designed an LSTM classifier for a real-time prototype that tracked hand movements on video, recognized American Sign Language gestures and gave learners immediate feedback.",
       "highlights": [
         "Project Leadership: Defined project scope, managed team communication, and delivered stakeholder presentations.",
         "Model Development: Designed and optimized an LSTM neural network to classify temporal sequences of ASL gestures.",
@@ -497,7 +497,7 @@
     },
     {
       "name": "Cancer Neoantigen Discovery – Transcriptome-Wide Splice Analysis",
-      "description": "Computational pipeline predicting splice-junction–derived neoepitope candidate peptides from RNA-Seq data.",
+      "description": "At SNU, built a prototype to predict splice-derived neoepitope candidates from RNA-Seq data.",
       "highlights": [
         "Developed a discovery pipeline to identify novel splice junctions in TCGA cancer cohorts (BRCA/LUAD/LAML RNA-seq).",
         "Predicted HLA-A*02:01-binding candidate 9-mers from three-frame translation of short junction contigs.",
@@ -520,7 +520,7 @@
     },
     {
       "name": "Personalized Immunotherapy – High-Throughput HLA Typing Pipeline",
-      "description": "Bioinformatics workflow for identifying patient-specific cancer targets and automating HLA genotyping from Next-Generation Sequencing (NGS) data.",
+      "description": "At NCT Heidelberg, compared three HLA typing tools on whole-exome data and examined predicted peptide binding when allele calls disagreed.",
       "highlights": [
         "Developed an in silico genotyping pipeline to extract HLA alleles directly from Whole-Exome Sequencing (WXS) data.",
         "Implemented predictive modeling using ANNs (NetMHCPan) to screen missense mutations for MHC-I binding affinity.",
@@ -543,7 +543,7 @@
     },
     {
       "name": "Experimental Biophysics Portfolio — Chromatin Nano-Architecture & DNA Repair",
-      "description": "Super-resolution & chromatin: Led concurrent research from study design and experiments through data analysis and publication, including collaboration and student supervision across projects.",
+      "description": "Super-resolution & chromatin: Led concurrent projects from study design and experiments through data analysis and publication. Built MATLAB workflows to detect nanoscale clusters with DBSCAN.",
       "highlights": [
         "Experimental Portfolio: Led study design and delivery across concurrent COMBO-FISH chromatin-mapping and single-molecule localization microscopy projects on DNA-damage repair.",
         "Quantitative Analysis: Built MATLAB workflows for imaging data, spatial point-pattern analysis, and nanoscale cluster detection (DBSCAN).",
@@ -588,7 +588,7 @@
     },
     {
       "name": "Splice Neoepitope Pipeline – Reproducible Snakemake Workflow",
-      "description": "Modernised, open-source reimplementation of the 2015 computational pipeline prototype for predicting splice neoepitope candidates from RNA-seq data as a reproducible Snakemake pipeline with optional structural modelling.",
+      "description": "Rebuilt the 2015 prototype in 2026 as a reproducible, open-source Snakemake workflow. It ranked predicted splice neoepitope candidates from RNA-seq data, ran locally and on Google Cloud, and supported optional 3D modelling.",
       "highlights": [
         "Re-engineered the original SNU pipeline as a fully reproducible Snakemake 8.x workflow with per-rule Conda environments — installable without manual dependency management; run locally and on GCP GPU VMs, and executor-portable to a SLURM cluster by design (per-rule resources + Conda) — a config swap, not a rewrite.",
         "Implemented tumor-vs-matched-normal junction filtering against GENCODE annotation, assigning computational junction classes (annotated, normal_shared, tumor_exclusive) without experimental tumor-specificity proof.",

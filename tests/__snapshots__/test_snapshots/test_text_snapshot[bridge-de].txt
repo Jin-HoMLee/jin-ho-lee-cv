@@ -37,13 +37,13 @@ Berater, Lead Business Functional Analyst - Cintellic GmbH    (2024-05 bis 2025-
   - ML in der Produktion: Entwicklung von BigQueryML-Modellen für Anti-Financial Crime und KYC.
   - Stakeholder Lead: Umsetzung regulatorischer Bankanforderungen in Data-Engineering-Lösungen.
 
-Data Science Trainee & Associate - neuefische GmbH    (2023-02 bis 2024-04)
+Data Science Trainee & Associate & Coach - neuefische GmbH    (2023-02 bis 2024-04)
   - Coaching-Umsetzung: Schulung von 100+ Fachkräften in Python, SQL und ML-Lebenszyklen im Rahmen praxisnaher Data-Science-Kohorten; Betreuung von Capstone-Projekten.
   - ML-Entwicklung: Echtzeit-ASL-Erkennungsprototyp mit LSTMs, MediaPipe und TensorFlow entwickelt.
 
 Wissenschaftliche Forschung - Forschungszentrum Jülich (FZ Jülich) / Institute of Molecular Pathology (IMP), Vienna BioCenter / Kirchhoff Institute for Physics (KIP) / German Cancer Research Center (DKFZ) / National Center for Tumor Diseases (NCT) / Seoul National University (SNU)    (2014-04 bis 2022-07)
   - Genomik: NCT-HLA-/Neoantigen-NGS-Pipelines und SNU-Splice-Kandidaten-RNA-Seq; kolorektale SNVs per Referenzsequenzierung am NCT/DKFZ (keine Validierung der SNU-Splice-Kandidaten).
-  - Super-Resolution & Chromatin: Parallele Forschung von Studiendesign und Experimenten bis zu Analyse und Publikation geleitet (MATLAB).
+  - Super-Resolution & Chromatin: Parallele Forschung von Studiendesign und Experimenten bis zu Analyse und Publikation geleitet. Nanoskalige Cluster mit DBSCAN in MATLAB identifiziert.
   - Neurobiologie: Strahlungseffekte auf 3D-Differenzierung neuronaler Vorläufer und extrazelluläre Vesikel untersucht.
 
 ================================================================================
@@ -51,27 +51,26 @@ AUSGEWÄHLTE PROJEKTE
 ================================================================================
 Anti-Financial Crime – Know-Your-Customer-Plattform (KYC)    (2024-08 bis 2025-07)
   Lead Business Functional Analyst (Cintellic GmbH)
-  Entwicklung einer Google-Cloud-Analyseumgebung zur Erkennung von
-  Finanzkriminalität bei einer internationalen Bank, Migration von SAS-
-  Reporting-Workflows in Python-Pipelines und Vorbereitung eines Datenmodells
-  für Looker.
+  Die Google-Cloud-Analyseumgebung einer internationalen Bank zur Erkennung von
+  Finanzkriminalität ausgebaut. SAS-Berichte in Python-Pipelines überführt, ein
+  Datenmodell für Looker vorbereitet und Geldwäscheanalysen unterstützt.
   Ergebnis: Ermöglichung der Überführung bestehender Reporting-Prozesse in eine
   skalierbare cloudbasierte Analyse-Umgebung.
 
 SignMeUp – Echtzeit-Erkennung der American Sign Language (ASL)    (2023-09 bis 2023-12)
   Projektmanager / Data Scientist (neuefische GmbH)
-  Entwicklung eines Echtzeit-Prototyps zur ASL-Erkennung: eine durchgängige
-  Machine-Learning-Pipeline, die Hand-Landmarks extrahiert, zeitliche Gesten
-  klassifiziert und Lernenden direktes Feedback gibt.
+  Projektumfang festgelegt und Ergebnisse präsentiert. Einen LSTM-Klassifikator
+  für den Prototyp entwickelt, der Handbewegungen im Video erfasste, ASL-Gesten
+  in Echtzeit erkannte und Lernenden sofort Rückmeldung gab.
   Ergebnis: Lieferung eines funktionsfähigen Prototyps für Echtzeit-Inferenz,
   der unmittelbares Feedback für Lernende der Gebärdensprache ermöglicht.
 
 Splice-Neoepitop-Pipeline – Reproduzierbarer Snakemake-Workflow    (2026-03 bis heute)
   Autor und Maintainer (Open Source)
-  Modernisierte Open-Source-Neuimplementierung des computergestützten Pipeline
-  Prototyps von 2015 zur Vorhersage von Splice-Neoepitop-Kandidaten aus RNA-Seq-
-  Daten als reproduzierbare Snakemake-Pipeline mit optionaler
-  Strukturmodellierung.
+  Den Prototyp von 2015 im Jahr 2026 als reproduzierbaren Open-Source-Workflow
+  mit Snakemake neu entwickelt. Der Workflow priorisierte Splice-Neoepitop-
+  Kandidaten aus RNA-Seq-Daten, lief lokal und auf Google Cloud und bot
+  optionale 3D-Modellierung.
   Ergebnis: Open-Source-Snakemake-8-Workflow (MIT): RNA-Seq → Junction-Klassen
   gegen matched normal + GENCODE → OptiType-HLA → MHCflurry-MHC-I-
   Kandidatenranking; optionale TCR-pMHC-Modellierung. Lokal und auf GCP
