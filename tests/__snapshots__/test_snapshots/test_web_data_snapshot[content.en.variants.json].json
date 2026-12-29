@@ -243,7 +243,7 @@
           "name": "neuefische GmbH",
           "url": null
         },
-        "role": "Data Science Trainee & Associate",
+        "role": "Data Science Trainee & Associate & Coach",
         "period": {
           "start": "2023-02",
           "end": "2024-04"
@@ -286,8 +286,8 @@
             ]
           },
           {
-            "en": "Super-resolution & chromatin: Led concurrent research from study design and experiments to analysis and publication (MATLAB).",
-            "de": "Super-Resolution & Chromatin: Parallele Forschung von Studiendesign und Experimenten bis zu Analyse und Publikation geleitet (MATLAB).",
+            "en": "Super-resolution & chromatin: Led concurrent research from study design and experiments to analysis and publication. Detected nanoscale clusters with DBSCAN in MATLAB.",
+            "de": "Super-Resolution & Chromatin: Parallele Forschung von Studiendesign und Experimenten bis zu Analyse und Publikation geleitet. Nanoskalige Cluster mit DBSCAN in MATLAB identifiziert.",
             "refs": [
               "L3"
             ]
@@ -511,7 +511,7 @@
           "name": "neuefische GmbH",
           "url": null
         },
-        "role": "Data Science Trainee & Associate",
+        "role": "Data Science Trainee & Associate & Coach",
         "period": {
           "start": "2023-02",
           "end": "2024-04"
@@ -554,8 +554,8 @@
             ]
           },
           {
-            "en": "Super-resolution & chromatin: Led concurrent research from study design and experiments to analysis and publication (MATLAB).",
-            "de": "Super-Resolution & Chromatin: Parallele Forschung von Studiendesign und Experimenten bis zu Analyse und Publikation geleitet (MATLAB).",
+            "en": "Super-resolution & chromatin: Led concurrent research from study design and experiments to analysis and publication. Detected nanoscale clusters with DBSCAN in MATLAB.",
+            "de": "Super-Resolution & Chromatin: Parallele Forschung von Studiendesign und Experimenten bis zu Analyse und Publikation geleitet. Nanoskalige Cluster mit DBSCAN in MATLAB identifiziert.",
             "refs": [
               "L3"
             ]

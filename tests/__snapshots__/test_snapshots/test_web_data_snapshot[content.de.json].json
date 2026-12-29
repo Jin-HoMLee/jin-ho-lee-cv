@@ -311,7 +311,7 @@
         "name": "neuefische GmbH",
         "url": null
       },
-      "role": "Data Science Trainee & Associate",
+      "role": "Data Science Trainee & Associate & Coach",
       "period": {
         "start": "2023-02",
         "end": "2024-04"
@@ -354,8 +354,8 @@
           ]
         },
         {
-          "en": "Super-resolution & chromatin: Led concurrent research from study design and experiments to analysis and publication (MATLAB).",
-          "de": "Super-Resolution & Chromatin: Parallele Forschung von Studiendesign und Experimenten bis zu Analyse und Publikation geleitet (MATLAB).",
+          "en": "Super-resolution & chromatin: Led concurrent research from study design and experiments to analysis and publication. Detected nanoscale clusters with DBSCAN in MATLAB.",
+          "de": "Super-Resolution & Chromatin: Parallele Forschung von Studiendesign und Experimenten bis zu Analyse und Publikation geleitet. Nanoskalige Cluster mit DBSCAN in MATLAB identifiziert.",
           "refs": [
             "L3"
           ]
@@ -375,7 +375,7 @@
       "id": "C1",
       "category": "consulting",
       "title": "Anti-Financial Crime – Know-Your-Customer-Plattform (KYC)",
-      "summary": "Entwicklung einer Google-Cloud-Analyseumgebung zur Erkennung von Finanzkriminalität bei einer internationalen Bank, Migration von SAS-Reporting-Workflows in Python-Pipelines und Vorbereitung eines Datenmodells für Looker.",
+      "summary": "Die Google-Cloud-Analyseumgebung einer internationalen Bank zur Erkennung von Finanzkriminalität ausgebaut. SAS-Berichte in Python-Pipelines überführt, ein Datenmodell für Looker vorbereitet und Geldwäscheanalysen unterstützt.",
       "short_description": "Cloud-Migration und Analytik zur Erkennung von Finanzkriminalität.",
       "role": "Lead Business Functional Analyst (Cintellic GmbH)",
       "period": {
@@ -426,7 +426,7 @@
       "id": "D1",
       "category": "data-science",
       "title": "SignMeUp – Echtzeit-Erkennung der American Sign Language (ASL)",
-      "summary": "Entwicklung eines Echtzeit-Prototyps zur ASL-Erkennung: eine durchgängige Machine-Learning-Pipeline, die Hand-Landmarks extrahiert, zeitliche Gesten klassifiziert und Lernenden direktes Feedback gibt.",
+      "summary": "Projektumfang festgelegt und Ergebnisse präsentiert. Einen LSTM-Klassifikator für den Prototyp entwickelt, der Handbewegungen im Video erfasste, ASL-Gesten in Echtzeit erkannte und Lernenden sofort Rückmeldung gab.",
       "short_description": "Echtzeit-Prototyp zur Erkennung der American Sign Language.",
       "role": "Projektmanager / Data Scientist (neuefische GmbH)",
       "period": {
@@ -538,7 +538,7 @@
       "id": "L1",
       "category": "life-science",
       "title": "Krebs-Neoantigen-Entdeckung – Transkriptomweite Splice-Analyse",
-      "summary": "Computergestützte Pipeline zur Vorhersage splice-junction-abgeleiteter Neoepitop-Kandidatenpeptide aus RNA-Seq-Daten.",
+      "summary": "An der SNU einen Prototyp zur Vorhersage von Splice-Neoepitop-Kandidaten aus RNA-Seq-Daten entwickelt.",
       "short_description": "RNA-Seq-basierte Splice-Neoepitop-Vorhersage als computergestützter Machbarkeitsnachweis.",
       "role": "Bioinformatik-Forschungspraktikant (Seoul National University)",
       "period": {
@@ -565,7 +565,7 @@
       "id": "L2",
       "category": "life-science",
       "title": "Personalisierte Immuntherapie – Hochdurchsatz-HLA-Typisierungs-Pipeline",
-      "summary": "Bioinformatischer Workflow zur Identifizierung patientenspezifischer Krebs-Targets und Automatisierung der HLA-Genotypisierung aus Next-Generation-Sequencing-Daten (NGS).",
+      "summary": "Am NCT Heidelberg drei HLA-Typisierungsprogramme mit Exomdaten verglichen und bei abweichenden Allelzuordnungen die vorhergesagte Peptidbindung geprüft.",
       "short_description": "Computergestützte HLA-Typisierung und MHC-I-Bindungsscreens aus Sequenzierungsdaten.",
       "role": "Bioinformatik-Bachelorand (NCT Heidelberg)",
       "period": {
@@ -592,7 +592,7 @@
       "id": "L3",
       "category": "life-science",
       "title": "Forschungsportfolio zur experimentellen Biophysik — Chromatin-Nano-Architektur & DNA-Reparatur",
-      "summary": "Super-Resolution & Chromatin: Parallele Forschung von Studiendesign und Experimenten bis zu Datenanalyse und Publikation geleitet, einschließlich Kooperation und Studierendenbetreuung über Projekte hinweg.",
+      "summary": "Super-Resolution & Chromatin: Parallele Projekte von Studiendesign und Experimenten bis zu Datenanalyse und Publikation geleitet. MATLAB-Workflows zur Erkennung nanoskaliger Cluster mit DBSCAN entwickelt.",
       "short_description": "Super-Resolution-Mikroskopie und räumliche Chromatinanalyse.",
       "role": "Wissenschaftlicher Mitarbeiter / Masterand",
       "period": {
@@ -646,7 +646,7 @@
       "category": "life-science",
       "open_source": true,
       "title": "Splice-Neoepitop-Pipeline – Reproduzierbarer Snakemake-Workflow",
-      "summary": "Modernisierte Open-Source-Neuimplementierung des computergestützten Pipeline Prototyps von 2015 zur Vorhersage von Splice-Neoepitop-Kandidaten aus RNA-Seq-Daten als reproduzierbare Snakemake-Pipeline mit optionaler Strukturmodellierung.",
+      "summary": "Den Prototyp von 2015 im Jahr 2026 als reproduzierbaren Open-Source-Workflow mit Snakemake neu entwickelt. Der Workflow priorisierte Splice-Neoepitop-Kandidaten aus RNA-Seq-Daten, lief lokal und auf Google Cloud und bot optionale 3D-Modellierung.",
       "short_description": "Open-Source-RNA-Seq-Pipeline zur Vorhersage von Splice-Neoepitop-Kandidaten mit reproduzierbaren Snakemake-Workflows und optionaler Strukturmodellierung.",
       "role": "Autor und Maintainer (Open Source)",
       "period": {
@@ -680,7 +680,7 @@
       "id": "C1",
       "category": "consulting",
       "title": "Anti-Financial Crime – Know-Your-Customer-Plattform (KYC)",
-      "summary": "Entwicklung einer Google-Cloud-Analyseumgebung zur Erkennung von Finanzkriminalität bei einer internationalen Bank, Migration von SAS-Reporting-Workflows in Python-Pipelines und Vorbereitung eines Datenmodells für Looker.",
+      "summary": "Die Google-Cloud-Analyseumgebung einer internationalen Bank zur Erkennung von Finanzkriminalität ausgebaut. SAS-Berichte in Python-Pipelines überführt, ein Datenmodell für Looker vorbereitet und Geldwäscheanalysen unterstützt.",
       "short_description": "Cloud-Migration und Analytik zur Erkennung von Finanzkriminalität.",
       "role": "Lead Business Functional Analyst (Cintellic GmbH)",
       "period": {
@@ -707,7 +707,7 @@
       "id": "D1",
       "category": "data-science",
       "title": "SignMeUp – Echtzeit-Erkennung der American Sign Language (ASL)",
-      "summary": "Entwicklung eines Echtzeit-Prototyps zur ASL-Erkennung: eine durchgängige Machine-Learning-Pipeline, die Hand-Landmarks extrahiert, zeitliche Gesten klassifiziert und Lernenden direktes Feedback gibt.",
+      "summary": "Projektumfang festgelegt und Ergebnisse präsentiert. Einen LSTM-Klassifikator für den Prototyp entwickelt, der Handbewegungen im Video erfasste, ASL-Gesten in Echtzeit erkannte und Lernenden sofort Rückmeldung gab.",
       "short_description": "Echtzeit-Prototyp zur Erkennung der American Sign Language.",
       "role": "Projektmanager / Data Scientist (neuefische GmbH)",
       "period": {
@@ -736,7 +736,7 @@
       "category": "life-science",
       "open_source": true,
       "title": "Splice-Neoepitop-Pipeline – Reproduzierbarer Snakemake-Workflow",
-      "summary": "Modernisierte Open-Source-Neuimplementierung des computergestützten Pipeline Prototyps von 2015 zur Vorhersage von Splice-Neoepitop-Kandidaten aus RNA-Seq-Daten als reproduzierbare Snakemake-Pipeline mit optionaler Strukturmodellierung.",
+      "summary": "Den Prototyp von 2015 im Jahr 2026 als reproduzierbaren Open-Source-Workflow mit Snakemake neu entwickelt. Der Workflow priorisierte Splice-Neoepitop-Kandidaten aus RNA-Seq-Daten, lief lokal und auf Google Cloud und bot optionale 3D-Modellierung.",
       "short_description": "Open-Source-RNA-Seq-Pipeline zur Vorhersage von Splice-Neoepitop-Kandidaten mit reproduzierbaren Snakemake-Workflows und optionaler Strukturmodellierung.",
       "role": "Autor und Maintainer (Open Source)",
       "period": {

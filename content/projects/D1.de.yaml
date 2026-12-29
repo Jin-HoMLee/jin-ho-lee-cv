@@ -1,7 +1,7 @@
 id: D1
 category: data-science
 title: "SignMeUp – Echtzeit-Erkennung der American Sign Language (ASL)"
-summary: "Entwicklung eines Echtzeit-Prototyps zur ASL-Erkennung: eine durchgängige Machine-Learning-Pipeline, die Hand-Landmarks extrahiert, zeitliche Gesten klassifiziert und Lernenden direktes Feedback gibt."
+summary: "Projektumfang festgelegt und Ergebnisse präsentiert. Einen LSTM-Klassifikator für den Prototyp entwickelt, der Handbewegungen im Video erfasste, ASL-Gesten in Echtzeit erkannte und Lernenden sofort Rückmeldung gab."
 short_description: "Echtzeit-Prototyp zur Erkennung der American Sign Language."
 role: "Projektmanager / Data Scientist (neuefische GmbH)"
 period:

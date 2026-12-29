@@ -34,13 +34,13 @@ Consultant, Lead Business Functional Analyst - Cintellic GmbH    (2024-05 to 202
   - ML in production: Developed BigQueryML models for anti-financial crime and KYC.
   - Stakeholder Lead: Translated high-stakes banking requirements into data-engineering delivery.
 
-Data Science Trainee & Associate - neuefische GmbH    (2023-02 to 2024-04)
+Data Science Trainee & Associate & Coach - neuefische GmbH    (2023-02 to 2024-04)
   - Coaching delivery: Taught Python, SQL, and ML lifecycles to 100+ specialists across applied data-science cohorts; supervised capstone projects.
   - ML Development: Built a real-time ASL recognition prototype with LSTMs, MediaPipe, and TensorFlow.
 
 Science & Research - Forschungszentrum Jülich (FZ Jülich) / Institute of Molecular Pathology (IMP), Vienna BioCenter / Kirchhoff Institute for Physics (KIP) / German Cancer Research Center (DKFZ) / National Center for Tumor Diseases (NCT) / Seoul National University (SNU)    (2014-04 to 2022-07)
   - Genomics: NCT HLA/neoantigen NGS pipelines and SNU splice-candidate RNA-Seq; colorectal SNVs reference-sequenced at NCT/DKFZ (not SNU splice-candidate validation).
-  - Super-resolution & chromatin: Led concurrent research from study design and experiments to analysis and publication (MATLAB).
+  - Super-resolution & chromatin: Led concurrent research from study design and experiments to analysis and publication. Detected nanoscale clusters with DBSCAN in MATLAB.
   - Neurobiology: Studied radiation effects on 3D neural progenitor differentiation and extracellular vesicles.
 
 ================================================================================
@@ -48,25 +48,27 @@ SELECTED PROJECTS
 ================================================================================
 Anti-Financial Crime – Know Your Customer (KYC) Platform    (2024-08 to 2025-07)
   Lead Business Functional Analyst (Cintellic GmbH)
-  Developed a Google Cloud analytics environment for financial crime detection
-  at an international bank, migrating SAS reporting workflows to Python
-  pipelines and preparing a data model for Looker.
+  Expanded an international bank’s Google Cloud analytics environment for
+  financial crime detection. Migrated SAS reporting to Python pipelines,
+  prepared a Looker data model and supported anti-money-laundering
+  investigations.
   Outcome: Enabled transition of legacy reporting processes into a scalable
   cloud-based analytics environment.
 
 SignMeUp – Real-Time American Sign Language (ASL) Recognition    (2023-09 to 2023-12)
   Project Manager / Data Scientist (neuefische GmbH)
-  Built a real-time ASL recognition prototype: an end-to-end machine-learning
-  pipeline that extracts hand landmarks, classifies temporal gestures, and gives
-  sign-language learners immediate feedback.
+  Defined the project scope and presented to stakeholders. Designed an LSTM
+  classifier for a real-time prototype that tracked hand movements on video,
+  recognized American Sign Language gestures and gave learners immediate
+  feedback.
   Outcome: Delivered a functional prototype for real-time inference, enabling
   instant feedback for sign language learners.
 
 Splice Neoepitope Pipeline – Reproducible Snakemake Workflow    (2026-03 to present)
   Author and Maintainer (Open Source)
-  Modernised, open-source reimplementation of the 2015 computational pipeline
-  prototype for predicting splice neoepitope candidates from RNA-seq data as a
-  reproducible Snakemake pipeline with optional structural modelling.
+  Rebuilt the 2015 prototype in 2026 as a reproducible, open-source Snakemake
+  workflow. It ranked predicted splice neoepitope candidates from RNA-seq data,
+  ran locally and on Google Cloud, and supported optional 3D modelling.
   Outcome: Open-source Snakemake 8 workflow (MIT): RNA-Seq → junction classes vs
   matched normal + GENCODE → OptiType HLA → MHCflurry MHC-I candidate ranking;
   optional TCR-pMHC modelling. Ran locally and on GCP; SLURM-portable by design

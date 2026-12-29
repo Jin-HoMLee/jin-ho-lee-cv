@@ -311,7 +311,7 @@
         "name": "neuefische GmbH",
         "url": null
       },
-      "role": "Data Science Trainee & Associate",
+      "role": "Data Science Trainee & Associate & Coach",
       "period": {
         "start": "2023-02",
         "end": "2024-04"
@@ -354,8 +354,8 @@
           ]
         },
         {
-          "en": "Super-resolution & chromatin: Led concurrent research from study design and experiments to analysis and publication (MATLAB).",
-          "de": "Super-Resolution & Chromatin: Parallele Forschung von Studiendesign und Experimenten bis zu Analyse und Publikation geleitet (MATLAB).",
+          "en": "Super-resolution & chromatin: Led concurrent research from study design and experiments to analysis and publication. Detected nanoscale clusters with DBSCAN in MATLAB.",
+          "de": "Super-Resolution & Chromatin: Parallele Forschung von Studiendesign und Experimenten bis zu Analyse und Publikation geleitet. Nanoskalige Cluster mit DBSCAN in MATLAB identifiziert.",
           "refs": [
             "L3"
           ]
@@ -375,7 +375,7 @@
       "id": "C1",
       "category": "consulting",
       "title": "Anti-Financial Crime – Know Your Customer (KYC) Platform",
-      "summary": "Developed a Google Cloud analytics environment for financial crime detection at an international bank, migrating SAS reporting workflows to Python pipelines and preparing a data model for Looker.",
+      "summary": "Expanded an international bank’s Google Cloud analytics environment for financial crime detection. Migrated SAS reporting to Python pipelines, prepared a Looker data model and supported anti-money-laundering investigations.",
       "short_description": "Cloud migration and analytics for financial crime detection.",
       "role": "Lead Business Functional Analyst (Cintellic GmbH)",
       "period": {
@@ -426,7 +426,7 @@
       "id": "D1",
       "category": "data-science",
       "title": "SignMeUp – Real-Time American Sign Language (ASL) Recognition",
-      "summary": "Built a real-time ASL recognition prototype: an end-to-end machine-learning pipeline that extracts hand landmarks, classifies temporal gestures, and gives sign-language learners immediate feedback.",
+      "summary": "Defined the project scope and presented to stakeholders. Designed an LSTM classifier for a real-time prototype that tracked hand movements on video, recognized American Sign Language gestures and gave learners immediate feedback.",
       "short_description": "Real-time American Sign Language recognition prototype.",
       "role": "Project Manager / Data Scientist (neuefische GmbH)",
       "period": {
@@ -538,7 +538,7 @@
       "id": "L1",
       "category": "life-science",
       "title": "Cancer Neoantigen Discovery – Transcriptome-Wide Splice Analysis",
-      "summary": "Computational pipeline predicting splice-junction–derived neoepitope candidate peptides from RNA-Seq data.",
+      "summary": "At SNU, built a prototype to predict splice-derived neoepitope candidates from RNA-Seq data.",
       "short_description": "RNA-seq splice-neoepitope prediction as a computational proof of concept.",
       "role": "Bioinformatics Research Intern (Seoul National University)",
       "period": {
@@ -565,7 +565,7 @@
       "id": "L2",
       "category": "life-science",
       "title": "Personalized Immunotherapy – High-Throughput HLA Typing Pipeline",
-      "summary": "Bioinformatics workflow for identifying patient-specific cancer targets and automating HLA genotyping from Next-Generation Sequencing (NGS) data.",
+      "summary": "At NCT Heidelberg, compared three HLA typing tools on whole-exome data and examined predicted peptide binding when allele calls disagreed.",
       "short_description": "Computational HLA typing and MHC-I binding screens from sequencing data.",
       "role": "Bioinformatics Bachelor Thesis Student (NCT Heidelberg)",
       "period": {
@@ -592,7 +592,7 @@
       "id": "L3",
       "category": "life-science",
       "title": "Experimental Biophysics Portfolio — Chromatin Nano-Architecture & DNA Repair",
-      "summary": "Super-resolution & chromatin: Led concurrent research from study design and experiments through data analysis and publication, including collaboration and student supervision across projects.",
+      "summary": "Super-resolution & chromatin: Led concurrent projects from study design and experiments through data analysis and publication. Built MATLAB workflows to detect nanoscale clusters with DBSCAN.",
       "short_description": "Super-resolution microscopy and spatial chromatin analysis.",
       "role": "Graduate Researcher / Master's Candidate",
       "period": {
@@ -646,7 +646,7 @@
       "category": "life-science",
       "open_source": true,
       "title": "Splice Neoepitope Pipeline – Reproducible Snakemake Workflow",
-      "summary": "Modernised, open-source reimplementation of the 2015 computational pipeline prototype for predicting splice neoepitope candidates from RNA-seq data as a reproducible Snakemake pipeline with optional structural modelling.",
+      "summary": "Rebuilt the 2015 prototype in 2026 as a reproducible, open-source Snakemake workflow. It ranked predicted splice neoepitope candidates from RNA-seq data, ran locally and on Google Cloud, and supported optional 3D modelling.",
       "short_description": "Open-source RNA-seq pipeline for predicting splice neoepitope candidates, with reproducible Snakemake workflows and optional structural modelling.",
       "role": "Author and Maintainer (Open Source)",
       "period": {
@@ -680,7 +680,7 @@
       "id": "C1",
       "category": "consulting",
       "title": "Anti-Financial Crime – Know Your Customer (KYC) Platform",
-      "summary": "Developed a Google Cloud analytics environment for financial crime detection at an international bank, migrating SAS reporting workflows to Python pipelines and preparing a data model for Looker.",
+      "summary": "Expanded an international bank’s Google Cloud analytics environment for financial crime detection. Migrated SAS reporting to Python pipelines, prepared a Looker data model and supported anti-money-laundering investigations.",
       "short_description": "Cloud migration and analytics for financial crime detection.",
       "role": "Lead Business Functional Analyst (Cintellic GmbH)",
       "period": {
@@ -707,7 +707,7 @@
       "id": "D1",
       "category": "data-science",
       "title": "SignMeUp – Real-Time American Sign Language (ASL) Recognition",
-      "summary": "Built a real-time ASL recognition prototype: an end-to-end machine-learning pipeline that extracts hand landmarks, classifies temporal gestures, and gives sign-language learners immediate feedback.",
+      "summary": "Defined the project scope and presented to stakeholders. Designed an LSTM classifier for a real-time prototype that tracked hand movements on video, recognized American Sign Language gestures and gave learners immediate feedback.",
       "short_description": "Real-time American Sign Language recognition prototype.",
       "role": "Project Manager / Data Scientist (neuefische GmbH)",
       "period": {
@@ -736,7 +736,7 @@
       "category": "life-science",
       "open_source": true,
       "title": "Splice Neoepitope Pipeline – Reproducible Snakemake Workflow",
-      "summary": "Modernised, open-source reimplementation of the 2015 computational pipeline prototype for predicting splice neoepitope candidates from RNA-seq data as a reproducible Snakemake pipeline with optional structural modelling.",
+      "summary": "Rebuilt the 2015 prototype in 2026 as a reproducible, open-source Snakemake workflow. It ranked predicted splice neoepitope candidates from RNA-seq data, ran locally and on Google Cloud, and supported optional 3D modelling.",
       "short_description": "Open-source RNA-seq pipeline for predicting splice neoepitope candidates, with reproducible Snakemake workflows and optional structural modelling.",
       "role": "Author and Maintainer (Open Source)",
       "period": {
