@@ -65,6 +65,24 @@ invocation: running `cv-blueprint/scripts/export_application.py` directly would
 leave `cv-blueprint/scripts/` (not the blueprint root) on `sys.path`, so the
 `pdf`/`scripts` packages would not import.
 
+## Check PDF wording before compilation
+
+In `tailoring.yaml`, put `pdf: required`, `pdf: web-only` or `pdf: excluded`
+beside `en` and `de` on each tagline, project outcome or appended bullet.
+Only the chosen variant's tagline applies. Required text must change the
+corresponding native display text. A project outcome is not a displayed
+summary. Missing intent warns without blocking legacy builds.
+
+For a separate working copy of the current stock content, repeat
+`--expect-pdf-edit FIELD` on `python -m pdf.build --tailored --content-dir ...`
+with the same `--target` and `--lang`. Fields refer to that resolved variant:
+`profile.tagline`, `personal.headline`, `experience.research.L1+L2` (entry ID
+and reference set) or `projects.L2.summary`. Pass field names, never wording.
+Omit deliberately excluded fields. A lead paragraph, unused short description,
+ambiguous bullet or other untraceable required field stops the build. Without
+any required fields, `--tailored` alone warns; a directory implies no intent.
+Check the finished PDF separately for physical clipping and reading order.
+
 ## CI propagation (future general-CV changes)
 
 On a schedule (or on a push to the CV repo's default branch), a CI step in the

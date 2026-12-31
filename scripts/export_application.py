@@ -24,6 +24,7 @@ captain-approved, position-specific wording that the export applies to a
         tagline:
           en: "..."
           de: "..."
+          pdf: required
     projects:
       <project-id>:        # e.g. L2 → content/projects/L2.{en,de}.yaml
         outcome:
@@ -35,6 +36,10 @@ captain-approved, position-specific wording that the export applies to a
           - en: "..."
             de: "..."
             refs: [L4]     # optional, default []
+
+Each wording map or appended bullet can carry `pdf: required`, `pdf: web-only`
+or `pdf: excluded`. Only required text for the selected language and target
+is checked; missing intent warns. Project outcomes are not summary text.
 
 The override is applied verbatim (it is the captain-approved wording; the
 script never invents it), and the exact applied record is written back into
@@ -52,6 +57,7 @@ import subprocess
 import sys
 import tempfile
 from datetime import datetime, timezone
+from functools import partial
 from pathlib import Path
 
 from ruamel.yaml import YAML
@@ -207,11 +213,11 @@ def _require_en_de(value, context: str) -> None:
 
 
 def _validate_langmap(value, context: str) -> None:
-    """A strict {en, de} map — no other keys allowed."""
+    """Keep PDF intent outside the bilingual content copy."""
     _require_en_de(value, context)
-    extra = set(value) - set(_LANGS)
+    extra = set(value) - set(_LANGS) - {"pdf"}
     if extra:
-        raise ValueError(f"{context}: unexpected key(s) {sorted(extra)}; only en/de allowed")
+        raise ValueError(f"{context}: unexpected key(s) {sorted(extra)}; only en/de/pdf allowed")
 
 
 def _validate_bullet(value, context: str) -> None:
@@ -219,9 +225,11 @@ def _validate_bullet(value, context: str) -> None:
     if not isinstance(value, dict):
         raise ValueError(f"{context}: expected a bullet mapping")
     _require_en_de(value, context)
-    extra = set(value) - {"en", "de", "refs"}
+    extra = set(value) - {"en", "de", "refs", "pdf"}
     if extra:
-        raise ValueError(f"{context}: unexpected key(s) {sorted(extra)}; only en/de/refs allowed")
+        raise ValueError(
+            f"{context}: unexpected key(s) {sorted(extra)}; only en/de/refs/pdf allowed"
+        )
     refs = value.get("refs", [])
     if refs is not None and (
         not isinstance(refs, list) or not all(isinstance(r, str) for r in refs)
@@ -394,8 +402,44 @@ def apply_overrides(src_content: Path, overrides: dict) -> tuple[Path, list[dict
 # --- build + stage + manifest ---------------------------------------------------
 
 
+def _pdf_intent(overrides: dict, lang: str, target: str) -> list[pdf_build.PdfEdit] | None:
+    required = []
+    legacy = False
+    explicit = False
+
+    def record(wording, field, *, appended=False):
+        nonlocal legacy, explicit
+        if "pdf" not in wording:
+            legacy = True
+            return
+        explicit = True
+        if wording["pdf"] == "required":
+            required.append(pdf_build.PdfEdit(field, wording[lang], appended))
+        elif wording["pdf"] not in ("excluded", "web-only"):
+            raise ValueError("invalid PDF edit intent")
+
+    profile = (overrides.get("profile") or {}).get(target, {})
+    if "tagline" in profile:
+        record(profile["tagline"], "profile.tagline")
+    for pid, spec in (overrides.get("projects") or {}).items():
+        if "outcome" in spec:
+            record(spec["outcome"], f"projects.{pid}.outcome")
+    for entry, spec in (overrides.get("experience") or {}).items():
+        for bullet in spec.get("append") or []:
+            refs = "+".join(bullet.get("refs") or [])
+            record(bullet, f"experience.{entry}.{refs}", appended=True)
+    if legacy and explicit:
+        print("warning: some PDF edit visibility unverified.", file=sys.stderr)
+    return required if explicit else None
+
+
 def _build_to_dist(
-    lang: str, target: str, content_dir: Path | None = None, *, tailored: bool = False
+    lang: str,
+    target: str,
+    content_dir: Path | None = None,
+    *,
+    tailored: bool = False,
+    expected_edits: list[pdf_build.PdfEdit] | None = None,
 ) -> Path:
     """Build the targeted public PDF via the existing `just build-target` machinery.
 
@@ -412,7 +456,11 @@ def _build_to_dist(
         argv += ["--content-dir", str(content_dir)]
     if tailored:
         argv += ["--tailored"]
-    rc = pdf_build.main(argv)
+    rc = (
+        pdf_build.main(argv)
+        if expected_edits is None
+        else pdf_build.main(argv, expected_edits=expected_edits)
+    )
     if rc != 0:
         raise RuntimeError(f"pdf.build exited {rc}")
     return REPO_ROOT / "dist" / pdf_build._pdf_filename(lang, target)
@@ -503,6 +551,7 @@ def export_application_cv(slug: str, *, apps_dir: Path | None = None, build_pdf=
     # Per-position tailoring: apply captain-approved wording to a temp content
     # copy only. `content/` and the general variants are never touched.
     overrides = load_tailoring_overrides(package_dir)
+    expected_edits = _pdf_intent(overrides, lang, variant)
     content_dir: Path | None = None
     applied: list[dict] = []
     if overrides:
@@ -514,6 +563,8 @@ def export_application_cv(slug: str, *, apps_dir: Path | None = None, build_pdf=
         )
 
     build = build_pdf or _build_to_dist
+    if expected_edits is not None:
+        build = partial(build, expected_edits=expected_edits)
     try:
         # A package whose tailoring overrides were actually applied is a
         # tailored export: pass the flag so the comp-bio layout tightens around
@@ -562,8 +613,8 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         manifest = export_application_cv(args.slug)
-    except (FileNotFoundError, ValueError, RuntimeError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
+    except Exception:
+        print("error: application export failed", file=sys.stderr)
         return 1
 
     cv = manifest["cv"]

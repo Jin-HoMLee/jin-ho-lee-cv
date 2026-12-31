@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from pdf.projection import build_one_page_layout, project_pdf_content
+from pdf.visibility import PdfEdit, VisibilityError, verify_edits
 from scripts.content_loader import TARGETS, load_content
 from scripts.langstring import resolve_langstrings
 from scripts.publications import format_publication_summary, publication_mode
@@ -252,7 +253,11 @@ def _load_exclusive_case_input(
 
 
 def _prepare_data_from_args(
-    args: argparse.Namespace, *, content_dir: Path | None = None, private_path: Path | None = None
+    args: argparse.Namespace,
+    *,
+    content_dir: Path | None = None,
+    private_path: Path | None = None,
+    expected_edits: list[PdfEdit] | None = None,
 ) -> dict[str, Any]:
     has_case = args.exclusive_case_input is not None
     if has_case != (args.expected_case_id is not None):
@@ -274,13 +279,36 @@ def _prepare_data_from_args(
     )
     if private_path is None and args.private:
         private_path = _private_yaml_path()
-    return prepare_data(
-        content_dir, private_path=private_path, lang=args.lang, target=args.target, **case_input
-    )
+    options = dict(private_path=private_path, lang=args.lang, target=args.target, **case_input)
+    if not args.expect_pdf_edit and not expected_edits:
+        if args.tailored and expected_edits is None:
+            print("warning: PDF edit visibility unverified.", file=sys.stderr)
+        return prepare_data(content_dir, **options)
+
+    if args.lang not in ("en", "de"):
+        raise VisibilityError("unsupported language")
+    try:
+        stock = prepare_data(REPO_ROOT / "content", **options)
+    except Exception:
+        raise VisibilityError("baseline-unavailable") from None
+    try:
+        data = prepare_data(content_dir, **options)
+        edits = [PdfEdit(field) for field in args.expect_pdf_edit] + (expected_edits or [])
+        verify_edits(edits, stock, data, lang=args.lang, target=args.target, case_input=case_input)
+    except VisibilityError:
+        raise
+    except Exception:
+        raise VisibilityError("unmappable") from None
+    return data
 
 
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    p = argparse.ArgumentParser(
+    class BuildParser(argparse.ArgumentParser):
+        def error(self, message):
+            # argparse normally repeats untrusted field selectors and their values.
+            super().error("invalid build options")
+
+    p = BuildParser(
         prog="pdf.build",
         description="Render the CV PDF via Typst.",
     )
@@ -298,6 +326,13 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
             "Override the content tree to load (e.g. a per-position tailoring "
             "temp copy). Defaults to the repository content/."
         ),
+    )
+    p.add_argument(
+        "--expect-pdf-edit",
+        action="append",
+        default=[],
+        metavar="FIELD",
+        help="Require this source field in the PDF (repeatable; no wording).",
     )
     p.add_argument(
         "--tailored",
@@ -332,28 +367,32 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     return p.parse_args(argv)
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None, *, expected_edits: list[PdfEdit] | None = None) -> int:
     args = _parse_args(argv)
-
-    _check_typst_version(retain_child_streams=args.exclusive_case_input is not None)
 
     content_dir = Path(args.content_dir) if args.content_dir else REPO_ROOT / "content"
     private_path = _private_yaml_path() if args.private else None
 
     if args.private and not private_path.exists():
         print(
-            f"--private was given but {private_path} does not exist. "
+            "--private was given but the overlay does not exist. "
             "Refusing to silently produce a public build.",
             file=sys.stderr,
         )
         return 2
 
     try:
-        data = _prepare_data_from_args(args, content_dir=content_dir, private_path=private_path)
+        data = _prepare_data_from_args(
+            args, content_dir=content_dir, private_path=private_path, expected_edits=expected_edits
+        )
+    except VisibilityError as exc:
+        print(f"PDF edit: {exc}", file=sys.stderr)
+        return 2
     except CaseInputError as exc:
         print(f"invalid case input: {exc}", file=sys.stderr)
         return 2
 
+    _check_typst_version(retain_child_streams=args.exclusive_case_input is not None)
     cache_dir = REPO_ROOT / "pdf" / ".cache"
     try:
         cache_dir.mkdir(parents=True, exist_ok=True)
