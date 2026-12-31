@@ -798,3 +798,39 @@ def test_stock_cvs_omit_publication_status_labels(built_pdf):
     for text in (poppler, pypdf_text):
         assert "unpublished" not in text.lower()
         assert "unveröffentlicht" not in text.lower()
+
+
+@pytest.mark.parametrize("lang", ["en", "de"])
+def test_required_edits_reach_both_extractors(lang, tmp_path):
+    """Tailoring intent: check the final text, not just the pre-compile projection."""
+    package = tmp_path / "atlas"
+    package.mkdir()
+    (package / "application.yaml").write_text(f"language: {lang}\n", encoding="utf-8")
+    (package / "cv-tailoring.md").write_text("variant: comp-bio\n", encoding="utf-8")
+    (package / "tailoring.yaml").write_text(
+        """profile:
+  comp-bio:
+    tagline: {en: Atlas mapping, de: Atlasprüfung, pdf: required}
+experience:
+  research:
+    append:
+      - {en: Survey review, de: Kartenabgleich, refs: [L4], pdf: required}
+      - {en: HiddenDelta, de: HiddenDelta, refs: [L1], pdf: excluded}
+      - {en: WebDelta, de: WebDelta, refs: [L2], pdf: web-only}
+""",
+        encoding="utf-8",
+    )
+    manifest = export_application_cv("atlas", apps_dir=tmp_path)
+    assert len(manifest["cv"]["tailoring"]["applied"]) == 2
+    pdf = package / manifest["cv"]["pdf_path"]
+    poppler = subprocess.run(
+        ["pdftotext", str(pdf), "-"], check=True, capture_output=True, text=True
+    ).stdout
+    reader = PdfReader(pdf)
+    assert len(reader.pages) == 1
+    expected = (
+        ("Atlas mapping", "Survey review") if lang == "en" else ("Atlasprüfung", "Kartenabgleich")
+    )
+    for text in (poppler, reader.pages[0].extract_text()):
+        assert all(phrase in " ".join(text.split()) for phrase in expected)
+        assert "HiddenDelta" not in text and "WebDelta" not in text
