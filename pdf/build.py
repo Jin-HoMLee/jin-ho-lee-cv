@@ -355,8 +355,17 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     cache_dir = REPO_ROOT / "pdf" / ".cache"
-    cache_dir.mkdir(parents=True, exist_ok=True)
-    (cache_dir / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=2))
+    try:
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        (cache_dir / "data.json").write_text(
+            json.dumps(data, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+            errors="strict",
+            newline="\n",
+        )
+    except (OSError, UnicodeError):
+        print("CV cache write failed", file=sys.stderr)
+        return 2
 
     out_dir = REPO_ROOT / ("dist-private" if args.private else "dist")
     out_dir.mkdir(parents=True, exist_ok=True)
