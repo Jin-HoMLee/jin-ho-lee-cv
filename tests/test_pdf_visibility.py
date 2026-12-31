@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import shutil
 
 import pytest
@@ -143,8 +144,8 @@ def test_joint_project_and_missing_baseline(copies, capsys):
     assert "baseline-unavailable" in capsys.readouterr().err
 
 
-def test_export_checks_requested_values_and_warns_on_legacy(copies, capsys, monkeypatch):
-    stock, tree = copies
+def test_export_checks_requested_values(copies, capsys, monkeypatch):
+    stock, _ = copies
     package = stock.parent / "packages/atlas"
     package.mkdir(parents=True)
     (package / "application.yaml").write_text("language: en\n")
@@ -156,10 +157,6 @@ def test_export_checks_requested_values_and_warns_on_legacy(copies, capsys, monk
         export.export_application_cv("atlas", apps_dir=package.parent)
     assert "SecretDelta" not in capsys.readouterr().err
     assert not (package / "attachment-manifest.yaml").exists()
-    build._prepare_data_from_args(build._parse_args(args(tree)))
-    assert "visibility unverified" in capsys.readouterr().err
-    build._prepare_data_from_args(build._parse_args([]))
-    assert not capsys.readouterr().err
 
 
 def test_explicit_intent_is_bound_to_original_wording(copies, capsys):
@@ -169,7 +166,7 @@ def test_explicit_intent_is_bound_to_original_wording(copies, capsys):
     )
     requested = build.PdfEdit("profile.tagline", "SecretDelta")
     assert build.main(args(tree), expected_edits=[requested]) == 2
-    assert capsys.readouterr().err == "PDF edit: requested-text-mismatch\n"
+    assert capsys.readouterr().err == "PDF edit: profile.tagline requested-text-mismatch\n"
 
 
 def test_export_exclusions_and_required_append(copies, capsys):
@@ -186,8 +183,9 @@ def test_export_exclusions_and_required_append(copies, capsys):
             },
         },
     }
-    tree, _ = export.apply_overrides(stock, edits)
+    tree, applied = export.apply_overrides(stock, edits)
     try:
+        assert [item["kind"] for item in applied] == ["profile_tagline", "experience_bullet"]
         parsed = build._parse_args(args(tree, lang="de"))
 
         def prepare():
@@ -205,3 +203,118 @@ def test_export_exclusions_and_required_append(copies, capsys):
             prepare()
     finally:
         shutil.rmtree(tree.parent)
+
+
+@pytest.mark.parametrize("intent", ["excluded", "web-only"])
+def test_omissions_leave_stock_copy_and_audit_unchanged(copies, intent):
+    stock, _ = copies
+    wording = {"en": "HiddenDelta", "de": "Ausgelassen", "pdf": intent}
+    tree, applied = export.apply_overrides(
+        stock,
+        {
+            "profile": {"bridge": {"tagline": wording}},
+            "projects": {"L1": {"outcome": wording}},
+            "experience": {"research": {"append": [dict(wording, refs=["L1"])]}},
+        },
+    )
+    try:
+        for path in (
+            "profile.en.yaml",
+            "profile.de.yaml",
+            "projects/L1.en.yaml",
+            "projects/L1.de.yaml",
+            "experience.yaml",
+        ):
+            assert (tree / path).read_bytes() == (stock / path).read_bytes()
+        assert applied == []
+    finally:
+        shutil.rmtree(tree.parent)
+
+
+def test_required_headline_rejects_language_fallback(copies):
+    _, tree = copies
+    change(tree / "personal.yaml", lambda d: d.update(headline={"en": "Atlas mapping"}))
+    with pytest.raises(build.VisibilityError, match="personal.headline missing-language"):
+        build._prepare_data_from_args(
+            build._parse_args(args(tree, "personal.headline", target="bridge", lang="de"))
+        )
+
+
+@pytest.mark.parametrize(
+    "target,other,ref", [("ds-ml", "cintellic", "C1"), ("bridge", "neuefische", "D1")]
+)
+def test_displayed_bullets_can_exchange_wording(copies, target, other, ref):
+    _, tree = copies
+
+    def exchange(entries):
+        by_source = {
+            (entry["id"], tuple(b["refs"])): b for entry in entries for b in entry["bullets"]
+        }
+        left, right = by_source["cintellic", ("C2",)], by_source[other, (ref,)]
+        left["en"], right["en"] = right["en"], left["en"]
+
+    change(tree / "experience.yaml", exchange)
+    parsed = build._parse_args(
+        args(tree, "experience.cintellic.C2", f"experience.{other}.{ref}", target=target)
+    )
+    result = build._prepare_data_from_args(parsed)
+    assert result == build.prepare_data(tree, lang="en", target=target, private_path=None)
+
+
+def test_invalid_intent_hint(copies, monkeypatch, capsys):
+    stock, _ = copies
+    package = stock.parent / "packages/atlas"
+    package.mkdir(parents=True)
+    monkeypatch.setenv("APPLICATIONS_DIR", str(package.parent))
+    (package / "application.yaml").write_text("language: en\n")
+    (package / "tailoring.yaml").write_text(
+        "profile:\n  bridge:\n    tagline: {en: Atlas, de: Karte, pdf: SecretDelta}\n"
+    )
+    assert export.main(["atlas"]) == 1
+    assert (
+        capsys.readouterr().err
+        == "PDF edit: profile.tagline invalid-intent; use required, web-only or excluded.\n"
+    )
+
+
+def test_legacy_warning_includes_explicit_case_not_directory(copies, monkeypatch, capsys):
+    stock, tree = copies
+    case = stock.parent / "case.json"
+    case.write_text(
+        json.dumps(
+            {
+                "case": "atlas",
+                "subtitle": "Karte",
+                "cintellic_bullets": [
+                    {"source_refs": refs, "text": "Atlas"}
+                    for refs in [["C1"], ["C2"], ["C1", "C2"]]
+                ],
+            }
+        )
+    )
+
+    def stop_before_compile(**kwargs):
+        raise StopIteration
+
+    monkeypatch.setattr(build, "_check_typst_version", stop_before_compile)
+    for options, warning in [
+        ([], False),
+        (["--content-dir", str(tree)], False),
+        (args(tree), True),
+        (
+            [
+                "--lang",
+                "de",
+                "--target",
+                "ds-ml",
+                "--exclusive-case-input",
+                str(case),
+                "--expected-case-id",
+                "atlas",
+            ],
+            True,
+        ),
+    ]:
+        with pytest.raises(StopIteration):
+            build.main(options)
+        assert ("visibility unverified" in capsys.readouterr().err) == warning

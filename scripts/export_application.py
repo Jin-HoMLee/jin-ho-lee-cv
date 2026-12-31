@@ -41,7 +41,7 @@ Each wording map or appended bullet can carry `pdf: required`, `pdf: web-only`
 or `pdf: excluded`. Only required text for the selected language and target
 is checked; missing intent warns. Project outcomes are not summary text.
 
-The override is applied verbatim (it is the captain-approved wording; the
+A non-excluded override is applied verbatim (it is the captain-approved wording; the
 script never invents it), and the exact applied record is written back into
 `cv.tailoring` of the manifest so the export stays auditable.
 """
@@ -321,6 +321,16 @@ def load_tailoring_overrides(package_dir: Path) -> dict:
     return overrides
 
 
+def _include_in_pdf(wording: dict, category: str) -> bool:
+    if "pdf" not in wording or wording["pdf"] == "required":
+        return True
+    if wording["pdf"] in ("excluded", "web-only"):
+        return False
+    raise pdf_build.VisibilityError(
+        f"{category} invalid-intent; use required, web-only or excluded."
+    )
+
+
 def apply_overrides(src_content: Path, overrides: dict) -> tuple[Path, list[dict]]:
     """Copy `src_content` to a temp tree and apply `tailoring.yaml` overrides.
 
@@ -328,15 +338,26 @@ def apply_overrides(src_content: Path, overrides: dict) -> tuple[Path, list[dict
     of exactly what wording was written into the copy. `content/` is never
     touched; the caller owns the temp tree and must clean it up.
     """
+    profiles = {
+        variant: spec["tagline"]
+        for variant, spec in (overrides.get("profile") or {}).items()
+        if "tagline" in spec and _include_in_pdf(spec["tagline"], "profile.tagline")
+    }
+    outcomes = {
+        pid: spec["outcome"]
+        for pid, spec in (overrides.get("projects") or {}).items()
+        if "outcome" in spec and _include_in_pdf(spec["outcome"], "project outcome")
+    }
+    appends = {
+        entry: [b for b in spec.get("append") or [] if _include_in_pdf(b, "experience bullet")]
+        for entry, spec in (overrides.get("experience") or {}).items()
+    }
     tmp_root = Path(tempfile.mkdtemp(prefix="cv-tailoring-"))
     content = tmp_root / "content"
     shutil.copytree(src_content, content)
     applied: list[dict] = []
 
-    for variant, spec in (overrides.get("profile") or {}).items():
-        tagline = spec.get("tagline")
-        if tagline is None:
-            continue
+    for variant, tagline in profiles.items():
         for lang in _LANGS:
             path = content / f"profile.{lang}.yaml"
             data = _load_content_yaml(path)
@@ -354,10 +375,7 @@ def apply_overrides(src_content: Path, overrides: dict) -> tuple[Path, list[dict
             }
         )
 
-    for pid, spec in (overrides.get("projects") or {}).items():
-        outcome = spec.get("outcome")
-        if outcome is None:
-            continue
+    for pid, outcome in outcomes.items():
         for lang in _LANGS:
             path = content / "projects" / f"{pid}.{lang}.yaml"
             if not path.is_file():
@@ -372,8 +390,7 @@ def apply_overrides(src_content: Path, overrides: dict) -> tuple[Path, list[dict
         )
 
     experience_data = None
-    for entry_id, spec in (overrides.get("experience") or {}).items():
-        bullets = spec.get("append") or []
+    for entry_id, bullets in appends.items():
         if not bullets:
             continue
         if experience_data is None:
@@ -415,8 +432,6 @@ def _pdf_intent(overrides: dict, lang: str, target: str) -> list[pdf_build.PdfEd
         explicit = True
         if wording["pdf"] == "required":
             required.append(pdf_build.PdfEdit(field, wording[lang], appended))
-        elif wording["pdf"] not in ("excluded", "web-only"):
-            raise ValueError("invalid PDF edit intent")
 
     profile = (overrides.get("profile") or {}).get(target, {})
     if "tagline" in profile:
@@ -519,10 +534,12 @@ def export_application_cv(slug: str, *, apps_dir: Path | None = None, build_pdf=
     """Build + stage a tailored CV PDF for `slug` and write its freeze manifest.
 
     `build_pdf` is an injectable ``callable(lang, target, content_dir=None,
-    tailored=False) -> Path`` returning the built PDF's path (defaults to
+    tailored=False, *, expected_edits=None) -> Path`` returning the built PDF's path (defaults to
     `_build_to_dist`, the real Typst build). Tests pass a fake to avoid a Typst
     compile. `content_dir` is the per-position tailoring temp copy (None when no
     tailoring.yaml); `tailored` is True when overrides were actually applied.
+    Legacy calls omit `expected_edits`. Explicit intent passes the keyword with
+    a list of required PdfEdit objects, empty when all edits are excluded.
     """
     apps_dir = _resolve_apps_dir(apps_dir)
     slug = _sanitize_slug(slug)
@@ -613,6 +630,9 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         manifest = export_application_cv(args.slug)
+    except pdf_build.VisibilityError as exc:
+        print(f"PDF edit: {exc}", file=sys.stderr)
+        return 1
     except Exception:
         print("error: application export failed", file=sys.stderr)
         return 1

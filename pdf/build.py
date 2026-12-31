@@ -132,6 +132,7 @@ def prepare_data(
     private_path: Path | None,
     lang: str,
     target: str = "bridge",
+    require_headline_language: bool = False,
     exclusive_case: bool = False,
     exclusive_subtitle: str | None = None,
     exclusive_cintellic_bullets: dict[tuple[str, ...], str] | None = None,
@@ -150,6 +151,11 @@ def prepare_data(
         target=target,
         web_projection=True,
     )
+    if require_headline_language and (
+        not isinstance(raw["personal"].get("headline"), dict)
+        or lang not in raw["personal"]["headline"]
+    ):
+        raise VisibilityError("personal.headline missing-language")
     raw = project_pdf_content(raw, target=target, lang=lang)
     all_publications = raw["publications"]
     resolved = resolve_langstrings(raw, lang=lang)
@@ -281,19 +287,18 @@ def _prepare_data_from_args(
         private_path = _private_yaml_path()
     options = dict(private_path=private_path, lang=args.lang, target=args.target, **case_input)
     if not args.expect_pdf_edit and not expected_edits:
-        if args.tailored and expected_edits is None:
-            print("warning: PDF edit visibility unverified.", file=sys.stderr)
         return prepare_data(content_dir, **options)
 
     if args.lang not in ("en", "de"):
         raise VisibilityError("unsupported language")
+    edits = [PdfEdit(field) for field in args.expect_pdf_edit] + (expected_edits or [])
+    options["require_headline_language"] = any(edit.field == "personal.headline" for edit in edits)
     try:
         stock = prepare_data(REPO_ROOT / "content", **options)
     except Exception:
         raise VisibilityError("baseline-unavailable") from None
     try:
         data = prepare_data(content_dir, **options)
-        edits = [PdfEdit(field) for field in args.expect_pdf_edit] + (expected_edits or [])
         verify_edits(edits, stock, data, lang=args.lang, target=args.target, case_input=case_input)
     except VisibilityError:
         raise
@@ -392,6 +397,12 @@ def main(argv: list[str] | None = None, *, expected_edits: list[PdfEdit] | None 
         print(f"invalid case input: {exc}", file=sys.stderr)
         return 2
 
+    if (
+        (args.tailored or args.exclusive_case_input is not None)
+        and not args.expect_pdf_edit
+        and expected_edits is None
+    ):
+        print("warning: PDF edit visibility unverified.", file=sys.stderr)
     _check_typst_version(retain_child_streams=args.exclusive_case_input is not None)
     cache_dir = REPO_ROOT / "pdf" / ".cache"
     try:

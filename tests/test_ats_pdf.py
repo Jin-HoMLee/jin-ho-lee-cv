@@ -815,16 +815,13 @@ experience:
   research:
     append:
       - {en: Survey review, de: Kartenabgleich, refs: [L4], pdf: required}
-  independent:
-    append:
-      - {en: HiddenDelta, de: HiddenDelta, refs: [D4], pdf: excluded}
-projects:
-  L1:
-    outcome: {en: WebDelta, de: WebDelta, pdf: web-only}
+      - {en: HiddenDelta, de: HiddenDelta, refs: [L1], pdf: excluded}
+      - {en: WebDelta, de: WebDelta, refs: [L2], pdf: web-only}
 """,
         encoding="utf-8",
     )
     manifest = export_application_cv("atlas", apps_dir=tmp_path)
+    assert len(manifest["cv"]["tailoring"]["applied"]) == 2
     pdf = package / manifest["cv"]["pdf_path"]
     poppler = subprocess.run(
         ["pdftotext", str(pdf), "-"], check=True, capture_output=True, text=True

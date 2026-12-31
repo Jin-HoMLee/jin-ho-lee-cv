@@ -13,7 +13,7 @@ build/export machinery, so a per-position export runs entirely locally.
 |---|---|
 | `.cv-sha` | the exact CV git SHA the snapshot came from |
 | `content/` | the CV `content/` master (general variants only) |
-| `pdf/` | Typst build machinery (`build.py`, `projection.py`, `styles.typ`, `templates/`) |
+| `pdf/` | Typst build machinery (`build.py`, `projection.py`, `visibility.py`, `styles.typ`, `templates/`) |
 | `scripts/` | minimal subset: `export_application.py`, `content_loader.py`, `bib_loader.py`, `langstring.py`, `publications.py`, `applications_io.py`, `__init__.py` |
 | `schema/application.schema.json` | the application letter contract (reference) |
 | `tailoring.example.yaml` | per-position tailoring example |
@@ -69,6 +69,7 @@ leave `cv-blueprint/scripts/` (not the blueprint root) on `sys.path`, so the
 
 In `tailoring.yaml`, put `pdf: required`, `pdf: web-only` or `pdf: excluded`
 beside `en` and `de` on each tagline, project outcome or appended bullet.
+Web-only and excluded wording stays out of the PDF copy and applied record.
 Only the chosen variant's tagline applies. Required text must change the
 corresponding native display text. A project outcome is not a displayed
 summary. Missing intent warns without blocking legacy builds.
